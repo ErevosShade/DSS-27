@@ -201,3 +201,79 @@
   justify-content: space-between;
   padding: 16px 32px 32px;
 }
+
+@media (max-width: 960px) {
+  .ft-wordmark {
+    padding: 24px 20px;
+  }
+
+  .ft-word {
+    font-size: 27cqw;
+  }
+
+  .ft-main {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .ft-brand {
+    width: 100%;
+    flex: none;
+    padding-top: 28px;
+  }
+
+  .ft-tagline {
+    padding: 0 20px 24px;
+  }
+
+  .ft-tagline p {
+    font-size: clamp(22px, 6vw, 32px);
+  }
+
+  .ft-contact {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .ft-contact-cell {
+    width: 100%;
+    flex: none;
+    padding: 20px;
+  }
+
+  .ft-vline {
+    width: 100%;
+    height: 1px;
+  }
+
+  .ft-nav {
+    width: 100%;
+    flex: none;
+    flex-direction: column;
+  }
+
+  .ft-col {
+    width: 100%;
+    flex: none;
+  }
+
+  .ft-col-pages::after {
+    display: none;
+  }
+
+  .ft-link {
+    padding: 0 20px;
+  }
+
+  .ft-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px 20px 24px;
+  }
+
+  .ft-bottom p,
+  .ft-body {
+    white-space: normal;
+  }
+}

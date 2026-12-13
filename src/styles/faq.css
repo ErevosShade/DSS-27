@@ -131,3 +131,36 @@
   letter-spacing: -0.02em;
   color: var(--muted);
 }
+
+@media (max-width: 960px) {
+  .faq {
+    flex-direction: column;
+  }
+
+  .faq-intro {
+    width: 100%;
+    padding: 36px 20px 24px;
+  }
+
+  .faq-title {
+    max-width: 100%;
+  }
+
+  .faq-questions {
+    width: 100%;
+    flex: none;
+    box-shadow: inset 0 1px 0 var(--line);
+  }
+
+  .faq-head {
+    padding: 20px;
+  }
+
+  .faq-q {
+    font-size: clamp(18px, 4.8vw, 22px);
+  }
+
+  .faq-answer {
+    padding: 0 20px;
+  }
+}

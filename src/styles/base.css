@@ -82,3 +82,14 @@ h1 {
   background-size: 16px 16px;
   opacity: 0.35;
 }
+
+@media (max-width: 960px) {
+  .page {
+    padding: 12px 12px 0;
+  }
+
+  .hero-pin {
+    height: auto;
+    min-height: 0;
+  }
+}

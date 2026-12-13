@@ -61,3 +61,20 @@
   z-index: 4;
   pointer-events: none;
 }
+
+@media (max-width: 960px) {
+  .cta-sec {
+    height: auto;
+    min-height: 70vh;
+    padding: 80px 20px;
+  }
+
+  .cta-headline {
+    font-size: clamp(38px, 11vw, 72px);
+  }
+
+  .cta-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

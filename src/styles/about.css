@@ -216,3 +216,39 @@
   height: 100%;
   background: var(--line);
 }
+
+@media (max-width: 960px) {
+  .statement-text {
+    font-size: clamp(34px, 10vw, 56px);
+    white-space: normal;
+    text-align: center;
+    width: calc(100% - 32px);
+  }
+
+  .trust-wrap {
+    grid-template-columns: 1fr;
+    grid-template-rows: 220px minmax(0, 1fr);
+    height: 100%;
+  }
+
+  .trust-left {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .trust-content {
+    padding: 20px;
+  }
+
+  .trust-text p {
+    font-size: clamp(20px, 5.5vw, 28px);
+  }
+
+  .is-p1 .trust-text {
+    left: 50%;
+    width: calc(100% - 40px);
+  }
+
+  .trust-borders {
+    display: none;
+  }
+}

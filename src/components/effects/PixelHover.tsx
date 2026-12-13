@@ -14,10 +14,13 @@ type Props = {
   after?: ReactNode;
   children: ReactNode | ((hovered: boolean) => ReactNode);
   onHoverChange?: (h: boolean) => void;
+  onClick?: () => void;
+  "aria-label"?: string;
+  "aria-expanded"?: boolean;
 };
 
 /* Element with the template's pixel-dissolve hover fill behind its label. */
-export default function PixelHover({ as = "a", href, className, style, fill, hoverText, after, children, onHoverChange }: Props) {
+export default function PixelHover({ as = "a", href, className, style, fill, hoverText, after, children, onHoverChange, onClick, "aria-label": ariaLabel, "aria-expanded": ariaExpanded }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [hovered, setHovered] = useState(false);
   const [touch, setTouch] = useState(false);
@@ -30,6 +33,10 @@ export default function PixelHover({ as = "a", href, className, style, fill, hov
   return (
     <Tag
       href={as === "a" ? href ?? "#" : undefined}
+      type={as === "button" ? "button" : undefined}
+      aria-label={ariaLabel}
+      aria-expanded={ariaExpanded}
+      onClick={onClick}
       className={`px-host ${className ?? ""}`}
       style={style}
       onPointerEnter={(e) => {

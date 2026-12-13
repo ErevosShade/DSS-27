@@ -91,3 +91,45 @@
 .pricing-anchor {
   height: 0;
 }
+
+@media (max-width: 960px) {
+  .st2 {
+    height: auto;
+    min-height: 540px;
+  }
+
+  .st2-intro {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    padding: 40px 20px 20px;
+  }
+
+  .st2-line {
+    max-width: 100%;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .st2-headline {
+    font-size: clamp(36px, 10vw, 64px);
+  }
+
+  .st2-network {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .st2-sub {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    padding: 240px 20px 36px;
+  }
+
+  .st2-triggers {
+    display: none;
+  }
+}

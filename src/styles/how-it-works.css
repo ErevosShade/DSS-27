@@ -171,3 +171,43 @@
 .hiw-spacer {
   height: 65vh;
 }
+
+@media (max-width: 960px) {
+  .hiw-sticky {
+    position: static;
+    min-height: 0;
+  }
+
+  .hiw-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hiw-card-wrap {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hiw-card {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hiw-card-wrap:last-child .hiw-card {
+    border-bottom: 0;
+  }
+
+  .hiw-top {
+    padding: 28px 20px 20px;
+  }
+
+  .hiw-number {
+    font-size: clamp(48px, 12vw, 72px);
+  }
+
+  .hiw-bottom {
+    padding: 20px 20px 28px;
+  }
+
+  .hiw-triggers {
+    display: none;
+  }
+}
