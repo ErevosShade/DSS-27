@@ -29,7 +29,7 @@ export default function Nav() {
     <div className="nav-fixed" style={{ transform: hidden ? "translateY(-150px)" : "none" }}>
     <nav className="nav">
       <div className="nav-left">
-        <a href="#" className="nav-logo" aria-label={`${SITE.name} home`}>
+        <a href="#" className="nav-logo" aria-label={`Society for Data Science, BIT Mesra — ${SITE.name} home`}>
           <Logo />
         </a>
         <div className="nav-theme">

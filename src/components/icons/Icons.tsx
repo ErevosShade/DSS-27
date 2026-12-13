@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 /* Pixel glyphs drawn from 2px squares, as in the template. */
 const ARROW: [number, number, number][] = [
   [0, 4, 8],
@@ -55,11 +57,9 @@ export function PixelMoon({ color }: { color: string }) {
 
 export function Logo() {
   return (
-    <div role="img" aria-label="DSS'27" className="logo-mark">
-      <div style={{ background: "#e0492a" }} />
-      <div style={{ background: "#f2f2f0" }} />
-      <div style={{ background: "#f2f2f0" }} />
-      <div style={{ background: "#e0492a" }} />
-    </div>
+    <span className="sds-logo">
+      <Image src="/images/sds-logo.png" alt="Society for Data Science, BIT Mesra" width={47} height={24} className="sds-logo-mark" priority />
+      <span className="sds-logo-text" aria-hidden="true">SDS · BIT MESRA</span>
+    </span>
   );
 }

@@ -42,16 +42,25 @@
 .nav-logo {
   display: flex;
   align-items: center;
-  height: 16px;
+  height: 24px;
 }
 
-.logo-mark {
-  width: 16px;
-  height: 16px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 2px;
+.sds-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sds-logo-mark {
+  display: block;
+  width: auto;
+  height: 24px;
+  flex: none;
+}
+
+.sds-logo-text {
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .nav-theme {
