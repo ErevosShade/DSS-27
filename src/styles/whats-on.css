@@ -170,9 +170,10 @@
   }
 
   .features-video {
+    order: -1;
     grid-column: span 1;
     grid-row: span 1;
-    height: 320px;
+    height: 390px;
     border-bottom: 1px solid var(--line);
   }
 

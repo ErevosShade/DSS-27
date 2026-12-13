@@ -231,19 +231,31 @@
   }
 
   .ft-contact {
-    flex-direction: column;
+    flex-direction: row;
     height: auto;
   }
 
   .ft-contact-cell {
-    width: 100%;
-    flex: none;
-    padding: 20px;
+    flex: 1 0 0;
+    width: 1px;
+    min-width: 0;
+    padding: 18px 14px;
   }
 
-  .ft-vline {
+  .ft-main > .ft-vline {
     width: 100%;
     height: 1px;
+  }
+
+  .ft-contact > .ft-vline {
+    width: 1px;
+    height: auto;
+    align-self: stretch;
+  }
+
+  .ft-body {
+    font-size: 13px;
+    overflow-wrap: anywhere;
   }
 
   .ft-nav {

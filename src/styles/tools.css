@@ -95,7 +95,7 @@
 @media (max-width: 960px) {
   .st2 {
     height: auto;
-    min-height: 540px;
+    min-height: 620px;
   }
 
   .st2-intro {
@@ -103,7 +103,7 @@
     left: auto;
     top: auto;
     width: 100%;
-    padding: 40px 20px 20px;
+    padding: 36px 20px 16px;
   }
 
   .st2-line {
@@ -113,7 +113,7 @@
   }
 
   .st2-headline {
-    font-size: clamp(36px, 10vw, 64px);
+    font-size: clamp(34px, 9.6vw, 64px);
   }
 
   .st2-network {
@@ -126,7 +126,8 @@
     right: auto;
     bottom: auto;
     width: 100%;
-    padding: 240px 20px 36px;
+    margin-top: 290px;
+    padding: 0 20px 36px;
   }
 
   .st2-triggers {

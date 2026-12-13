@@ -188,11 +188,33 @@
   }
 
   .hiw-card {
+    padding-left: 8px;
     border-bottom: 1px solid var(--line);
   }
 
   .hiw-card-wrap:last-child .hiw-card {
     border-bottom: 0;
+  }
+
+  .hiw-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    height: auto;
+  }
+
+  .hiw-bar .spb-fill {
+    width: 100% !important;
+    height: var(--spb-p, 0%);
+  }
+
+  .hiw-bar .spb-cap {
+    left: 0 !important;
+    width: 100%;
+    height: 8px;
+    top: max(0px, calc(var(--spb-p, 0%) - 8px));
   }
 
   .hiw-top {
