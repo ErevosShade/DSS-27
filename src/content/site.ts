@@ -13,9 +13,9 @@ export const SITE = {
 export const NAV = {
   about: { label: "About", href: "#about" },
   events: { label: "Events", sub: [{ label: "Hackathon", href: "#events" }, { label: "Contests", href: "#events" }] },
-  passes: { label: "Passes", href: "#pricing" },
+  passes: { label: "Contests", href: "#past-competitions" },
   faqs: { label: "FAQs", href: "#faqs" },
-  register: { label: "Register", href: "#pricing" },
+  register: { label: "Register", href: "#contact" },
 };
 
 /* ---------- Loader + hero ---------- */
@@ -155,40 +155,66 @@ export const TOOLS = {
   sub: "Challenges and open-source builds spanning Linear Algebra, Probability, ML, Deep Learning, AI prompting, and competitive programming.",
 };
 
-/* ---------- Passes (pricing) ---------- */
+/* ---------- Past Competitions (uses the Passes card layout & design language) ---------- */
 export const PASSES = {
-  title: "Pick the pass that fits you.",
-  sub: "Speaker's Sessions are open to attendees. Hack & Forge and flagged contests require a pass.",
-  toggleOff: "Regular",
-  toggleOn: "Early bird −20%",
-  badge: "POPULAR",
-  kicker: "PASS",
-  // PLACEHOLDER prices
+  title: "Past competitions that set the bar.",
+  sub: "From 24-hour Hackathons and 12-hour Power Plot sprints to Data Hunt, Data Charades, Tech Quiz, and Coder's Cup.",
+  toggleOff: "DSS '24",
+  toggleOn: "DSS '23",
+  badge: "FLAGSHIP",
+  kicker: "PAST EDITION",
   plans: [
     {
-      name: "Explorer",
-      price: "₹0",
-      period: "",
-      description: "For anyone curious about data science.",
-      features: ["Speaker's Sessions", "Live Q&A & networking", "Campus summit access"],
-      button: "Register Free",
+      name: "Data Hunt & Charades",
+      price: "200+",
+      period: "/players",
+      description: "Campus hunt & data charades (DSS '23).",
+      features: [
+        "Data Hunt · teams 1–3 (₹4K)",
+        "Data Charades · CAT Hall (₹5K)",
+        "200+ players across campus",
+      ],
+      button: "Explore Events",
+      href: "#events",
+      kicker: "PAST · DSS '23",
     },
     {
-      name: "Full Pass",
-      price: "₹499",
-      earlyPrice: "₹399",
-      period: "/person",
-      description: "For students who want to do it all.",
-      features: ["Hack & Forge + Contests", "Render Replicas & Relay", "Verified certificate", "Summit welcome kit"],
-      button: "Get Full Pass",
+      name: "Hack & Forge",
+      earlyName: "Power Plot",
+      price: "₹50K",
+      earlyPrice: "₹10K",
+      period: "/prizes",
+      description: "24-hour open-source hackathon.",
+      earlyDescription: "12-hour dataset storytelling sprint.",
+      features: [
+        "50-Q ML, DL & Math qualifier",
+        "2-day open-source final build",
+        "Open-ended real-world track",
+        "Hybrid · Powered by AIMERZ.ai",
+      ],
+      earlyFeatures: [
+        "Real dataset visual insights",
+        "12-hour intensive analysis",
+        "Teams 2–3 · Venue 233/237",
+        "Judged on clarity & slides",
+      ],
+      button: "Explore Events",
+      href: "#events",
     },
     {
-      name: "Team",
-      price: "₹1,599",
-      period: "/team",
-      description: "For squads entering flagship team events.",
-      features: ["Squads for Hack & Relay", "All flagship competitions", "Mentor review & feedback", "Team certificates"],
-      button: "Register Team",
+      name: "Quiz, Trail & Coder's Cup",
+      price: "4×10",
+      period: "/brackets",
+      description: "DS quiz, campus trail & 1v1 duels.",
+      features: [
+        "Tech Quiz · logic & ML basics",
+        "Treasure Trail · Mehak Canteen",
+        "Coder's Cup · top 2 per group",
+        "Final 1-on-1 coding duels",
+      ],
+      button: "Explore Events",
+      href: "#events",
+      kicker: "PAST · DSS '24",
     },
   ],
 };
@@ -223,7 +249,7 @@ export const TESTIMONIALS = [
 export const CTA = {
   headline: "Your data story starts here",
   body: "Join Data Science Summit '27 from Jan 22–24 at BIT Mesra — three days of Hack & Forge, Coder's Cup, Render Replicas, and keynote talks.",
-  primary: { label: "Register Now", href: "#pricing" },
+  primary: { label: "Explore Events", href: "#events" },
   secondary: { label: "Contact Us", href: "#contact" },
 };
 
@@ -246,7 +272,7 @@ export const FOOTER = {
   address: "BIT Mesra, Ranchi — Jharkhand, India",
   pages: [
     { label: "About", href: "#about" },
-    { label: "Passes", href: "#pricing" },
+    { label: "Contests", href: "#past-competitions" },
     { label: "FAQs", href: "#faqs" },
   ],
   resources: [
