@@ -84,7 +84,6 @@
 .nav-mobile-toggle {
   display: none;
   height: 60px;
-  width: 61px;
   border-left: 1px solid var(--line);
 }
 
@@ -92,6 +91,15 @@
   width: 60px;
   height: 60px;
   justify-content: center;
+  gap: 12px;
+}
+
+.nav-mobile-label {
+  display: none;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
 }
 
 .nav-burger {
@@ -100,7 +108,7 @@
   flex-direction: column;
   justify-content: space-between;
   width: 16px;
-  height: 12px;
+  height: 10px;
 }
 
 .nav-burger > span {
@@ -191,13 +199,34 @@
     right: 12px;
   }
 
+  .nav-fixed::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -12px;
+    height: 12px;
+    background: var(--bg);
+    pointer-events: none;
+  }
+
   .nav-left {
     width: 100%;
     padding-left: 16px;
   }
 
   .nav-mobile-toggle {
-    display: block;
+    display: flex;
+    width: auto;
+  }
+
+  .nav-mobile-btn {
+    width: auto;
+    padding: 0 16px;
+  }
+
+  .nav-mobile-label {
+    display: inline;
   }
 
   .nav > .nav-sep {

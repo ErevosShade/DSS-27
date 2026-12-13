@@ -14,17 +14,25 @@ export default function Nav() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
 
-  // Slide away while scrolling down past the hero, come back on any scroll up.
+  // Slide away while scrolling down past the hero on desktop; keep docked on mobile.
   useEffect(() => {
     let last = window.scrollY;
     const onScroll = () => {
+      if (window.innerWidth <= 960) {
+        setHidden(false);
+        return;
+      }
       const y = window.scrollY;
       if (y > last + 0.5 && y > window.innerHeight && !mobileOpen) setHidden(true);
       else if (y < last - 0.5) setHidden(false);
       last = y;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, [mobileOpen]);
 
   const closeAll = () => {
@@ -52,14 +60,18 @@ export default function Nav() {
               aria-expanded={mobileOpen}
               className="nav-mobile-btn"
               fill={ORANGE}
+              hoverText="#fff"
               onHoverChange={setMenuHover}
               onClick={() => setMobileOpen((o) => !o)}
+              after={
+                <span className="nav-burger" aria-hidden="true">
+                  <span style={{ background: menuHover ? "#fff" : "#f2f2f0", transform: mobileOpen ? "translateY(4px) rotate(45deg)" : undefined }} />
+                  <span style={{ background: menuHover ? "#fff" : "#f2f2f0", opacity: mobileOpen ? 0 : 1 }} />
+                  <span style={{ background: menuHover ? "#fff" : "#f2f2f0", transform: mobileOpen ? "translateY(-4px) rotate(-45deg)" : undefined }} />
+                </span>
+              }
             >
-              <span className="nav-burger" aria-hidden="true">
-                <span style={{ background: menuHover ? "#fff" : "#f2f2f0", transform: mobileOpen ? "translateY(5px) rotate(45deg)" : undefined }} />
-                <span style={{ background: menuHover ? "#fff" : "#f2f2f0", opacity: mobileOpen ? 0 : 1 }} />
-                <span style={{ background: menuHover ? "#fff" : "#f2f2f0", transform: mobileOpen ? "translateY(-5px) rotate(-45deg)" : undefined }} />
-              </span>
+              <span className="nav-mobile-label">{mobileOpen ? "Close" : "Menu"}</span>
             </PixelHover>
           </div>
         </div>

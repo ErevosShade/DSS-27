@@ -128,14 +128,14 @@ export default function About() {
         </div>
       </div>
       <div className="statement-triggers" aria-hidden="true">
-        <div ref={agentOff} style={{ height: "50vh" }} />
-        <div style={{ height: "15vh" }} />
-        <div ref={infOn} style={{ height: "50vh" }} />
-        <div ref={infOff} style={{ height: "50vh" }} />
-        <div style={{ height: "15vh" }} />
-        <div ref={trustOn} style={{ height: "50vh" }} />
-        <div ref={trustVariant} style={{ height: "50vh" }} />
-        <div style={{ height: "100vh" }} />
+        <div ref={agentOff} style={{ height: "50svh" }} />
+        <div style={{ height: "15svh" }} />
+        <div ref={infOn} style={{ height: "50svh" }} />
+        <div ref={infOff} style={{ height: "50svh" }} />
+        <div style={{ height: "15svh" }} />
+        <div ref={trustOn} style={{ height: "50svh" }} />
+        <div ref={trustVariant} style={{ height: "50svh" }} />
+        <div style={{ height: "100svh" }} />
       </div>
     </section>
   );
