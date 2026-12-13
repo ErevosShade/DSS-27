@@ -79,12 +79,12 @@ export default function DebugTerminal({ className }: { className?: string }) {
       canvas.style.height = `${H}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       setFontSize(clamp(W * 0.028, 12, 20));
-      n = Math.max(8, Math.floor((H * 0.92 - H * 0.13) / PITCH));
+      n = Math.max(8, Math.min(240, Math.floor((H * 0.92 - H * 0.13) / PITCH)));
     };
     const newRun = () => {
-      rows = makeRows(101 + runIdx * 7, 80);
-      bug = Math.floor(n * 0.42);
-      rows[bug] = { indent: Math.max(1, rows[bug].indent), bars: [{ w: 42, kind: 9, o: 1 }], mark: false };
+      rows = makeRows(101 + runIdx * 7, Math.max(80, n));
+      bug = Math.min(rows.length - 1, Math.floor(n * 0.42));
+      rows[bug] = { indent: Math.max(1, rows[bug]?.indent ?? 1), bars: [{ w: 42, kind: 9, o: 1 }], mark: false };
     };
     layout();
     newRun();
@@ -120,7 +120,7 @@ export default function DebugTerminal({ className }: { className?: string }) {
       const maxX = W * 0.93;
       const top = H * 0.13;
       const local = t - t0;
-      const shown = Math.min(n, Math.floor(local / T.reveal));
+      const shown = Math.min(n, rows.length, Math.floor(local / T.reveal));
       const scanStart = n * T.reveal;
       const foundAt = scanStart + bug * T.scan;
       const fixAt = foundAt + T.found;
@@ -138,6 +138,7 @@ export default function DebugTerminal({ className }: { className?: string }) {
 
       for (let i = 0; i < shown; i++) {
         const row = rows[i];
+        if (!row) continue;
         const y = top + i * PITCH;
         if (i === cur) {
           rect(gx + 18, y - 2, maxX - gx - 18, BAR_H + 4, i === bug && !fixed ? C.orange : C.lime, i === bug && !fixed ? 0.16 : 0.28);
@@ -178,6 +179,7 @@ export default function DebugTerminal({ className }: { className?: string }) {
 
     const ro = new ResizeObserver(() => {
       layout();
+      if (n > rows.length) newRun();
       draw();
     });
     ro.observe(box);
