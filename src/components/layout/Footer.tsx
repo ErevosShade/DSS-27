@@ -79,6 +79,16 @@ export default function Footer() {
       </div>
       <div className="ft-bottom">
         <p>{FOOTER.copyright}</p>
+        <p>
+          {FOOTER.socials.map((s, i) => (
+            <span key={s.label}>
+              {i > 0 && " · "}
+              <a href={s.href} className="ft-mail" target="_blank" rel="noreferrer">
+                {s.label}
+              </a>
+            </span>
+          ))}
+        </p>
       </div>
     </footer>
   );
