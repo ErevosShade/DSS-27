@@ -4,17 +4,8 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { usePixelFill } from "@/hooks/usePixelFill";
 import { PARTNERS } from "@/content/site";
 
-/* "Trusted by" logo strip with pixel-hover arrow buttons and drag/swipe. */
-const LOGOS = [
-  { name: "PINECREST", src: "https://framerusercontent.com/images/cmZsH7JR38O26H6k02H4cXwiw4.png?width=78&height=32" },
-  { name: "VERTEX", src: "https://framerusercontent.com/images/2ZO9WdWpQ16Z1CSLA7IAiJ0C5UQ.png?width=123&height=40" },
-  { name: "HALDEN & MARSH", src: "https://framerusercontent.com/images/Ev3bQRqLW7vnSncgsyJ0TNKX0.png?width=105&height=105" },
-  { name: "VERDANT", src: "https://framerusercontent.com/images/LQC0RFqDiXMtIabJR3uXq003dbg.png?width=78&height=30" },
-  { name: "NORTHBRIDGE", src: "https://framerusercontent.com/images/yMgahGL9ZIziba6JW4MmSOT7ztY.png?width=175&height=40" },
-  { name: "SKYLINE", src: "https://framerusercontent.com/images/2qG1ukb5uU2v3A3aSjVg1RGcsuo.png?width=175&height=40" },
-  { name: "TERRA NOVA", src: "https://framerusercontent.com/images/CTRTh3IKHskF1eH1lLQR4M0zH3E.png?width=175&height=40" },
-  { name: "LOGO", src: "https://framerusercontent.com/images/kVqSxibFI4kesBN4xZOujTsteM.png?width=123&height=40" },
-];
+/* "Partners" strip with pixel-hover arrow buttons and drag/swipe ("Revealed soon" for DSS'27). */
+const SLOTS = PARTNERS.slots;
 
 const C = {
   label: PARTNERS.label,
@@ -81,11 +72,11 @@ function NavButton({ dir, onClick, enabled, style }: { dir: "left" | "right"; on
 export default function PartnerCarousel({ frameRight = true }: { frameRight?: boolean }) {
   const viewport = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
-  const count = LOGOS.length;
+  const count = SLOTS.length;
   const per = width > 0 ? Math.max(1, Math.min(C.perView, count, Math.floor(width / Math.max(60, C.minCellWidth)))) : Math.min(C.perView, count);
   const loops = count > per;
   const cell = width > 0 ? (width + 1) / per : 0;
-  const items = loops ? [...LOGOS, ...LOGOS, ...LOGOS, ...LOGOS] : LOGOS;
+  const items = loops ? [...SLOTS, ...SLOTS, ...SLOTS, ...SLOTS] : SLOTS;
   const home = loops ? count : 0;
   const [index, setIndex] = useState(home);
   const [animate, setAnimate] = useState(false);
@@ -245,7 +236,7 @@ export default function PartnerCarousel({ frameRight = true }: { frameRight?: bo
             willChange: "transform",
           }}
         >
-          {items.map((logo, i) => (
+          {items.map((slot, i) => (
             <div key={i} style={{ flex: `0 0 ${basis}`, display: "flex" }}>
               <div
                 style={{
@@ -253,18 +244,25 @@ export default function PartnerCarousel({ frameRight = true }: { frameRight?: bo
                   minWidth: 0,
                   height: C.rowHeight,
                   display: "flex",
+                  flexDirection: "column",
                   alignItems: "center",
                   justifyContent: "center",
-                  gap: 10,
+                  gap: 8,
                   padding: "0 16px",
                   boxSizing: "border-box",
                   userSelect: "none",
                   pointerEvents: "none",
                 }}
               >
-                {/* Logos are small SVGs sized by CSS; next/image adds nothing here. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={logo.src} alt={logo.name} draggable={false} style={{ maxWidth: "70%", maxHeight: C.rowHeight * 0.5, objectFit: "contain" }} />
+                <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                  <span style={{ width: 6, height: 6, background: slot.dot, flex: "none" }} />
+                  <span style={{ fontFamily: MONO, fontSize: 10, letterSpacing: "0.08em", textTransform: "uppercase", color: C.divider, whiteSpace: "nowrap" }}>
+                    {slot.tier}
+                  </span>
+                </div>
+                <span style={{ fontFamily: MONO, fontSize: 12, fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: C.text, whiteSpace: "nowrap" }}>
+                  {slot.status}
+                </span>
               </div>
               <div style={{ flex: "0 0 1px", alignSelf: "stretch", boxSizing: "border-box", borderLeft: `1px dashed ${C.divider}`, pointerEvents: "none" }} />
             </div>

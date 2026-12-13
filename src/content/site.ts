@@ -81,10 +81,17 @@ export const STATEMENT = {
   aboutStrong: "See you in 2027.",
 };
 
-/* Partner strip. PLACEHOLDER: these are the template's demo logos, swap in real sponsors. */
+/* Partner strip — DSS'27 sponsorship tiers, revealed soon. */
 export const PARTNERS = {
   label: "Partners",
-  caption: "ORGANISATIONS BACKING DATA SCIENCE SUMMIT '27.",
+  caption: "ORGANISATIONS BACKING DATA SCIENCE SUMMIT '27 — REVEALED SOON.",
+  slots: [
+    { tier: "TITLE SPONSOR", status: "REVEALED SOON", dot: "#e0492a" },
+    { tier: "DIAMOND SPONSOR", status: "REVEALED SOON", dot: "#3b5bd9" },
+    { tier: "GOLD SPONSOR", status: "REVEALED SOON", dot: "#f5c518" },
+    { tier: "SILVER SPONSOR", status: "REVEALED SOON", dot: "#d8ff00" },
+    { tier: "TECH PARTNER", status: "COMING SOON", dot: "#aeaea8" },
+  ],
 };
 
 /* ---------- What's on (feature grid) ---------- */
