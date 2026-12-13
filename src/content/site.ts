@@ -84,7 +84,7 @@ export const STATEMENT = {
 /* Partner strip — DSS'27 sponsorship tiers, revealed soon. */
 export const PARTNERS = {
   label: "Partners",
-  caption: "ORGANISATIONS BACKING DATA SCIENCE SUMMIT '27 — REVEALED SOON.",
+  caption: "ORGANISATIONS BACKING DSS 27",
   slots: [
     { tier: "TITLE SPONSOR", status: "REVEALED SOON", dot: "#e0492a" },
     { tier: "DIAMOND SPONSOR", status: "REVEALED SOON", dot: "#3b5bd9" },
