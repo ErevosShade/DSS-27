@@ -249,16 +249,17 @@
   .ft-nav {
     width: 100%;
     flex: none;
-    flex-direction: column;
+    flex-direction: row;
   }
 
   .ft-col {
-    width: 100%;
-    flex: none;
+    flex: 1 0 0;
+    width: 1px;
+    min-width: 0;
   }
 
   .ft-col-pages::after {
-    display: none;
+    display: block;
   }
 
   .ft-link {
