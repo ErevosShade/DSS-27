@@ -13,7 +13,7 @@ export const SITE = {
 export const NAV = {
   about: { label: "About", href: "#about" },
   events: { label: "Events", sub: [{ label: "Hackathon", href: "#events" }, { label: "Contests", href: "#events" }] },
-  passes: { label: "Contests", href: "#past-competitions" },
+  passes: { label: "Voices", href: "#testimonials" },
   faqs: { label: "FAQs", href: "#faqs" },
   register: { label: "Register", href: "#contact" },
 };
