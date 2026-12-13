@@ -193,12 +193,30 @@ export const PASSES = {
   ],
 };
 
-/* ---------- Testimonials (PLACEHOLDER: replace with real quotes, names and photos) ---------- */
+/* ---------- Past Speakers ("VOICES" section) ---------- */
 export const TESTIMONIALS_TITLE = "VOICES";
 export const TESTIMONIALS = [
-  { name: "Participant Name", role: "Datathon finalist", quote: "“The datathon felt closer to a real job than any class.”" },
-  { name: "Participant Name", role: "Workshop attendee", quote: "“I walked in with no PyTorch and left with a working model.”" },
-  { name: "Speaker Name", role: "Keynote speaker", quote: "“Sharp questions and a crowd that stayed late.”" },
+  {
+    name: "Viral Shah",
+    role: "Co-founder & CEO, JuliaHub · Past Speaker",
+    quote: "Co-founder and CEO of JuliaHub, bringing open-source scientific computing and numerical AI to the DSS stage.",
+    photo: "/images/speakers/viral-shah.jpg",
+    alt: "Portrait of Viral Shah, Co-founder and CEO of JuliaHub",
+  },
+  {
+    name: "Danny Ma",
+    role: "Principal AI Engineer, LUMOS · Author · Past Speaker",
+    quote: "Principal AI Engineer at LUMOS, mentor, and author guiding students from fundamentals to real-world machine learning.",
+    photo: "/images/speakers/danny-ma.jpg",
+    alt: "Portrait of Danny Ma, Principal AI Engineer at LUMOS",
+  },
+  {
+    name: "Vijay Pravin",
+    role: "Founder & CEO, Bitscrunch · Past Speaker",
+    quote: "Founder and CEO of Bitscrunch, sharing practical lessons from scaling AI-driven data and blockchain analytics.",
+    photo: "/images/speakers/vijay-pravin.jpg",
+    alt: "Portrait of Vijay Pravin, Founder and CEO of Bitscrunch",
+  },
 ];
 
 /* ---------- Closing call to action ---------- */
