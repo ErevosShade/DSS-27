@@ -386,25 +386,31 @@
 
   .uc-columns {
     flex-direction: column;
+    align-items: stretch;
   }
 
   .uc-intro {
-    position: static;
+    position: sticky;
+    top: 72px;
+    z-index: 1;
     width: 100%;
-    padding: 24px 20px;
-    gap: 12px;
+    padding: 16px 20px 20px;
+    gap: 10px;
+    background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
 
   .uc-intro-title {
     font-size: clamp(22px, 6.2vw, 30px);
+    line-height: 1.15;
   }
 
   .uc-intro-body {
     max-width: 100%;
   }
 
-  .uc-index {
+  .uc-index,
+  .uc-left-line {
     display: none;
   }
 
@@ -413,6 +419,8 @@
   }
 
   .uc-cases {
+    position: relative;
+    z-index: 2;
     width: 100%;
     flex: none;
   }
@@ -420,31 +428,34 @@
   .uc-case {
     position: sticky;
     padding: 16px 20px 24px;
-    gap: 16px;
+    gap: 14px;
     border-top: 1px solid var(--line);
     background: var(--bg);
     scroll-margin-top: 76px;
   }
 
   .uc-case:nth-child(1) {
-    top: 72px;
+    top: 126px;
     z-index: 1;
-    border-top: 0;
+    min-height: 540px;
   }
 
   .uc-case:nth-child(2) {
-    top: 124px;
+    top: 180px;
     z-index: 2;
+    min-height: 486px;
   }
 
   .uc-case:nth-child(3) {
-    top: 176px;
+    top: 234px;
     z-index: 3;
+    min-height: 432px;
   }
 
   .uc-case:nth-child(4) {
-    top: 228px;
+    top: 288px;
     z-index: 4;
+    min-height: 378px;
   }
 
   .uc-case-head {
@@ -461,8 +472,8 @@
   }
 
   .uc-stage {
-    min-height: 290px;
-    padding: 24px 14px;
+    min-height: 270px;
+    padding: 20px 14px;
   }
 
   .uc-metrics {

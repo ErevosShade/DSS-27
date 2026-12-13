@@ -218,7 +218,7 @@ export default function Events() {
               {i < CASES.length - 1 && <DrawLine side="bottom" />}
             </div>
           ))}
-          <DrawLine side="left" />
+          <DrawLine side="left" className="uc-left-line" />
         </div>
       </div>
     </section>

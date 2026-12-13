@@ -94,8 +94,12 @@
 
 @media (max-width: 960px) {
   .st2 {
-    height: auto;
-    min-height: 620px;
+    height: 100svh;
+    min-height: 680px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 36px 20px;
   }
 
   .st2-intro {
@@ -103,7 +107,7 @@
     left: auto;
     top: auto;
     width: 100%;
-    padding: 36px 20px 16px;
+    padding: 0;
   }
 
   .st2-line {
@@ -126,8 +130,8 @@
     right: auto;
     bottom: auto;
     width: 100%;
-    margin-top: 290px;
-    padding: 0 20px 36px;
+    margin: 0;
+    padding: 0;
   }
 
   .st2-triggers {

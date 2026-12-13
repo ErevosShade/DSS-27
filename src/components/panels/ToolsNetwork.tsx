@@ -195,8 +195,14 @@ export default function ToolsNetwork() {
     let raf = 0;
     let last = performance.now();
     let clock = 0;
+    let primed = false;
     const io = new IntersectionObserver((e) => {
       visible = e[0]?.isIntersecting ?? true;
+      if (visible && !primed) {
+        primed = true;
+        clock = Math.max(clock, P.idleAfter);
+        mouse.last = performance.now() - P.idleAfter * 1000;
+      }
       if (visible && animate && !raf) {
         last = performance.now();
         raf = requestAnimationFrame(frame);
