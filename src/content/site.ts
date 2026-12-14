@@ -228,6 +228,10 @@ export const PASSES = {
 
 /* ---------- Past Speakers ("VOICES" section) ---------- */
 export const TESTIMONIALS_TITLE = "VOICES";
+export const TESTIMONIALS_META = {
+  kicker: "PAST SPEAKERS · INDUSTRY & AI PIONEERS",
+  archiveTag: "DSS ARCHIVE",
+};
 export const TESTIMONIALS = [
   {
     name: "Viral Shah",
@@ -249,6 +253,83 @@ export const TESTIMONIALS = [
     quote: "Founder and CEO of Bitscrunch, sharing practical lessons from scaling AI-driven data and blockchain analytics.",
     photo: "/images/speakers/vijay-pravin.jpg",
     alt: "Portrait of Vijay Pravin, Founder and CEO of Bitscrunch",
+  },
+  {
+    name: "Joshua Starmer",
+    role: "Founder & CEO, StatQuest · Past Speaker",
+    quote: "Founder and CEO of StatQuest, breaking down statistics and machine learning intuition into clear, visual foundations.",
+    photo: "/images/speakers/joshua-starmer.jpg",
+    alt: "Portrait of Joshua Starmer, Founder and CEO of StatQuest",
+  },
+  {
+    name: "Krish Naik",
+    role: "Co-founder, iNeuron · Educator · Past Speaker",
+    quote: "Co-founder of iNeuron and renowned AI mentor, helping thousands bridge deep learning theory with production engineering.",
+    photo: "/images/speakers/krish-naik.jpg",
+    alt: "Portrait of Krish Naik, Co-founder of iNeuron and AI educator",
+  },
+  {
+    name: "Usha Rengaraju",
+    role: "Chief Data Scientist & Founder, NeuroAI · Past Speaker",
+    quote: "Chief Data Scientist, Kaggle Grandmaster, and NeuroAI founder inspiring applied research across neuro-inspired AI.",
+    photo: "/images/speakers/usha-rengaraju.jpg",
+    alt: "Portrait of Usha Rengaraju, Chief Data Scientist and Founder of NeuroAI",
+  },
+  {
+    name: "Dipanjan Sarkar",
+    role: "ML Expert & Lead Data Scientist, SIT Academy · Past Speaker",
+    quote: "Machine learning practitioner, author, and Lead Data Scientist sharing end-to-end applied NLP and enterprise AI patterns.",
+    photo: "/images/speakers/dipanjan-sarkar.jpg",
+    alt: "Portrait of Dipanjan Sarkar, ML Expert and Lead Data Scientist",
+  },
+  {
+    name: "Shikhar Goel",
+    role: "CTO, GeeksforGeeks · Past Speaker",
+    quote: "CTO at GeeksforGeeks, offering engineering perspective on scalable platforms, problem-solving culture, and tech careers.",
+    photo: "/images/speakers/shikhar-goel.jpg",
+    alt: "Portrait of Shikhar Goel, CTO at GeeksforGeeks",
+  },
+  {
+    name: "Vishwa Mohan",
+    role: "Co-founder, AIMERZ.ai · Ex-LinkedIn · Past Speaker",
+    quote: "Co-founder of AIMERZ.ai and former engineering leader at LinkedIn, Walmart, and PayPal on modern AI career readiness.",
+    photo: "/images/speakers/vishwa-mohan.jpg",
+    alt: "Portrait of Vishwa Mohan, Co-founder of AIMERZ.ai",
+  },
+  {
+    name: "Neeraj Kumar",
+    role: "Director – Solutions Engineering, Adrosonic · Past Speaker",
+    quote: "Director of Solutions Engineering at Adrosonic, connecting campus innovators with enterprise analytics and consulting leadership.",
+    photo: "/images/speakers/neeraj-kumar.jpg",
+    alt: "Portrait of Neeraj Kumar, Director of Solutions Engineering at Adrosonic",
+  },
+  {
+    name: "Shridhar Mankar",
+    role: "Founder & Educator, 5 Minutes Engineering · Past Speaker",
+    quote: "Founder of 5 Minutes Engineering, distilling computer science and machine learning concepts for fast-learning engineers.",
+    photo: "/images/speakers/shridhar-mankar.jpg",
+    alt: "Portrait of Shridhar Mankar, Founder of 5 Minutes Engineering",
+  },
+  {
+    name: "Siddhartha Samant",
+    role: "AI Lead, Deloitte · Past Speaker",
+    quote: "AI Lead at Deloitte, unpacking how large-scale applied intelligence moves from experimental notebooks into real workflows.",
+    photo: "/images/speakers/siddhartha-samant.jpg",
+    alt: "Portrait of Siddhartha Samant, AI Lead at Deloitte",
+  },
+  {
+    name: "Saurabh Shahane",
+    role: "Kaggle Grandmaster · Founder & CEO, TMLC · Past Speaker",
+    quote: "Kaggle Grandmaster and TMLC Founder & CEO sharing competitive ML workflows, feature discipline, and experimentation.",
+    photo: "/images/speakers/saurabh-shahane.jpg",
+    alt: "Portrait of Saurabh Shahane, Kaggle Grandmaster and Founder of TMLC",
+  },
+  {
+    name: "Nikhil Saini",
+    role: "Founder & CEO, Iris Aerial Innovations · Past Speaker",
+    quote: "Founder and CEO of Iris Aerial Innovations and Bixtop.com, exploring autonomous systems and deep-tech entrepreneurship.",
+    photo: "/images/speakers/nikhil-saini.jpg",
+    alt: "Portrait of Nikhil Saini, Founder and CEO of Iris Aerial Innovations",
   },
 ];
 
