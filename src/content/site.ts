@@ -81,16 +81,40 @@ export const STATEMENT = {
   aboutStrong: "See you in 2027.",
 };
 
-/* Partner strip — DSS'27 sponsorship tiers, revealed soon. */
+/* Partner strip — DSS'27 sponsorship tiers plus previous edition sponsors. */
 export const PARTNERS = {
   label: "Partners",
-  caption: "ORGANISATIONS BACKING DSS 27",
+  caption: "ORGANISATIONS BACKING DSS · PREVIOUS PARTNERS & DSS '27 SLOTS",
+  previousLabel: "PREVIOUS SPONSORS",
   slots: [
     { tier: "TITLE SPONSOR", status: "REVEALED SOON", dot: "#e0492a" },
     { tier: "DIAMOND SPONSOR", status: "REVEALED SOON", dot: "#3b5bd9" },
     { tier: "GOLD SPONSOR", status: "REVEALED SOON", dot: "#f5c518" },
     { tier: "SILVER SPONSOR", status: "REVEALED SOON", dot: "#d8ff00" },
     { tier: "TECH PARTNER", status: "COMING SOON", dot: "#aeaea8" },
+  ],
+  previous: [
+    { tier: "PAST TITLE", status: "ADROSONIC", dot: "#e0492a" },
+    { tier: "PAST TITLE", status: "AIMERZ.ai", dot: "#3b5bd9" },
+    { tier: "PAST PARTNER", status: "VMWARE", dot: "#f5c518" },
+    { tier: "PAST PARTNER", status: "JETBRAINS", dot: "#d8ff00" },
+    { tier: "CODING PARTNER", status: "GEEKSFORGEEKS", dot: "#f5c518" },
+    { tier: "PLATFORM", status: "UNSTOP", dot: "#3b5bd9" },
+    { tier: "ED-TECH", status: "CODING NINJAS", dot: "#e0492a" },
+    { tier: "PRODUCT", status: "BALSAMIQ", dot: "#aeaea8" },
+    { tier: "PRODUCT", status: "TASKADE", dot: "#d8ff00" },
+    { tier: "SPONSOR", status: "PHOENIX GLOBAL", dot: "#f5c518" },
+    { tier: "SPONSOR", status: "FLOXUS", dot: "#3b5bd9" },
+    { tier: "SPONSOR", status: "FOXMULA", dot: "#aeaea8" },
+    { tier: "CERT PARTNER", status: "GIVE MY CERTIFICATE", dot: "#d8ff00" },
+    { tier: "AI PARTNER", status: "TMLC", dot: "#e0492a" },
+    { tier: "SPONSOR", status: "MINDYOURLOGIC", dot: "#f5c518" },
+    { tier: "SPONSOR", status: "FOREIGNADMITS", dot: "#3b5bd9" },
+    { tier: "DATA PARTNER", status: "DPHI", dot: "#d8ff00" },
+    { tier: "SPONSOR", status: "CODE WARRIORS", dot: "#aeaea8" },
+    { tier: "SPONSOR", status: "DEVS DUNGEON", dot: "#e0492a" },
+    { tier: "SPONSOR", status: "INMOVIDU", dot: "#f5c518" },
+    { tier: "MEDIA PARTNER", status: "NERD FOR TECH", dot: "#aeaea8" },
   ],
 };
 

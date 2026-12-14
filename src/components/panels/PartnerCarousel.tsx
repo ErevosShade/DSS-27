@@ -4,15 +4,16 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { usePixelFill } from "@/hooks/usePixelFill";
 import { PARTNERS } from "@/content/site";
 
-/* "Partners" strip with pixel-hover arrow buttons and drag/swipe ("Revealed soon" for DSS'27). */
-const SLOTS = PARTNERS.slots;
+/* "Partners" strip with pixel-hover arrow buttons, drag/swipe, DSS'27 slots, and previous sponsors. */
+type Mode = "slots" | "previous";
 
 const C = {
   label: PARTNERS.label,
   caption: PARTNERS.caption,
+  previousLabel: PARTNERS.previousLabel,
   perView: 4,
-  minCellWidth: 170,
-  rowHeight: 128,
+  minCellWidth: 165,
+  rowHeight: 112,
   bg: "#0c0c0c",
   border: "#33332a",
   divider: "#77776f",
@@ -72,22 +73,26 @@ function NavButton({ dir, onClick, enabled, style }: { dir: "left" | "right"; on
 export default function PartnerCarousel({ frameRight = true }: { frameRight?: boolean }) {
   const viewport = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
-  const count = SLOTS.length;
+  const [mode, setMode] = useState<Mode>("slots");
+  const activeList = mode === "slots" ? PARTNERS.slots : PARTNERS.previous;
+  const count = activeList.length;
   const per = width > 0 ? Math.max(1, Math.min(C.perView, count, Math.floor(width / Math.max(60, C.minCellWidth)))) : Math.min(C.perView, count);
   const loops = count > per;
   const cell = width > 0 ? (width + 1) / per : 0;
-  const items = loops ? [...SLOTS, ...SLOTS, ...SLOTS, ...SLOTS] : SLOTS;
+  const items = loops ? [...activeList, ...activeList, ...activeList, ...activeList] : activeList;
   const home = loops ? count : 0;
   const [index, setIndex] = useState(home);
   const [animate, setAnimate] = useState(false);
-  // Jump back to the home slot without animating when the layout changes.
-  const resetKey = `${count}|${per}|${loops}|${home}`;
+
+  // Jump back to the home slot without animating when tab or layout changes.
+  const resetKey = `${mode}|${count}|${per}|${loops}|${home}`;
   const [lastReset, setLastReset] = useState(resetKey);
   if (lastReset !== resetKey) {
     setLastReset(resetKey);
     setAnimate(false);
     setIndex(home);
   }
+
   const indexRef = useRef(index);
   const drag = useRef({ active: false, startX: 0, startY: 0, dx: 0 });
   const [dragX, setDragX] = useState(0);
@@ -201,7 +206,7 @@ export default function PartnerCarousel({ frameRight = true }: { frameRight?: bo
   const offset = cell > 0 ? index * cell - dragX : 0;
   const basis = cell > 0 ? `${cell}px` : `${100 / per}%`;
   const btn: CSSProperties = {
-    width: 56,
+    width: 48,
     alignSelf: "stretch",
     display: "flex",
     alignItems: "center",
@@ -217,11 +222,33 @@ export default function PartnerCarousel({ frameRight = true }: { frameRight?: bo
 
   return (
     <div style={{ position: "relative", width: "100%", background: C.bg, borderTop: LINE, borderRight: frameRight ? LINE : "none", boxSizing: "border-box", overflow: "hidden" }}>
-      <div style={{ display: "flex", alignItems: "stretch", justifyContent: "space-between", borderBottom: LINE, minHeight: 48 }}>
-        <div style={{ display: "flex", alignItems: "center", padding: "0 24px", fontFamily: MONO, fontSize: 12, letterSpacing: "0.18em", lineHeight: "1em", textTransform: "uppercase", color: C.text }}>
+      <div style={{ display: "flex", alignItems: "stretch", justifyContent: "space-between", borderBottom: LINE, minHeight: 44 }}>
+        <div style={{ display: "flex", alignItems: "center", padding: "0 20px", fontFamily: MONO, fontSize: 12, letterSpacing: "0.18em", lineHeight: "1em", textTransform: "uppercase", color: C.text }}>
           {C.label}
         </div>
         <div style={{ display: "flex", alignItems: "stretch" }}>
+          <div className="partner-tabs" role="tablist" aria-label="Sponsor views">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === "slots"}
+              className={`partner-tab ${mode === "slots" ? "is-active" : ""}`}
+              onClick={() => setMode("slots")}
+            >
+              <span style={{ width: 5, height: 5, background: mode === "slots" ? "#e0492a" : C.divider, flex: "none" }} />
+              <span>DSS &apos;27</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === "previous"}
+              className={`partner-tab ${mode === "previous" ? "is-active" : ""}`}
+              onClick={() => setMode("previous")}
+            >
+              <span style={{ width: 5, height: 5, background: mode === "previous" ? "#d8ff00" : C.divider, flex: "none" }} />
+              <span>PREVIOUS ({PARTNERS.previous.length})</span>
+            </button>
+          </div>
           <NavButton dir="left" onClick={() => move(-per)} enabled={loops} style={btn} />
           <NavButton dir="right" onClick={() => move(per)} enabled={loops} style={btn} />
         </div>
@@ -237,7 +264,7 @@ export default function PartnerCarousel({ frameRight = true }: { frameRight?: bo
           }}
         >
           {items.map((slot, i) => (
-            <div key={i} style={{ flex: `0 0 ${basis}`, display: "flex" }}>
+            <div key={`${mode}-${i}`} style={{ flex: `0 0 ${basis}`, display: "flex" }}>
               <div
                 style={{
                   flex: "1 1 auto",
@@ -248,10 +275,11 @@ export default function PartnerCarousel({ frameRight = true }: { frameRight?: bo
                   alignItems: "center",
                   justifyContent: "center",
                   gap: 8,
-                  padding: "0 16px",
+                  padding: "0 14px",
                   boxSizing: "border-box",
                   userSelect: "none",
                   pointerEvents: "none",
+                  textAlign: "center",
                 }}
               >
                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
@@ -260,7 +288,7 @@ export default function PartnerCarousel({ frameRight = true }: { frameRight?: bo
                     {slot.tier}
                   </span>
                 </div>
-                <span style={{ fontFamily: MONO, fontSize: 12, fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: C.text, whiteSpace: "nowrap" }}>
+                <span style={{ fontFamily: MONO, fontSize: 12, fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", color: mode === "previous" ? "#f2f2f0" : C.text, whiteSpace: "nowrap" }}>
                   {slot.status}
                 </span>
               </div>
@@ -269,7 +297,43 @@ export default function PartnerCarousel({ frameRight = true }: { frameRight?: bo
           ))}
         </div>
       </div>
-      <div style={{ borderTop: LINE, padding: "12px 24px", fontFamily: MONO, fontSize: 11, fontWeight: 400, letterSpacing: "0.1em", lineHeight: "1.4em", textTransform: "uppercase", color: C.logo }}>
+      <div className="partner-prev-bar">
+        <button
+          type="button"
+          className="partner-prev-tag"
+          onClick={() => setMode((m) => (m === "previous" ? "slots" : "previous"))}
+          title="Toggle full previous sponsors view"
+        >
+          <span style={{ width: 5, height: 5, background: "#f5c518", flex: "none" }} />
+          <span>{C.previousLabel}</span>
+        </button>
+        <div className="partner-prev-marquee">
+          <div className="partner-prev-track">
+            <div className="partner-prev-group">
+              {PARTNERS.previous.map((s) => (
+                <button
+                  type="button"
+                  key={s.status}
+                  className="partner-prev-item"
+                  onClick={() => setMode("previous")}
+                >
+                  <span style={{ width: 5, height: 5, background: s.dot, flex: "none" }} />
+                  <span>{s.status}</span>
+                </button>
+              ))}
+            </div>
+            <div className="partner-prev-group partner-prev-dup" aria-hidden="true">
+              {PARTNERS.previous.map((s) => (
+                <span key={`${s.status}-dup`} className="partner-prev-item">
+                  <span style={{ width: 5, height: 5, background: s.dot, flex: "none" }} />
+                  <span>{s.status}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style={{ borderTop: LINE, padding: "11px 20px", fontFamily: MONO, fontSize: 10.5, fontWeight: 400, letterSpacing: "0.1em", lineHeight: "1.4em", textTransform: "uppercase", color: C.logo }}>
         {C.caption}
       </div>
     </div>
