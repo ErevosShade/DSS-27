@@ -88,6 +88,7 @@ function SpeakerCard({
           src={item.photo}
           alt={duplicate ? "" : item.alt}
           fill
+          loading="eager"
           sizes="(max-width: 640px) 80vw, 350px"
           style={{ objectPosition: "center 20%" }}
         />
