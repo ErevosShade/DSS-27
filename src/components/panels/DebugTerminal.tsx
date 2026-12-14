@@ -46,7 +46,8 @@ function makeRows(seed: number, n: number): Row[] {
   });
 }
 
-const T = { reveal: 0.018, scan: 0.065, found: 1.5, fix: 0.9, rest: 0.025, hold: 2.2, out: 0.4, pause: 0.35 };
+const TYPE_CPS = 13;
+const T = { reveal: 0.036, scan: 0.115, found: 2.3, fix: 1.5, rest: 0.048, hold: 3.1, out: 0.65, pause: 0.55 };
 
 export default function DebugTerminal({ className }: { className?: string }) {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -107,7 +108,7 @@ export default function DebugTerminal({ className }: { className?: string }) {
       ctx.fillText(s, Math.round(x + 13), Math.round(y - 2));
     };
 
-    const typeEnd = () => DT.runs[runIdx].prompt.length / 24 + T.pause;
+    const typeEnd = () => DT.runs[runIdx].prompt.length / TYPE_CPS + T.pause;
     let end = Infinity;
 
     function draw() {
@@ -197,7 +198,10 @@ export default function DebugTerminal({ className }: { className?: string }) {
     let lastTyped = -1;
     const tick = (now: number) => {
       raf = 0;
-      t += last ? Math.min(0.1, (now - last) / 1000) : 0;
+      const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
+      // Gently decelerate subsequent sequential runs so each cycle remains readable.
+      const seqScale = Math.max(0.75, 1 - runIdx * 0.12);
+      t += dt * seqScale;
       last = now;
       if (t > end + T.out) {
         runIdx = (runIdx + 1) % DT.runs.length;
@@ -206,7 +210,7 @@ export default function DebugTerminal({ className }: { className?: string }) {
         end = Infinity;
         setRun(runIdx);
       }
-      const ty = Math.min(DT.runs[runIdx].prompt.length, Math.floor(t * 24));
+      const ty = Math.min(DT.runs[runIdx].prompt.length, Math.floor(t * TYPE_CPS));
       if (ty !== lastTyped) setTyped((lastTyped = ty));
       draw();
       if (visible) raf = requestAnimationFrame(tick);

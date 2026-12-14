@@ -16,10 +16,10 @@ function TrustBy({ phase2 }: { phase2: boolean }) {
     if (!el || prefersReducedMotion()) return;
     return attachTextMorph(el, {
       px: 3,
-      ms: 1200,
+      ms: 2600,
       delay: 0,
       ease: cubicBezier(0.65, 0, 0.35, 1),
-      stagger: 1,
+      stagger: 1.25,
       scatter: 1.5,
       flashShare: 0.4,
       flashes: ["#f5c518", "#3b5bd9"],
@@ -134,8 +134,8 @@ export default function About() {
         <div ref={infOff} style={{ height: "50svh" }} />
         <div style={{ height: "15svh" }} />
         <div ref={trustOn} style={{ height: "50svh" }} />
-        <div ref={trustVariant} style={{ height: "50svh" }} />
-        <div style={{ height: "100svh" }} />
+        <div ref={trustVariant} style={{ height: "65svh" }} />
+        <div style={{ height: "145svh" }} />
       </div>
     </section>
   );
