@@ -1,4 +1,4 @@
-/* ---------- Testimonials ---------- */
+/* ---------- Testimonials / Voices Marquee ---------- */
 .testi {
   position: relative;
   display: flex;
@@ -32,46 +32,236 @@
 
 .testi-head {
   position: relative;
-  padding: 60px 32px 32px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 60px 32px 28px;
   box-shadow: inset 0 -1px 0 var(--line);
 }
 
-.testi-cards {
-  display: flex;
-  align-items: stretch;
-}
-
-.testi-line {
-  width: 1px;
-  align-self: stretch;
-  flex: none;
-  background: var(--line);
-}
-
-.testi-card {
-  flex: 1 0 0;
-  width: 1px;
+.testi-head-main {
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  padding: 44px 32px 36px;
+  gap: 10px;
+}
+
+.testi-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dots);
+}
+
+.testi-controls {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--line);
   background: var(--bg);
+  height: 40px;
+  flex: none;
+}
+
+.testi-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.testi-status-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--lime);
+  flex: none;
+  transition: background 0.25s ease;
+}
+
+.testi-status-dot.is-paused {
+  background: var(--yellow);
+}
+
+.testi-ctrl-btn {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-left: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.testi-ctrl-btn.is-hover {
+  color: #fff;
+}
+
+.testi-ctrl-arrow {
+  width: 44px;
+}
+
+.testi-ctrl-toggle {
+  padding: 0 14px;
+  min-width: 92px;
+}
+
+.testi-ctrl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.testi-ctrl-inner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* ---------- Marquee Viewport & Track ---------- */
+.testi-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-image: radial-gradient(circle, rgba(119, 119, 111, 0.24) 1px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+
+.testi-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.testi-fade-left {
+  left: 0;
+  background: linear-gradient(to right, var(--bg), transparent);
+}
+
+.testi-fade-right {
+  right: 0;
+  background: linear-gradient(to left, var(--bg), transparent);
+}
+
+.testi-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .testi-track {
+    animation: testi-marquee 68s linear infinite;
+  }
+
+  .testi-viewport:hover .testi-track,
+  .testi-viewport:focus-within .testi-track,
+  .testi-viewport.is-paused .testi-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes testi-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.testi-group {
+  display: flex;
+  align-items: stretch;
+  flex: none;
+}
+
+/* ---------- Card ---------- */
+.testi-card {
+  position: relative;
+  flex: none;
+  width: clamp(296px, 25vw, 356px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px 26px 28px;
+  background: var(--bg);
+  border-right: 1px solid var(--line);
+  transition: background 0.25s ease;
+}
+
+.testi-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--card-accent, var(--line));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.testi-card:hover {
+  background: #10100e;
+}
+
+.testi-card:hover::before {
+  transform: scaleX(1);
+}
+
+.testi-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dots);
+}
+
+.testi-card-idx {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
 }
 
 .testi-accent {
   display: block;
-  width: 12px;
-  height: 12px;
+  width: 9px;
+  height: 9px;
   flex: none;
 }
 
-.testi-quote {
-  font-family: var(--mono);
-  font-weight: 500;
-  font-size: 21px;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  color: var(--ink);
+.testi-card-tag {
+  font-size: 10px;
+  color: var(--dots);
 }
 
 .testi-photo {
@@ -80,6 +270,7 @@
   aspect-ratio: 1.3333;
   flex: none;
   overflow: hidden;
+  background: #141412;
 }
 
 .testi-photo img {
@@ -89,6 +280,13 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .testi-card:hover .testi-photo img {
+    transform: scale(1.04);
+  }
 }
 
 .testi-photo::after {
@@ -99,51 +297,138 @@
   pointer-events: none;
 }
 
+.testi-photo-corner {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.testi-card:hover .testi-photo-corner {
+  opacity: 1;
+}
+
+.testi-quote {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  flex: 1 0 auto;
+}
+
 .testi-meta {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(119, 119, 111, 0.45);
 }
 
 .testi-name {
   font-family: var(--mono);
   font-weight: 500;
   font-size: 13px;
-  line-height: 1.2;
+  line-height: 1.25;
   color: var(--ink);
 }
 
 .testi-role {
   font-family: var(--mono);
-  font-size: 11px;
-  line-height: 1.3;
-  letter-spacing: 0.04em;
+  font-size: 10.5px;
+  line-height: 1.35;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--dots);
 }
 
-@media (max-width: 960px) {
-  .testi-head {
-    padding: 48px 20px 24px;
+/* ---------- Footer Bar ---------- */
+.testi-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 32px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dots);
+}
+
+.testi-foot-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.testi-blocks {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.testi-blocks span {
+  width: 6px;
+  height: 6px;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testi-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
   }
 
-  .testi-cards {
-    flex-direction: column;
-  }
-
-  .testi-line {
-    width: 100%;
-    height: 1px;
+  .testi-group-dup {
+    display: none;
   }
 
   .testi-card {
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 960px) {
+  .testi-head {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 44px 20px 22px;
+    gap: 18px;
+  }
+
+  .testi-controls {
     width: 100%;
-    flex: none;
-    padding: 32px 20px;
-    gap: 20px;
+  }
+
+  .testi-status {
+    flex: 1 1 auto;
+  }
+
+  .testi-card {
+    width: clamp(268px, 78vw, 320px);
+    padding: 24px 20px;
+    gap: 16px;
   }
 
   .testi-quote {
-    font-size: clamp(17px, 4.5vw, 21px);
+    font-size: 14px;
+  }
+
+  .testi-fade {
+    width: 20px;
+  }
+
+  .testi-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 20px;
+    gap: 6px;
   }
 }
