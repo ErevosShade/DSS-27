@@ -171,3 +171,65 @@
 .hiw-spacer {
   height: 65vh;
 }
+
+@media (max-width: 960px) {
+  .hiw-sticky {
+    position: static;
+    min-height: 0;
+  }
+
+  .hiw-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hiw-card-wrap {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hiw-card {
+    padding-left: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hiw-card-wrap:last-child .hiw-card {
+    border-bottom: 0;
+  }
+
+  .hiw-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    height: auto;
+  }
+
+  .hiw-bar .spb-fill {
+    width: 100% !important;
+    height: var(--spb-p, 0%);
+  }
+
+  .hiw-bar .spb-cap {
+    left: 0 !important;
+    width: 100%;
+    height: 8px;
+    top: max(0px, calc(var(--spb-p, 0%) - 8px));
+  }
+
+  .hiw-top {
+    padding: 28px 20px 20px;
+  }
+
+  .hiw-number {
+    font-size: clamp(48px, 12vw, 72px);
+  }
+
+  .hiw-bottom {
+    padding: 20px 20px 28px;
+  }
+
+  .hiw-triggers {
+    display: none;
+  }
+}

@@ -95,7 +95,7 @@ export default function PixelAutomata() {
             }
           }
       }
-      if (living && frame % 6 === 0) {
+      if (living && frame % 10 === 0) {
         let any = false;
         for (let y = 0; y < gy; y++)
           for (let x = 0; x < gx; x++) {
@@ -117,7 +117,7 @@ export default function PixelAutomata() {
       if (living || warm) {
         let max = 0;
         for (let i = 0; i < gx * gy; i++) {
-          const v = alive[i] ? 1 : heat[i] * 0.8;
+          const v = alive[i] ? 1 : heat[i] * 0.87;
           heat[i] = v;
           if (v > max) max = v;
         }

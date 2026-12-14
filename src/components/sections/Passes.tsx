@@ -62,6 +62,8 @@ type Plan = {
   description: string;
   features: [string, string][];
   button: string;
+  href?: string;
+  kicker?: string;
   featured?: boolean;
 };
 
@@ -83,7 +85,7 @@ function PlanCard({ plan, yearly, setYearly }: { plan: Plan; yearly: boolean; se
             <BillingToggle yearly={yearly} onChange={setYearly} />
           </>
         ) : (
-          <p className="plan-mono plan-muted">{PASSES.kicker}</p>
+          <p className="plan-mono plan-muted">{plan.kicker ?? PASSES.kicker}</p>
         )}
       </div>
       <div className="plan-name-row">
@@ -108,7 +110,7 @@ function PlanCard({ plan, yearly, setYearly }: { plan: Plan; yearly: boolean; se
         ))}
       </div>
       <div className="plan-spacer" />
-      <PixelHover className="cta cta-orange plan-cta" fill={f ? "#f2f2f0" : "#0c0c0c"} hoverText={f ? "#0c0c0c" : "#f2f2f0"}>
+      <PixelHover href={plan.href} className="cta cta-orange plan-cta" fill={f ? "#f2f2f0" : "#0c0c0c"} hoverText={f ? "#0c0c0c" : "#f2f2f0"}>
         {plan.button}
       </PixelHover>
       {f && (
@@ -126,14 +128,22 @@ function PlanCard({ plan, yearly, setYearly }: { plan: Plan; yearly: boolean; se
 export default function Passes() {
   const [yearly, setYearly] = useState(false);
   const [p0, p1, p2] = PASSES.plans;
+  const activeFeatures = (yearly && p1.earlyFeatures) || p1.features;
   const plans: Plan[] = [
     { ...p0, period: p0.period, features: p0.features.map((f, i) => [f, [BLUE, YELLOW, LIME][i]] as [string, string]) },
-    { ...p1, price: (yearly && p1.earlyPrice) || p1.price, features: p1.features.map((f) => [f, ORANGE] as [string, string]), featured: true },
+    {
+      ...p1,
+      name: (yearly && p1.earlyName) || p1.name,
+      price: (yearly && p1.earlyPrice) || p1.price,
+      description: (yearly && p1.earlyDescription) || p1.description,
+      features: activeFeatures.map((f) => [f, ORANGE] as [string, string]),
+      featured: true,
+    },
     { ...p2, features: p2.features.map((f, i) => [f, [BLUE, YELLOW, LIME, ORANGE][i]] as [string, string]) },
   ];
 
   return (
-    <section className="pricing">
+    <section className="pricing" id="past-competitions">
       <header className="pricing-head">
         <div className="pricing-title-group">
           <WordsAppear text={PASSES.title} className="section-title pricing-title" ms={800} stagger={75} />

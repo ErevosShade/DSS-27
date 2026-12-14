@@ -17,6 +17,7 @@ export default function ScrollProgressBar({ trigger, color, reference = 0.5, smo
     let shown = -1;
     const paint = (p: number) => {
       const pct = `${(p * 100).toFixed(3)}%`;
+      el.style.setProperty("--spb-p", pct);
       if (fill.current) fill.current.style.width = pct;
       if (cap.current) {
         cap.current.style.opacity = p > 0.001 ? "1" : "0";
@@ -26,10 +27,17 @@ export default function ScrollProgressBar({ trigger, color, reference = 0.5, smo
     const tick = () => {
       let target = 0;
       const t = trigger.current;
-      if (t) {
-        const r = t.getBoundingClientRect();
+      const tr = t ? t.getBoundingClientRect() : null;
+      if (tr && tr.height > 0) {
         const line = window.innerHeight * reference;
-        target = r.height > 0 ? Math.min(1, Math.max(0, (line - r.top) / r.height)) : 0;
+        target = Math.min(1, Math.max(0, (line - tr.top) / tr.height));
+      } else {
+        const card = el.closest(".hiw-card");
+        const cr = card ? card.getBoundingClientRect() : null;
+        if (cr && cr.height > 0) {
+          const line = window.innerHeight * 0.65;
+          target = Math.min(1, Math.max(0, (line - cr.top) / cr.height));
+        }
       }
       shown = shown < 0 ? target : shown + (target - shown) * smoothing;
       if (Math.abs(target - shown) < 5e-4) shown = target;

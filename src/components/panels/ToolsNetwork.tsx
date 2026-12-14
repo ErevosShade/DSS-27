@@ -126,10 +126,12 @@ export default function ToolsNetwork() {
     };
     const blocked = (l: number, t: number, r: number, b: number) => avoid.some((a) => l < a.r && r > a.l && t < a.b && b > a.t);
 
+    const curGap = () => Math.max(40, W < 540 ? 64 : P.gridGap);
+
     const layout = () => {
       measureText();
       const rnd = mulberry(Math.round(P.seed) * 7919 + apps.length);
-      const gap = Math.max(40, P.gridGap);
+      const gap = curGap();
       const cols = Math.max(2, Math.floor(W / gap));
       const rows = Math.max(2, Math.floor(H / gap));
       const ox = (W - (cols - 1) * gap) / 2;
@@ -193,8 +195,14 @@ export default function ToolsNetwork() {
     let raf = 0;
     let last = performance.now();
     let clock = 0;
+    let primed = false;
     const io = new IntersectionObserver((e) => {
       visible = e[0]?.isIntersecting ?? true;
+      if (visible && !primed) {
+        primed = true;
+        clock = Math.max(clock, P.idleAfter);
+        mouse.last = performance.now() - P.idleAfter * 1000;
+      }
       if (visible && animate && !raf) {
         last = performance.now();
         raf = requestAnimationFrame(frame);
@@ -251,7 +259,7 @@ export default function ToolsNetwork() {
 
     /* Grid points and cell centres the agent may rest on. */
     const spots = () => {
-      const gap = Math.max(40, P.gridGap);
+      const gap = curGap();
       const out: Pt[] = [];
       const r = P.agentSize / 2;
       const pad = r + P.agentSize / 2;
@@ -275,7 +283,7 @@ export default function ToolsNetwork() {
       const nearest = (list: Pt[]) => list.reduce((a, b) => (dist(b) < dist(a) ? b : a), list[0]);
       const clear = all.filter((p) => clearOf(p, nodes));
       const c = clear.length ? nearest(clear) : null;
-      return c && dist(c) < Math.max(40, P.gridGap) * 1.6 ? c : nearest(all);
+      return c && dist(c) < curGap() * 1.6 ? c : nearest(all);
     };
     const pickIdle = () => {
       if (!nodes.length) return null;
@@ -293,7 +301,7 @@ export default function ToolsNetwork() {
         .map((e) => e.n);
       const cx = group.reduce((s, n) => s + n.x, 0) / group.length;
       const cy = group.reduce((s, n) => s + n.y, 0) / group.length;
-      const gap = Math.max(40, P.gridGap);
+      const gap = curGap();
       const dc = (p: Pt) => Math.hypot(p.x - cx, p.y - cy);
       const near = spots()
         .filter((p) => dc(p) < gap * 2.2 && clearOf(p, group))

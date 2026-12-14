@@ -6,7 +6,7 @@ import { useInViewOnce } from "@/components/effects/Reveal";
 /* Framer "appear by line" text effect: each rendered line fades up out of a 10px blur,
    lines staggered by 50ms, once the whole block is in view. */
 export default function LinesAppear({ text, className }: { text: string; className?: string }) {
-  const [ref, seen] = useInViewOnce<HTMLParagraphElement>(1);
+  const [ref, seen] = useInViewOnce<HTMLParagraphElement>(0.15);
   const [lines, setLines] = useState<number[]>([]);
   const words = text.split(" ");
   const spans = useRef<(HTMLSpanElement | null)[]>([]);

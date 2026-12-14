@@ -16,7 +16,7 @@ export function useInViewOnce<T extends Element>(threshold = 0) {
           io.disconnect();
         }
       },
-      { threshold },
+      { threshold, rootMargin: threshold === 0 ? "80px 0px 80px 0px" : undefined },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -64,7 +64,7 @@ export function FadeUp({ children, delay = 0, ms = 600, ease = "cubic-bezier(0.3
 
 /* Word-by-word appear used on section headings (threshold 1, .07s stagger). */
 export function WordsAppear({ text, as: Tag = "h2", className, ms = 700, stagger = 70 }: { text: string; as?: "h2" | "h3" | "p"; className?: string; ms?: number; stagger?: number }) {
-  const [ref, seen] = useInViewOnce<HTMLHeadingElement>(1);
+  const [ref, seen] = useInViewOnce<HTMLHeadingElement>(0.15);
   const words = text.split(" ");
   return (
     <Tag ref={ref} className={className}>

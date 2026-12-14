@@ -46,7 +46,8 @@ function makeRows(seed: number, n: number): Row[] {
   });
 }
 
-const T = { reveal: 0.018, scan: 0.065, found: 1.5, fix: 0.9, rest: 0.025, hold: 2.2, out: 0.4, pause: 0.35 };
+const TYPE_CPS = 13;
+const T = { reveal: 0.036, scan: 0.115, found: 2.3, fix: 1.5, rest: 0.048, hold: 3.1, out: 0.65, pause: 0.55 };
 
 export default function DebugTerminal({ className }: { className?: string }) {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -79,12 +80,12 @@ export default function DebugTerminal({ className }: { className?: string }) {
       canvas.style.height = `${H}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       setFontSize(clamp(W * 0.028, 12, 20));
-      n = Math.max(8, Math.floor((H * 0.92 - H * 0.13) / PITCH));
+      n = Math.max(8, Math.min(240, Math.floor((H * 0.92 - H * 0.13) / PITCH)));
     };
     const newRun = () => {
-      rows = makeRows(101 + runIdx * 7, 80);
-      bug = Math.floor(n * 0.42);
-      rows[bug] = { indent: Math.max(1, rows[bug].indent), bars: [{ w: 42, kind: 9, o: 1 }], mark: false };
+      rows = makeRows(101 + runIdx * 7, Math.max(80, n));
+      bug = Math.min(rows.length - 1, Math.floor(n * 0.42));
+      rows[bug] = { indent: Math.max(1, rows[bug]?.indent ?? 1), bars: [{ w: 42, kind: 9, o: 1 }], mark: false };
     };
     layout();
     newRun();
@@ -107,7 +108,7 @@ export default function DebugTerminal({ className }: { className?: string }) {
       ctx.fillText(s, Math.round(x + 13), Math.round(y - 2));
     };
 
-    const typeEnd = () => DT.runs[runIdx].prompt.length / 24 + T.pause;
+    const typeEnd = () => DT.runs[runIdx].prompt.length / TYPE_CPS + T.pause;
     let end = Infinity;
 
     function draw() {
@@ -120,7 +121,7 @@ export default function DebugTerminal({ className }: { className?: string }) {
       const maxX = W * 0.93;
       const top = H * 0.13;
       const local = t - t0;
-      const shown = Math.min(n, Math.floor(local / T.reveal));
+      const shown = Math.min(n, rows.length, Math.floor(local / T.reveal));
       const scanStart = n * T.reveal;
       const foundAt = scanStart + bug * T.scan;
       const fixAt = foundAt + T.found;
@@ -138,6 +139,7 @@ export default function DebugTerminal({ className }: { className?: string }) {
 
       for (let i = 0; i < shown; i++) {
         const row = rows[i];
+        if (!row) continue;
         const y = top + i * PITCH;
         if (i === cur) {
           rect(gx + 18, y - 2, maxX - gx - 18, BAR_H + 4, i === bug && !fixed ? C.orange : C.lime, i === bug && !fixed ? 0.16 : 0.28);
@@ -178,6 +180,7 @@ export default function DebugTerminal({ className }: { className?: string }) {
 
     const ro = new ResizeObserver(() => {
       layout();
+      if (n > rows.length) newRun();
       draw();
     });
     ro.observe(box);
@@ -195,7 +198,10 @@ export default function DebugTerminal({ className }: { className?: string }) {
     let lastTyped = -1;
     const tick = (now: number) => {
       raf = 0;
-      t += last ? Math.min(0.1, (now - last) / 1000) : 0;
+      const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
+      // Gently decelerate subsequent sequential runs so each cycle remains readable.
+      const seqScale = Math.max(0.75, 1 - runIdx * 0.12);
+      t += dt * seqScale;
       last = now;
       if (t > end + T.out) {
         runIdx = (runIdx + 1) % DT.runs.length;
@@ -204,7 +210,7 @@ export default function DebugTerminal({ className }: { className?: string }) {
         end = Infinity;
         setRun(runIdx);
       }
-      const ty = Math.min(DT.runs[runIdx].prompt.length, Math.floor(t * 24));
+      const ty = Math.min(DT.runs[runIdx].prompt.length, Math.floor(t * TYPE_CPS));
       if (ty !== lastTyped) setTyped((lastTyped = ty));
       draw();
       if (visible) raf = requestAnimationFrame(tick);

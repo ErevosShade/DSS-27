@@ -335,3 +335,43 @@
     border-color: #e0492a;
   }
 }
+
+@media (max-width: 960px) {
+  .pricing-head {
+    padding: 48px 20px 24px;
+    gap: 16px;
+  }
+
+  .pricing-toggle-row {
+    display: none;
+  }
+
+  .pricing-plans {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .plan-slot {
+    width: 100%;
+    flex: none;
+    height: auto;
+  }
+
+  .plan-line {
+    width: 100%;
+    height: 1px;
+  }
+
+  .plan {
+    height: auto;
+    padding: 28px 20px;
+  }
+
+  .plan-price {
+    font-size: clamp(40px, 11vw, 54.08px);
+  }
+
+  .plan-desc {
+    white-space: normal;
+  }
+}
