@@ -93,6 +93,7 @@ export default function About() {
       if (off > 0) set(t2.current, 1 - off, 1 - 0.2 * off);
       else set(t2.current, on, 1.2 - 0.2 * on);
       const tb = prog(trustOn.current);
+      if (t2.current) t2.current.style.display = tb > 0 ? "none" : "";
       if (tb > 0) set(t2.current, 0, 0.8);
       if (trust.current) {
         trust.current.style.opacity = String(tb);
