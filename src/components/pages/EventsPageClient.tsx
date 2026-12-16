@@ -9,6 +9,7 @@ import { FadeUp, WordsAppear } from "@/components/effects/Reveal";
 import LinesAppear from "@/components/effects/LinesAppear";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import ScrambleText from "@/components/ui/ScrambleText";
+import EventTimelineMatrix from "@/components/ui/EventTimelineMatrix";
 import type { EventDossier, TrackCategory as BaseTrackCategory } from "@/lib/data/types";
 
 type TrackCategory = "ALL" | BaseTrackCategory;
@@ -42,6 +43,8 @@ export default function EventsPageClient({ initialEvents }: { initialEvents: Eve
             className="sub-lead"
           />
         </section>
+
+        <EventTimelineMatrix />
 
         <div className="sub-filter-bar">
           <div className="sub-filter-group" role="tablist" aria-label="Filter events by track">

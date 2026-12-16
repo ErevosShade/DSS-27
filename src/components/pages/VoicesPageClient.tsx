@@ -9,6 +9,7 @@ import PixelHover from "@/components/effects/PixelHover";
 import { FadeUp, WordsAppear } from "@/components/effects/Reveal";
 import LinesAppear from "@/components/effects/LinesAppear";
 import SpotlightCard from "@/components/ui/SpotlightCard";
+import VoicesSpotlightCarousel from "@/components/ui/VoicesSpotlightCarousel";
 import { TESTIMONIALS_META } from "@/content/site";
 import type { SpeakerVoice, VoiceGroup } from "@/lib/data/types";
 
@@ -42,6 +43,8 @@ export default function VoicesPageClient({ initialVoices }: { initialVoices: Spe
             className="sub-lead"
           />
         </section>
+
+        <VoicesSpotlightCarousel speakers={initialVoices} />
 
         <div className="sub-filter-bar">
           <div className="sub-filter-group" role="tablist" aria-label="Filter speakers">
