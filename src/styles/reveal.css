@@ -1,0 +1,149 @@
+/* ---------- reveal: the first screen ----------
+   Scroll budget: one screen to zoom through the word, then a short hold on
+   the full notebook before About scrolls in. The page frame starts --frame down. */
+
+.reveal {
+  --frame: 20px; /* matches .page padding; read by HeroReveal too */
+  position: relative;
+  height: calc(235vh - var(--frame));
+}
+
+.reveal-pin {
+  position: sticky;
+  top: var(--frame);
+  height: calc(100vh - var(--frame));
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.reveal-pin::before {
+  /* frame line just above the nav */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--line);
+  z-index: 1;
+}
+
+.reveal-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.reveal-media {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-color: var(--ink);
+  /* the word is drawn by script; until then nothing shows */
+  -webkit-mask-image: linear-gradient(transparent, transparent);
+  mask-image: linear-gradient(transparent, transparent);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 50% 50%;
+  mask-position: 50% 50%;
+  -webkit-mask-size: 90% auto;
+  mask-size: 90% auto;
+}
+
+.reveal-notebook {
+  position: absolute;
+  inset: 0;
+  padding: 32px;
+}
+
+.reveal-ui {
+  position: absolute;
+  inset: 0;
+  padding: 24px 32px 32px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr auto;
+  align-items: end;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.reveal-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: start;
+}
+
+.reveal-date {
+  justify-self: end;
+  align-self: start;
+}
+
+.reveal-foot {
+  grid-row: 3;
+}
+
+.reveal-intro {
+  margin-top: 0;
+  max-width: 440px;
+  font-size: 18px;
+}
+
+.reveal-foot .ctas {
+  pointer-events: auto;
+}
+
+.reveal-cue {
+  grid-row: 3;
+  justify-self: end;
+  color: var(--ink);
+}
+
+.reveal-pct {
+  color: var(--orange);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 960px) {
+  .reveal {
+    --frame: 12px;
+  }
+}
+
+@media (max-width: 700px) {
+  .reveal-notebook {
+    padding: 20px;
+  }
+  .reveal-ui {
+    padding: 20px;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto;
+  }
+  .reveal-date {
+    justify-self: start;
+    margin-top: 8px;
+  }
+  .reveal-foot {
+    grid-row: 4;
+  }
+  .reveal-cue {
+    display: none;
+  }
+}
+
+/* Reduced motion: no pinning or zoom, just the word. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    height: auto;
+  }
+  .reveal-pin {
+    position: relative;
+    top: 0;
+  }
+}
