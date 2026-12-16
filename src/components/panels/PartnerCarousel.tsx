@@ -73,7 +73,7 @@ function NavButton({ dir, onClick, enabled, style }: { dir: "left" | "right"; on
 export default function PartnerCarousel({ frameRight = true }: { frameRight?: boolean }) {
   const viewport = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
-  const activeList = [...PARTNERS.slots, ...PARTNERS.previous];
+  const activeList = PARTNERS.previous;
   const count = activeList.length;
   const per = width > 0 ? Math.max(1, Math.min(C.perView, count, Math.floor(width / Math.max(60, C.minCellWidth)))) : Math.min(C.perView, count);
   const loops = count > per;

@@ -133,6 +133,8 @@ function glyphPixels(text: string, look: Look, w: number, h: number, px: number)
 }
 
 export type MorphOptions = {
+  /** Optional scroll progress ref (0..1) to scrub the morph directly on scroll. */
+  scrollProgress?: { current: number };
   px: number;
   ms: number;
   delay: number;
@@ -279,7 +281,7 @@ export function attachTextMorph(el: HTMLElement, opt: MorphOptions) {
 
   const pointAt = (part: Part, now: number, rr: DOMRect) => {
     if (!anim) return { x: rr.left + part.fx, y: rr.top + part.fy };
-    const t = (now - anim.t0) / total;
+    const t = opt.scrollProgress ? Math.min(1, Math.max(0, opt.scrollProgress.current)) : (now - anim.t0) / total;
     const raw = Math.min(1, Math.max(0, (t - part.delay) / span));
     const e = ease(raw);
     const wr = rects[part.w] || rectOf(words[part.w]);
@@ -380,7 +382,7 @@ export function attachTextMorph(el: HTMLElement, opt: MorphOptions) {
       E = new Float64Array(n);
       RAW = new Float64Array(n);
     }
-    const t = (now - anim.t0) / total;
+    const t = opt.scrollProgress ? Math.min(1, Math.max(0, opt.scrollProgress.current)) : (now - anim.t0) / total;
     let sum = 0;
     let done = 0;
     for (let i = 0; i < n; i++) {
@@ -444,7 +446,7 @@ export function attachTextMorph(el: HTMLElement, opt: MorphOptions) {
     raf = 0;
     if (anim) {
       draw();
-      raf = requestAnimationFrame(loop);
+      if (!opt.scrollProgress) raf = requestAnimationFrame(loop);
     } else if (visible) {
       if (now - lastSnap > 200) {
         takeSnapshot();
@@ -484,6 +486,8 @@ export function attachTextMorph(el: HTMLElement, opt: MorphOptions) {
   });
   io.observe(el);
   window.addEventListener("resize", sizeCanvas);
+  const onScrollMorph = opt.scrollProgress ? () => kick() : null;
+  if (onScrollMorph) window.addEventListener("scroll", onScrollMorph, { passive: true });
   takeSnapshot();
   raf = requestAnimationFrame(loop);
 

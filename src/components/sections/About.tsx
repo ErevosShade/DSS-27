@@ -9,7 +9,7 @@ import { clamp, prefersReducedMotion } from "@/lib/motion";
 import { PARTNERS, STATEMENT } from "@/content/site";
 
 
-function TrustBy({ phase2 }: { phase2: boolean }) {
+function TrustBy({ phase2, morphProgress }: { phase2: boolean; morphProgress: React.RefObject<number> }) {
   const textRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = textRef.current;
@@ -23,8 +23,9 @@ function TrustBy({ phase2 }: { phase2: boolean }) {
       scatter: 1.5,
       flashShare: 0.4,
       flashes: ["#f5c518", "#3b5bd9"],
+      scrollProgress: morphProgress,
     });
-  }, []);
+  }, [morphProgress]);
   return (
     <section aria-label={PARTNERS.label} className={`trust ${phase2 ? "is-p2" : "is-p1"}`}>
       <div className="trust-wrap">
@@ -65,6 +66,7 @@ export default function About() {
   const infOff = useRef<HTMLDivElement>(null);
   const trustOn = useRef<HTMLDivElement>(null);
   const trustVariant = useRef<HTMLDivElement>(null);
+  const morphProgress = useRef(0);
   const [phase2, setPhase2] = useState(false);
 
   useEffect(() => {
@@ -95,7 +97,10 @@ export default function About() {
         trust.current.style.pointerEvents = tb > 0.5 ? "auto" : "none";
       }
       const v = trustVariant.current?.getBoundingClientRect();
-      if (v) setPhase2(v.top <= window.innerHeight * 0.5);
+      if (v) {
+        setPhase2(v.top <= window.innerHeight * 0.5);
+        morphProgress.current = prog(trustVariant.current);
+      }
     };
     const onScroll = () => {
       raf ||= requestAnimationFrame(update);
@@ -124,7 +129,7 @@ export default function About() {
           <span style={{ color: "#ed5637" }}>{STATEMENT.infinite}</span> <span style={{ color: "#f2f2f0" }}>{STATEMENT.last}</span>.
         </p>
         <div ref={trust} className="statement-trust" style={{ opacity: 0 }}>
-          <TrustBy phase2={phase2} />
+          <TrustBy phase2={phase2} morphProgress={morphProgress} />
         </div>
       </div>
       <div className="statement-triggers" aria-hidden="true">
