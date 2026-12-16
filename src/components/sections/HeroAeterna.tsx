@@ -1,34 +1,94 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
+import { useEffect, useRef } from "react";
 import ProgressLine from "@/components/hero/ProgressLine";
 import PixelHover from "@/components/effects/PixelHover";
 import { HERO } from "@/content/site";
+import { prefersReducedMotion } from "@/lib/motion";
 
-/* Aeterna-inspired Hero: headline + CTAs above a high-contrast stippled reaching-hands stage. */
+const COLORS = ["#e0492a", "#3b5bd9", "#f5c518", "#d8ff00"];
+
 export default function HeroAeterna() {
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+
+    let raf = 0;
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(canvas.clientWidth * dpr);
+      canvas.height = Math.round(canvas.clientHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+
+    const particles = Array.from({ length: 48 }, () => ({
+      x: Math.random() * canvas.clientWidth,
+      y: Math.random() * canvas.clientHeight,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      size: Math.random() > 0.5 ? 4 : 6,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+    }));
+
+    const frame = () => {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      for (const p of particles) {
+        p.x = (p.x + p.vx + w) % w;
+        p.y = (p.y + p.vy + h) % h;
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = 0.35;
+        ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+      }
+      ctx.globalAlpha = 1;
+      raf = requestAnimationFrame(frame);
+    };
+
+    raf = requestAnimationFrame(frame);
+    window.addEventListener("resize", resize);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
 
   return (
     <div className="hero-pin">
       <div className="nav-spacer" aria-hidden="true" />
       <section className="hero" style={{ position: "relative", overflow: "hidden" }}>
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none", zIndex: 0 }}
+        />
+
         <div
           style={{
+            position: "relative",
+            zIndex: 1,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
+            justifyContent: "center",
             textAlign: "center",
-            padding: "56px 24px 20px",
-            gap: "18px",
+            padding: "88px 24px 64px",
+            gap: "24px",
           }}
         >
           <p className="label-text hero-kicker" style={{ justifyContent: "center" }}>
             <span className="hero-kicker-sq" />
             {HERO.kicker}
           </p>
-          <h1 style={{ maxWidth: "15ch", margin: 0 }}>{HERO.headline}</h1>
+          <h1 style={{ maxWidth: "14ch", margin: 0 }}>{HERO.headline}</h1>
+          <p className="intro" style={{ maxWidth: "56ch", margin: 0 }}>
+            {HERO.intro}
+          </p>
           <div className="ctas" style={{ justifyContent: "center" }}>
             <PixelHover href="/events" className="cta cta-primary" fill="#f2f2f0" hoverText="#0c0c0c">
               {HERO.primary.label}
@@ -39,45 +99,22 @@ export default function HeroAeterna() {
           </div>
         </div>
 
-        <div
-          onPointerMove={(e) => {
-            const r = e.currentTarget.getBoundingClientRect();
-            const x = ((e.clientX - r.left) / r.width - 0.5) * 18;
-            const y = ((e.clientY - r.top) / r.height - 0.5) * 10;
-            setOffset({ x, y });
-          }}
-          onPointerLeave={() => setOffset({ x: 0, y: 0 })}
-          style={{
-            position: "relative",
-            width: "100%",
-            height: "clamp(200px, 28vw, 340px)",
-            overflow: "hidden",
-            cursor: "crosshair",
-          }}
-        >
-          <Image
-            src="/images/hero-aeterna-hands.jpg"
-            alt="Stippled hands reaching toward each other"
-            fill
-            priority
-            sizes="100vw"
-            style={{
-              objectFit: "cover",
-              objectPosition: "center",
-              transform: `scale(1.04) translate3d(${offset.x}px, ${offset.y}px, 0)`,
-              transition: "transform 0.25s ease-out",
-            }}
-          />
-        </div>
-
         <ProgressLine />
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", borderTop: "1px solid var(--line)" }}>
+        <div
+          style={{
+            position: "relative",
+            zIndex: 1,
+            display: "grid",
+            gridTemplateColumns: "repeat(3, 1fr)",
+            borderTop: "1px solid var(--line)",
+          }}
+        >
           {HERO.stats.map(([v, l], i) => (
             <div
               key={l}
               style={{
-                padding: "20px 24px",
+                padding: "24px",
                 textAlign: "center",
                 borderRight: i < 2 ? "1px solid var(--line)" : undefined,
               }}
