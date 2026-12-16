@@ -8,24 +8,10 @@ import SmoothScroll from "@/components/layout/SmoothScroll";
 import PixelHover from "@/components/effects/PixelHover";
 import { FadeUp, WordsAppear } from "@/components/effects/Reveal";
 import LinesAppear from "@/components/effects/LinesAppear";
-import { TESTIMONIALS, TESTIMONIALS_META } from "@/content/site";
+import { TESTIMONIALS_META } from "@/content/site";
+import type { SpeakerVoice, VoiceGroup } from "@/lib/data/types";
 
-type VoiceFilter = "ALL" | "FOUNDERS" | "LEADERS" | "EDUCATORS";
-
-const ACCENTS = ["#3b5bd9", "#f5c518", "#e0492a", "#d8ff00"];
-
-function classifySpeaker(role: string): Exclude<VoiceFilter, "ALL"> {
-  const r = role.toLowerCase();
-  if (r.includes("educator") || r.includes("author")) return "EDUCATORS";
-  if (r.includes("founder") || r.includes("ceo") || r.includes("cto")) return "FOUNDERS";
-  return "LEADERS";
-}
-
-const SPEAKERS = TESTIMONIALS.map((t, i) => ({
-  ...t,
-  accent: ACCENTS[i % ACCENTS.length],
-  group: classifySpeaker(t.role),
-}));
+type VoiceFilter = "ALL" | VoiceGroup;
 
 const FILTERS: { key: VoiceFilter; label: string; color: string }[] = [
   { key: "ALL", label: "ALL VOICES", color: "#f2f2f0" },
@@ -34,10 +20,10 @@ const FILTERS: { key: VoiceFilter; label: string; color: string }[] = [
   { key: "EDUCATORS", label: "EDUCATORS & AUTHORS", color: "#d8ff00" },
 ];
 
-export default function VoicesPageClient() {
+export default function VoicesPageClient({ initialVoices }: { initialVoices: SpeakerVoice[] }) {
   const [filter, setFilter] = useState<VoiceFilter>("ALL");
 
-  const visible = filter === "ALL" ? SPEAKERS : SPEAKERS.filter((s) => s.group === filter);
+  const visible = filter === "ALL" ? initialVoices : initialVoices.filter((s) => s.group === filter);
 
   return (
     <>
@@ -75,7 +61,7 @@ export default function VoicesPageClient() {
           <div className="sub-filter-meta">
             <span className="sub-filter-sq" style={{ background: "#d8ff00" }} aria-hidden="true" />
             <span>
-              {String(visible.length).padStart(2, "0")} / {String(SPEAKERS.length).padStart(2, "0")} ARCHIVED SPEAKERS
+              {String(visible.length).padStart(2, "0")} / {String(initialVoices.length).padStart(2, "0")} ARCHIVED SPEAKERS
             </span>
           </div>
         </div>
