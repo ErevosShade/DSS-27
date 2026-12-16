@@ -133,9 +133,11 @@ type Props = {
   scale?: number;
   /** Live light→dark mix (0..1), read every frame. Defaults to dark. */
   mix?: RefObject<number>;
+  /** Optional scroll progress (0..1) to scrub the 3 scenes instead of looping on a timer. */
+  progress?: RefObject<number>;
 };
 
-export default function HeroNotebook({ scale = 1, mix }: Props) {
+export default function HeroNotebook({ scale = 1, mix, progress }: Props) {
   const areaRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [scene, setScene] = useState(0);
@@ -354,6 +356,42 @@ export default function HeroNotebook({ scale = 1, mix }: Props) {
     let visible = true;
     let started = false;
     let lastTyped = -1;
+    let lastScene = -1;
+    const SCENE_DUR = 4.2;
+    const syncFromScroll = () => {
+      const p = clamp(progress?.current ?? 0);
+      let u = 0;
+      if (p < 0.28) {
+        sc = 0;
+        u = p / 0.28;
+      } else if (p < 0.72) {
+        sc = 1;
+        u = (p - 0.28) / 0.44;
+      } else {
+        sc = 2;
+        u = p >= 1 ? 1 : (p - 0.72) / 0.28;
+      }
+      t = u * SCENE_DUR;
+      if (sc !== lastScene) {
+        lastScene = sc;
+        setScene(sc);
+      }
+      const ty = Math.min(NB.scenes[sc].prompt.length, Math.floor(t * TYPE_CPS));
+      if (ty !== lastTyped) {
+        lastTyped = ty;
+        setTyped(ty);
+      }
+      draw();
+    };
+    if (progress) {
+      syncFromScroll();
+      window.addEventListener("scroll", syncFromScroll, { passive: true });
+      document.fonts?.ready.then(() => syncFromScroll());
+      return () => {
+        window.removeEventListener("scroll", syncFromScroll);
+        ro.disconnect();
+      };
+    }
     const tick = (now: number) => {
       raf = 0;
       const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
@@ -400,7 +438,7 @@ export default function HeroNotebook({ scale = 1, mix }: Props) {
       io.disconnect();
       ro.disconnect();
     };
-  }, [scale, mix]);
+  }, [scale, mix, progress]);
 
   const prompt = NB.scenes[scene].prompt;
   return (

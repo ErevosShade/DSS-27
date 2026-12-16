@@ -54,7 +54,7 @@ async function buildMask(width: number, height: number, word: string): Promise<M
   ctx.fillStyle = "#fff";
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
-  ctx.fillText(word, width / 2, height / 2 + (fm.actualBoundingBoxAscent - fm.actualBoundingBoxDescent) / 2);
+  ctx.fillText(word, width / 2, height * 0.42 + (fm.actualBoundingBoxAscent - fm.actualBoundingBoxDescent) / 2);
 
   const data = ctx.getImageData(0, 0, cw, ch).data;
   const solid = (x: number, y: number) => x >= 0 && y >= 0 && x < cw && y < ch && data[(y * cw + x) * 4 + 3] > 128;
@@ -100,8 +100,8 @@ async function buildMask(width: number, height: number, word: string): Promise<M
         while (d < thick && solid(x + dx * d, y + dy * d)) d += step;
         thick = Math.min(thick, d);
       }
-      const off = Math.hypot(x - cw / 2, y - ch / 2);
-      const score = thick - off * 0.15;
+      const off = Math.hypot(x - cw / 2, y - ch * 0.42);
+      const score = thick - off * 0.6;
       if (score > best.score) best = { x, y, score };
     }
   }
@@ -124,8 +124,10 @@ export default function HeroReveal() {
   const stageRef = useRef<HTMLDivElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
   const uiRef = useRef<HTMLDivElement>(null);
+  const darkUiRef = useRef<HTMLDivElement>(null);
   const pctRef = useRef<HTMLSpanElement>(null);
   const mixRef = useRef(0);
+  const progressRef = useRef(0);
   const [scale, setScale] = useState(1);
 
   useEffect(() => {
@@ -171,6 +173,9 @@ export default function HeroReveal() {
       // Scroll progress through the zoom, 0..1.
       const vh = window.innerHeight;
       const scrolled = frameOffset - root.getBoundingClientRect().top;
+      const totalScroll = Math.max(1, root.offsetHeight - vh);
+      const delay = vh * 0.55;
+      progressRef.current = reduced ? 0 : clamp((scrolled - delay) / Math.max(1, totalScroll - delay));
       const p = reduced ? 0 : clamp(scrolled / (vh * ZOOM));
       const e = easeInOutCubic(p);
 
@@ -193,6 +198,11 @@ export default function HeroReveal() {
       ui.style.opacity = String(uiOpacity);
       ui.style.visibility = uiOpacity < 0.02 ? "hidden" : "";
       ui.style.transform = `translateY(${-p * 40}px)`;
+      if (darkUiRef.current) {
+        const darkOpacity = smoothstep(0.7, 0.92, p);
+        darkUiRef.current.style.opacity = String(darkOpacity);
+        darkUiRef.current.style.visibility = darkOpacity < 0.02 ? "hidden" : "";
+      }
       if (pctRef.current) pctRef.current.textContent = pad3(p * 100);
 
       if (preloaderDone && intro < 1) raf = requestAnimationFrame(frame);
@@ -251,7 +261,7 @@ export default function HeroReveal() {
           <div className="dots" aria-hidden="true" />
           <div ref={mediaRef} className="reveal-media" aria-hidden="true">
             <div className="reveal-notebook">
-              <HeroNotebook scale={scale} mix={mixRef} />
+              <HeroNotebook scale={scale} mix={mixRef} progress={progressRef} />
             </div>
           </div>
           <div ref={uiRef} className="reveal-ui">
@@ -277,6 +287,20 @@ export default function HeroReveal() {
             <p className="label-text reveal-cue" aria-hidden="true">
               {REVEAL.cue} <span className="reveal-pct"><span ref={pctRef}>000</span>%</span>
             </p>
+          </div>
+          <div ref={darkUiRef} className="reveal-dark-ui">
+            <p className="label-text reveal-kicker">
+              <span className="hero-kicker-sq" />
+              {HERO.kicker} · {REVEAL.date}
+            </p>
+            <div className="ctas">
+              <PixelHover href={HERO.primary.href} className="cta cta-primary" fill="#f2f2f0" hoverText="#0c0c0c">
+                {HERO.primary.label}
+              </PixelHover>
+              <PixelHover href={HERO.secondary.href} className="cta cta-secondary" fill="#e0492a" hoverText="#fff">
+                {HERO.secondary.label}
+              </PixelHover>
+            </div>
           </div>
         </div>
       </div>
