@@ -1,25 +1,39 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { clamp, easeInOutCubic, prefersReducedMotion, seededRandom, whenPreloaderDone } from "@/lib/motion";
 import { HERO_NOTEBOOK as NB } from "@/content/site";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-/* Hero panel: a looping "notebook" in three scenes, drawn in the template's pixel style.
-   1. load a dataset (rows stream in)  2. train a model (loss curves)  3. k-means clusters. */
+/* A looping "notebook" in three scenes, drawn in the template's pixel style.
+   1. load a dataset (rows stream in)  2. train a model (loss curves)  3. k-means clusters.
+   The neutrals blend from a light "paper" palette (mix 0) to the site's dark one (mix 1). */
 
-const C = {
-  ink: "#f2f2f0",
-  muted: "#aeaea8",
-  dots: "#77776f",
-  line: "#33332a",
-  blue: "#3b5bd9",
-  yellow: "#f5c518",
-  orange: "#e0492a",
-  lime: "#d8ff00",
-  panel: "#0c0c0c",
-};
-const CLASS = [C.blue, C.yellow, C.orange];
+type Rgb = [number, number, number];
+const hex = (h: string): Rgb => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) as Rgb;
+const NEUTRALS = {
+  //        light (mix 0)        dark (mix 1)
+  ink: [hex("#0c0c0c"), hex("#f2f2f0")],
+  muted: [hex("#4a4a44"), hex("#aeaea8")],
+  dots: [hex("#9a9a92"), hex("#77776f")],
+  line: [hex("#c4c4bc"), hex("#33332a")],
+  panel: [hex("#f2f2f0"), hex("#0c0c0c")],
+} as const;
+type Neutral = keyof typeof NEUTRALS;
+
+/** The notebook's neutral colours at a given light→dark mix, as CSS colours. */
+export function notebookColors(mix: number): Record<Neutral, string> {
+  const m = clamp(mix);
+  const out = {} as Record<Neutral, string>;
+  for (const k of Object.keys(NEUTRALS) as Neutral[]) {
+    const [a, b] = NEUTRALS[k];
+    out[k] = `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * m)).join(",")})`;
+  }
+  return out;
+}
+
+const ACCENT = { blue: "#3b5bd9", yellow: "#f5c518", orange: "#e0492a", lime: "#d8ff00" };
+const CLASS = [ACCENT.blue, ACCENT.yellow, ACCENT.orange];
 const FONT = `400 10px "Chivo Mono", ui-monospace, monospace`;
 const BAR_H = 6;
 const PITCH = 11;
@@ -114,7 +128,14 @@ const T = {
   out: 0.35,
 };
 
-export default function HeroNotebook() {
+type Props = {
+  /** Draw everything this many times larger. */
+  scale?: number;
+  /** Live light→dark mix (0..1), read every frame. Defaults to dark. */
+  mix?: RefObject<number>;
+};
+
+export default function HeroNotebook({ scale = 1, mix }: Props) {
   const areaRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [scene, setScene] = useState(0);
@@ -130,15 +151,18 @@ export default function HeroNotebook() {
 
     let W = 0;
     let H = 0;
+    const C = { ...ACCENT, ...notebookColors(mix?.current ?? 1) };
     const resize = () => {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      W = area.clientWidth;
-      H = area.clientHeight;
-      canvas.width = Math.round(W * dpr);
-      canvas.height = Math.round(H * dpr);
-      canvas.style.width = `${W}px`;
-      canvas.style.height = `${H}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const cw = area.clientWidth;
+      const ch = area.clientHeight;
+      W = cw / scale;
+      H = ch / scale;
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+      canvas.style.width = `${cw}px`;
+      canvas.style.height = `${ch}px`;
+      ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
     };
     resize();
     const ro = new ResizeObserver(() => {
@@ -293,6 +317,7 @@ export default function HeroNotebook() {
 
     let sceneEnd = Infinity;
     function draw() {
+      Object.assign(C, notebookColors(mix?.current ?? 1));
       ctx!.clearRect(0, 0, W, H);
       const start = typeTime(sc);
       if (t < start) return;
@@ -339,6 +364,11 @@ export default function HeroNotebook() {
       draw();
       if (visible) raf = requestAnimationFrame(tick);
     };
+    const redraw = () => {
+      if (!raf) draw();
+    };
+    // The palette follows scroll, so repaint on scroll even when paused.
+    window.addEventListener("scroll", redraw, { passive: true });
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       if (visible && started && !raf) {
@@ -356,18 +386,19 @@ export default function HeroNotebook() {
     return () => {
       cancel();
       cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", redraw);
       io.disconnect();
       ro.disconnect();
     };
-  }, []);
+  }, [scale, mix]);
 
   const prompt = NB.scenes[scene].prompt;
   return (
-    <div aria-hidden="true" className="terminal" style={{ gap: 20 }}>
-      <div className="terminal-prompt" style={{ color: C.ink }}>
-        <span style={{ color: C.blue }}>{"> "}</span>
+    <div aria-hidden="true" className="terminal" style={{ gap: 20 * scale }}>
+      <div className="terminal-prompt" style={{ color: "var(--nb-ink, #f2f2f0)", fontSize: 18 * scale }}>
+        <span style={{ color: ACCENT.blue }}>{"> "}</span>
         {reduced ? prompt : prompt.slice(0, typed)}
-        <span className="terminal-cursor" style={{ background: C.lime, border: `1.5px solid ${C.ink}` }} />
+        <span className="terminal-cursor" style={{ background: ACCENT.lime, border: `${1.5 * scale}px solid var(--nb-ink, #f2f2f0)` }} />
       </div>
       <div ref={areaRef} className="terminal-area">
         <canvas ref={canvasRef} className="notebook-canvas" />
