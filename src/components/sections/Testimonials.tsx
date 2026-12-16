@@ -13,7 +13,7 @@ const ITEMS = TESTIMONIALS.map((t, i) => ({
   num: String(i + 1).padStart(2, "0"),
 }));
 const TOTAL = String(ITEMS.length).padStart(2, "0");
-const MARQUEE_DURATION_MS = 68000;
+const MARQUEE_DURATION_MS = 14000;
 
 function PixelControlButton({
   label,
@@ -75,7 +75,6 @@ function SpeakerCard({
       aria-hidden={duplicate || undefined}
     >
       <span className="testi-accent" style={{ background: item.accent }} />
-      <p className="testi-quote">{item.quote}</p>
       <div className="testi-photo">
         <Image
           src={item.photo}
@@ -177,18 +176,6 @@ export default function Testimonials() {
           </div>
         </div>
       </div>
-
-      <footer className="testi-foot">
-        <div className="testi-foot-left">
-          <span className="testi-blocks" aria-hidden="true">
-            {ACCENTS.map((c) => (
-              <span key={c} style={{ background: c }} />
-            ))}
-          </span>
-          <span>{TESTIMONIALS_META.archiveTag}</span>
-        </div>
-        <span className="testi-foot-hint">HOVER CARD TO PAUSE · USE ARROWS TO STEP</span>
-      </footer>
     </section>
   );
 }

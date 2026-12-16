@@ -75,7 +75,6 @@ export default function VoicesPageClient({ initialVoices }: { initialVoices: Spe
             <FadeUp key={item.name} delay={(idx % 3) * 60}>
               <SpotlightCard className="testi-card">
                 <span className="testi-accent" style={{ background: item.accent }} />
-                <p className="testi-quote">{item.quote}</p>
                 <div className="testi-photo">
                   <Image
                     src={item.photo}

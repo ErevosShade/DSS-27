@@ -44,8 +44,6 @@ export default function EventsPageClient({ initialEvents }: { initialEvents: Eve
           />
         </section>
 
-        <EventTimelineMatrix />
-
         <div className="sub-filter-bar">
           <div className="sub-filter-group" role="tablist" aria-label="Filter events by track">
             {FILTERS.map((f) => (
@@ -72,7 +70,7 @@ export default function EventsPageClient({ initialEvents }: { initialEvents: Eve
         <section className="evp-grid" aria-label="Events directory">
           {visible.map((d, idx) => (
             <FadeUp key={d.id} delay={(idx % 2) * 60}>
-              <PixelCard id={d.id} className="evp-card" colors={`${d.accent},#f2f2f0,#33332a`}>
+              <article className="evp-card">
                 <div className="evp-card-top">
                   <span className="evp-card-idx">
                     <span className="sub-filter-sq" style={{ background: d.accent }} aria-hidden="true" />
@@ -85,7 +83,7 @@ export default function EventsPageClient({ initialEvents }: { initialEvents: Eve
                 <p className="evp-dossier-desc">{d.description}</p>
 
                 <div className="evp-specs evp-card-specs">
-                  {d.specs.slice(0, 4).map((s) => (
+                  {d.specs.slice(0, 2).map((s) => (
                     <div key={s.label} className="evp-spec">
                       <span className="evp-spec-label">{s.label}</span>
                       <span className="evp-spec-val">{s.value}</span>
@@ -101,10 +99,12 @@ export default function EventsPageClient({ initialEvents }: { initialEvents: Eve
                 >
                   VIEW &amp; REGISTER →
                 </PixelHover>
-              </PixelCard>
+              </article>
             </FadeUp>
           ))}
         </section>
+
+        <EventTimelineMatrix />
 
         <Footer />
       </main>
