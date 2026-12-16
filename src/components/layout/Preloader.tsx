@@ -81,6 +81,16 @@ export default function Preloader() {
   const pctRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
+    try {
+      if (sessionStorage.getItem("dss_visited") === "1") {
+        setState("done");
+        window.dispatchEvent(new CustomEvent(PRELOADER_DONE));
+        return;
+      }
+      sessionStorage.setItem("dss_visited", "1");
+    } catch {
+      // ignore storage errors
+    }
     const root = rootRef.current;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");

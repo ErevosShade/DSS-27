@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import PageTransition from "@/components/layout/PageTransition";
 import { SITE } from "@/content/site";
 import "@/styles/globals.css";
 
@@ -24,7 +25,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body>{children}</body>
+      <body>
+        <PageTransition />
+        {children}
+      </body>
     </html>
   );
 }
