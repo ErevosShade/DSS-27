@@ -11,11 +11,11 @@ export const SITE = {
 
 /* ---------- Nav ---------- */
 export const NAV = {
-  about: { label: "About", href: "#about" },
-  events: { label: "Events", sub: [{ label: "Hackathon", href: "#events" }, { label: "Contests", href: "#events" }] },
-  passes: { label: "Voices", href: "#testimonials" },
-  faqs: { label: "FAQs", href: "#faqs" },
-  register: { label: "Register", href: "#contact" },
+  about: { label: "About", href: "/#about" },
+  events: { label: "Events", sub: [{ label: "Hackathon", href: "/events#hack-and-forge" }, { label: "Contests", href: "/events#coders-cup" }] },
+  passes: { label: "Voices", href: "/voices" },
+  faqs: { label: "FAQs", href: "/#faqs" },
+  register: { label: "Contact", href: "/contact" },
 };
 
 /* ---------- Loader + hero ---------- */
