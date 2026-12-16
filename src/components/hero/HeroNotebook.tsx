@@ -1,25 +1,39 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { clamp, easeInOutCubic, prefersReducedMotion, seededRandom, whenPreloaderDone } from "@/lib/motion";
 import { HERO_NOTEBOOK as NB } from "@/content/site";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-/* Hero panel: a looping "notebook" in three scenes, drawn in the template's pixel style.
-   1. load a dataset (rows stream in)  2. train a model (loss curves)  3. k-means clusters. */
+/* A looping "notebook" in three scenes, drawn in the template's pixel style.
+   1. load a dataset (rows stream in)  2. train a model (loss curves)  3. k-means clusters.
+   The neutrals blend from a light "paper" palette (mix 0) to the site's dark one (mix 1). */
 
-const C = {
-  ink: "#f2f2f0",
-  muted: "#aeaea8",
-  dots: "#77776f",
-  line: "#33332a",
-  blue: "#3b5bd9",
-  yellow: "#f5c518",
-  orange: "#e0492a",
-  lime: "#d8ff00",
-  panel: "#0c0c0c",
-};
-const CLASS = [C.blue, C.yellow, C.orange];
+type Rgb = [number, number, number];
+const hex = (h: string): Rgb => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) as Rgb;
+const NEUTRALS = {
+  //        light (mix 0)        dark (mix 1)
+  ink: [hex("#0c0c0c"), hex("#f2f2f0")],
+  muted: [hex("#4a4a44"), hex("#aeaea8")],
+  dots: [hex("#9a9a92"), hex("#77776f")],
+  line: [hex("#c4c4bc"), hex("#33332a")],
+  panel: [hex("#f2f2f0"), hex("#0c0c0c")],
+} as const;
+type Neutral = keyof typeof NEUTRALS;
+
+/** The notebook's neutral colours at a given light→dark mix, as CSS colours. */
+export function notebookColors(mix: number): Record<Neutral, string> {
+  const m = clamp(mix);
+  const out = {} as Record<Neutral, string>;
+  for (const k of Object.keys(NEUTRALS) as Neutral[]) {
+    const [a, b] = NEUTRALS[k];
+    out[k] = `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * m)).join(",")})`;
+  }
+  return out;
+}
+
+const ACCENT = { blue: "#3b5bd9", yellow: "#f5c518", orange: "#e0492a", lime: "#d8ff00" };
+const CLASS = [ACCENT.blue, ACCENT.yellow, ACCENT.orange];
 const FONT = `400 10px "Chivo Mono", ui-monospace, monospace`;
 const BAR_H = 6;
 const PITCH = 11;
@@ -114,7 +128,14 @@ const T = {
   out: 0.35,
 };
 
-export default function HeroNotebook() {
+type Props = {
+  /** Draw everything this many times larger. */
+  scale?: number;
+  /** Live light→dark mix (0..1), read every frame. Defaults to dark. */
+  mix?: RefObject<number>;
+};
+
+export default function HeroNotebook({ scale = 1, mix }: Props) {
   const areaRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [scene, setScene] = useState(0);
@@ -130,15 +151,18 @@ export default function HeroNotebook() {
 
     let W = 0;
     let H = 0;
+    const C = { ...ACCENT, ...notebookColors(mix?.current ?? 1) };
     const resize = () => {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      W = area.clientWidth;
-      H = area.clientHeight;
-      canvas.width = Math.round(W * dpr);
-      canvas.height = Math.round(H * dpr);
-      canvas.style.width = `${W}px`;
-      canvas.style.height = `${H}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const cw = area.clientWidth;
+      const ch = area.clientHeight;
+      W = cw / scale;
+      H = ch / scale;
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+      canvas.style.width = `${cw}px`;
+      canvas.style.height = `${ch}px`;
+      ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
     };
     resize();
     const ro = new ResizeObserver(() => {
@@ -197,7 +221,9 @@ export default function HeroNotebook() {
       const cols = NB.columns;
       const span = W - GUTTER;
       const fr = [0, 0.1, 0.38, 0.66, 0.9];
-      cols.forEach((c, i) => text(c, GUTTER + fr[i] * span, 0));
+      ctx.font = FONT;
+      // Keep each header inside the panel (the last one can overflow on narrow screens).
+      cols.forEach((c, i) => text(c, Math.min(GUTTER + fr[i] * span, W - ctx.measureText(c).width - c.length * 0.4), 0));
       rect(GUTTER, 16, W - GUTTER, 1, C.line);
       const fit = Math.max(1, Math.floor((H - HEAD - 22) / PITCH));
       const n = Math.min(fit, Math.floor(time / T.row));
@@ -246,10 +272,13 @@ export default function HeroNotebook() {
       text(`EPOCH ${String(k).padStart(2, "0")}/${EPOCHS}`, GUTTER, 0, C.ink);
       text(`LOSS ${cyc.train[last].toFixed(3)}`, GUTTER + 104, 0);
       text(`ACC ${acc.toFixed(1)}%`, GUTTER + 200, 0);
-      rect(W - 100, 2, 7, 7, C.blue);
-      text("TRAIN", W - 89, 0);
-      rect(W - 45, 2, 7, 7, C.yellow);
-      text("VAL", W - 34, 0);
+      // Legend top-right; on narrow panels the top row is full, so it goes under the axis.
+      const lx = narrow ? f.l : W - 100;
+      const ly = narrow ? f.bottom + 5 : 0;
+      rect(lx, ly + 2, 7, 7, C.blue);
+      text("TRAIN", lx + 11, ly);
+      rect(lx + 55, ly + 2, 7, 7, C.yellow);
+      text("VAL", lx + 66, ly);
       text("LOSS", 0, f.top);
       text("EPOCH", f.r, f.bottom + 5, C.muted, "right");
       if (k >= EPOCHS) doneLabel(`${NB.scenes[1].done} · ACC ${acc.toFixed(1)}%`, f.r - 8, f.top + 6, true);
@@ -287,12 +316,18 @@ export default function HeroNotebook() {
       text(`ITER ${String(Math.max(0, it + 1)).padStart(2, "0")}/${String(iters).padStart(2, "0")}`, GUTTER, 0, C.ink);
       text(`K=3`, GUTTER + 104, 0);
       text(`N=${cyc.pts.length}`, GUTTER + 160, 0);
-      if (settled) doneLabel(NB.scenes[2].done, W - 4, 0, true);
+      if (settled) {
+        if (narrow) doneLabel(NB.scenes[2].done, f.l + 5, f.bottom + 5);
+        else doneLabel(NB.scenes[2].done, W - 4, 0, true);
+      }
       return appearEnd + iters * T.iter;
     };
 
     let sceneEnd = Infinity;
+    let narrow = false; // panel too narrow for the readouts and the legend on one row
     function draw() {
+      narrow = W < 480;
+      Object.assign(C, notebookColors(mix?.current ?? 1));
       ctx!.clearRect(0, 0, W, H);
       const start = typeTime(sc);
       if (t < start) return;
@@ -339,6 +374,11 @@ export default function HeroNotebook() {
       draw();
       if (visible) raf = requestAnimationFrame(tick);
     };
+    const redraw = () => {
+      if (!raf) draw();
+    };
+    // The palette follows scroll, so repaint on scroll even when paused.
+    window.addEventListener("scroll", redraw, { passive: true });
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       if (visible && started && !raf) {
@@ -356,18 +396,19 @@ export default function HeroNotebook() {
     return () => {
       cancel();
       cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", redraw);
       io.disconnect();
       ro.disconnect();
     };
-  }, []);
+  }, [scale, mix]);
 
   const prompt = NB.scenes[scene].prompt;
   return (
-    <div aria-hidden="true" className="terminal" style={{ gap: 20 }}>
-      <div className="terminal-prompt" style={{ color: C.ink }}>
-        <span style={{ color: C.blue }}>{"> "}</span>
+    <div aria-hidden="true" className="terminal" style={{ gap: 20 * scale }}>
+      <div className="terminal-prompt" style={{ color: "var(--nb-ink, #f2f2f0)", fontSize: 18 * scale }}>
+        <span style={{ color: ACCENT.blue }}>{"> "}</span>
         {reduced ? prompt : prompt.slice(0, typed)}
-        <span className="terminal-cursor" style={{ background: C.lime, border: `1.5px solid ${C.ink}` }} />
+        <span className="terminal-cursor" style={{ background: ACCENT.lime, border: `${1.5 * scale}px solid var(--nb-ink, #f2f2f0)` }} />
       </div>
       <div ref={areaRef} className="terminal-area">
         <canvas ref={canvasRef} className="notebook-canvas" />

@@ -27,19 +27,16 @@ export const HERO = {
   intro: "Three days of talks, workshops and competitions on data, machine learning and AI — hosted by SDS, BIT Mesra.",
   primary: { label: "Register Now", href: "#pricing" },
   secondary: { label: "View Events", href: "#events" },
-  // PLACEHOLDER numbers
-  stats: [
-    ["03", "Days"],
-    ["10+", "Events"],
-    ["₹1L+", "Prize pool"],
-  ] as [string, string][],
-  // PLACEHOLDER: summit start (local time). The countdown counts down to this.
-  startsAt: "2027-02-12T09:00:00+05:30",
-  countdownLabel: "Summit starts in",
-  countdownDone: "Summit is live",
 };
 
-/* The right-hand panel in the hero: three looping notebook scenes. */
+/* First screen: the word is a window onto the live notebook below. */
+export const REVEAL = {
+  word: SITE.short,
+  date: "Feb 12–14, 2027 · BIT Mesra, Ranchi", // PLACEHOLDER dates
+  cue: "Scroll to enter",
+};
+
+/* The notebook inside the reveal's letters: three looping scenes. */
 export const HERO_NOTEBOOK = {
   columns: ["ID", "FEATURE_A", "FEATURE_B", "SCORE", "CLASS"],
   scenes: [
@@ -48,27 +45,6 @@ export const HERO_NOTEBOOK = {
     { prompt: "kmeans(X, k=3).plot()", done: "3 CLUSTERS FOUND" },
   ],
 };
-
-/* The numbered log under the hero (keep it at 10 rows). */
-export const BOOT_STEPS = [
-  "Load datasets",
-  "Clean the data",
-  "Explore patterns",
-  "Engineer features",
-  "Train models",
-  "Tune parameters",
-  "Validate results",
-  "Visualise insights",
-  "Present findings",
-  "Ready",
-];
-
-export const INFO_ROWS: [string, string][] = [
-  ["Dates", "Feb 12–14, 2027"], // PLACEHOLDER
-  ["Venue", "BIT Mesra, Ranchi"],
-  ["Events", "Datathon, workshops +"],
-  ["Status", "Registrations open"],
-];
 
 /* ---------- Statement ("One Summit, Infinite Insight.") ---------- */
 export const STATEMENT = {

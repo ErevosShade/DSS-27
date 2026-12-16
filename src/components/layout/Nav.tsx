@@ -14,7 +14,8 @@ export default function Nav() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
 
-  // Slide away while scrolling down past the hero on desktop; keep docked on mobile.
+  // Desktop: slide away while scrolling down past the reveal, come back on any scroll up.
+  // Mobile: keep docked.
   useEffect(() => {
     let last = window.scrollY;
     const onScroll = () => {
@@ -23,7 +24,9 @@ export default function Nav() {
         return;
       }
       const y = window.scrollY;
-      if (y > last + 0.5 && y > window.innerHeight && !mobileOpen) setHidden(true);
+      const reveal = document.querySelector(".reveal");
+      const revealEnd = reveal ? reveal.getBoundingClientRect().bottom + y - window.innerHeight : window.innerHeight;
+      if (y > last + 0.5 && y > revealEnd && !mobileOpen) setHidden(true);
       else if (y < last - 0.5) setHidden(false);
       last = y;
     };

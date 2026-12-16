@@ -2,7 +2,7 @@ import Preloader from "@/components/layout/Preloader";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/layout/SmoothScroll";
-import Hero from "@/components/sections/Hero";
+import HeroReveal from "@/components/hero/HeroReveal";
 import About from "@/components/sections/About";
 import WhatsOn from "@/components/sections/WhatsOn";
 import Events from "@/components/sections/Events";
@@ -19,7 +19,7 @@ export default function HomePage() {
       <Preloader />
       <Nav />
       <main className="page">
-        <Hero />
+        <HeroReveal />
         <About />
         <WhatsOn />
         <Events />
