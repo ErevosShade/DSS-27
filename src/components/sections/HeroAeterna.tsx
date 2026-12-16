@@ -1,78 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useState } from "react";
+import Image from "next/image";
 import ProgressLine from "@/components/hero/ProgressLine";
 import PixelHover from "@/components/effects/PixelHover";
 import { HERO } from "@/content/site";
-import { prefersReducedMotion } from "@/lib/motion";
 
-/* Aeterna-inspired Hero: headline + CTAs above a reaching-hands generative particle stage. */
+/* Aeterna-inspired Hero: headline + CTAs above a high-contrast stippled reaching-hands stage. */
 export default function HeroAeterna() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const hoverRef = useRef(false);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
-
-    let raf = 0;
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(canvas.clientWidth * dpr);
-      canvas.height = Math.round(canvas.clientHeight * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    resize();
-
-    const particles = Array.from({ length: 140 }, (_, i) => ({
-      baseX: 0.12 + (i % 20) * 0.015 + Math.random() * 0.02,
-      baseY: 0.25 + Math.floor(i / 20) * 0.07 + Math.random() * 0.03,
-      phase: Math.random() * Math.PI * 2,
-      size: Math.random() > 0.4 ? 3 : 5,
-      color: i % 5 === 0 ? "#e0492a" : i % 7 === 0 ? "#3b5bd9" : "#f2f2f0",
-    }));
-
-    const draw = (t: number) => {
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      ctx.clearRect(0, 0, w, h);
-
-      const reduce = prefersReducedMotion();
-      const spread = hoverRef.current ? 18 : 6;
-
-      // Left: generative disintegrating hand-silhouette particles
-      for (const p of particles) {
-        const ox = reduce ? 0 : Math.sin(t * 0.002 + p.phase) * spread;
-        const oy = reduce ? 0 : Math.cos(t * 0.0022 + p.phase) * (spread * 0.6);
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = 0.78;
-        ctx.fillRect(p.baseX * w + ox, p.baseY * h + oy, p.size, p.size);
-      }
-      ctx.globalAlpha = 1;
-
-      // Right: crisp geometric/stippled reaching hand
-      ctx.strokeStyle = "#f2f2f0";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(w * 0.96, h * 0.42);
-      ctx.lineTo(w * 0.68, h * 0.46);
-      ctx.lineTo(w * 0.58, h * 0.48);
-      ctx.lineTo(w * 0.68, h * 0.54);
-      ctx.lineTo(w * 0.74, h * 0.68);
-      ctx.lineTo(w * 0.96, h * 0.64);
-      ctx.stroke();
-
-      if (!reduce) raf = requestAnimationFrame(draw);
-    };
-
-    raf = requestAnimationFrame(draw);
-    window.addEventListener("resize", resize);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
-    };
-  }, []);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
 
   return (
     <div className="hero-pin">
@@ -84,7 +20,7 @@ export default function HeroAeterna() {
             flexDirection: "column",
             alignItems: "center",
             textAlign: "center",
-            padding: "56px 24px 24px",
+            padding: "56px 24px 20px",
             gap: "18px",
           }}
         >
@@ -104,15 +40,34 @@ export default function HeroAeterna() {
         </div>
 
         <div
-          onMouseEnter={() => {
-            hoverRef.current = true;
+          onPointerMove={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            const x = ((e.clientX - r.left) / r.width - 0.5) * 18;
+            const y = ((e.clientY - r.top) / r.height - 0.5) * 10;
+            setOffset({ x, y });
           }}
-          onMouseLeave={() => {
-            hoverRef.current = false;
+          onPointerLeave={() => setOffset({ x: 0, y: 0 })}
+          style={{
+            position: "relative",
+            width: "100%",
+            height: "clamp(200px, 28vw, 340px)",
+            overflow: "hidden",
+            cursor: "crosshair",
           }}
-          style={{ width: "100%", height: "clamp(180px, 24vw, 280px)", cursor: "crosshair" }}
         >
-          <canvas ref={canvasRef} aria-hidden="true" style={{ width: "100%", height: "100%", display: "block" }} />
+          <Image
+            src="/images/hero-aeterna-hands.jpg"
+            alt="Stippled hands reaching toward each other"
+            fill
+            priority
+            sizes="100vw"
+            style={{
+              objectFit: "cover",
+              objectPosition: "center",
+              transform: `scale(1.04) translate3d(${offset.x}px, ${offset.y}px, 0)`,
+              transition: "transform 0.25s ease-out",
+            }}
+          />
         </div>
 
         <ProgressLine />
