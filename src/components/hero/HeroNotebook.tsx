@@ -221,7 +221,9 @@ export default function HeroNotebook({ scale = 1, mix }: Props) {
       const cols = NB.columns;
       const span = W - GUTTER;
       const fr = [0, 0.1, 0.38, 0.66, 0.9];
-      cols.forEach((c, i) => text(c, GUTTER + fr[i] * span, 0));
+      ctx.font = FONT;
+      // Keep each header inside the panel (the last one can overflow on narrow screens).
+      cols.forEach((c, i) => text(c, Math.min(GUTTER + fr[i] * span, W - ctx.measureText(c).width - c.length * 0.4), 0));
       rect(GUTTER, 16, W - GUTTER, 1, C.line);
       const fit = Math.max(1, Math.floor((H - HEAD - 22) / PITCH));
       const n = Math.min(fit, Math.floor(time / T.row));
@@ -270,10 +272,13 @@ export default function HeroNotebook({ scale = 1, mix }: Props) {
       text(`EPOCH ${String(k).padStart(2, "0")}/${EPOCHS}`, GUTTER, 0, C.ink);
       text(`LOSS ${cyc.train[last].toFixed(3)}`, GUTTER + 104, 0);
       text(`ACC ${acc.toFixed(1)}%`, GUTTER + 200, 0);
-      rect(W - 100, 2, 7, 7, C.blue);
-      text("TRAIN", W - 89, 0);
-      rect(W - 45, 2, 7, 7, C.yellow);
-      text("VAL", W - 34, 0);
+      // Legend top-right; on narrow panels the top row is full, so it goes under the axis.
+      const lx = narrow ? f.l : W - 100;
+      const ly = narrow ? f.bottom + 5 : 0;
+      rect(lx, ly + 2, 7, 7, C.blue);
+      text("TRAIN", lx + 11, ly);
+      rect(lx + 55, ly + 2, 7, 7, C.yellow);
+      text("VAL", lx + 66, ly);
       text("LOSS", 0, f.top);
       text("EPOCH", f.r, f.bottom + 5, C.muted, "right");
       if (k >= EPOCHS) doneLabel(`${NB.scenes[1].done} · ACC ${acc.toFixed(1)}%`, f.r - 8, f.top + 6, true);
@@ -311,12 +316,17 @@ export default function HeroNotebook({ scale = 1, mix }: Props) {
       text(`ITER ${String(Math.max(0, it + 1)).padStart(2, "0")}/${String(iters).padStart(2, "0")}`, GUTTER, 0, C.ink);
       text(`K=3`, GUTTER + 104, 0);
       text(`N=${cyc.pts.length}`, GUTTER + 160, 0);
-      if (settled) doneLabel(NB.scenes[2].done, W - 4, 0, true);
+      if (settled) {
+        if (narrow) doneLabel(NB.scenes[2].done, f.l + 5, f.bottom + 5);
+        else doneLabel(NB.scenes[2].done, W - 4, 0, true);
+      }
       return appearEnd + iters * T.iter;
     };
 
     let sceneEnd = Infinity;
+    let narrow = false; // panel too narrow for the readouts and the legend on one row
     function draw() {
+      narrow = W < 480;
       Object.assign(C, notebookColors(mix?.current ?? 1));
       ctx!.clearRect(0, 0, W, H);
       const start = typeTime(sc);
