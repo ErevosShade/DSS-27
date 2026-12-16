@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import ProgressLine from "@/components/hero/ProgressLine";
 import PixelHover from "@/components/effects/PixelHover";
 import MaskedHeading from "@/components/ui/MaskedHeading";
+import FluidMaskReveal from "@/components/ui/FluidMaskReveal";
 import { HERO } from "@/content/site";
 import { prefersReducedMotion } from "@/lib/motion";
 
@@ -178,12 +179,27 @@ export default function HeroAeterna() {
             <span className="hero-kicker-sq" />
             {HERO.kicker}
           </p>
-          <div style={{ position: "relative", width: "100%", maxWidth: "1000px", height: "clamp(120px, 18vw, 200px)", cursor: "crosshair" }}>
-            <h1 className="sr-only">{HERO.headline}</h1>
-            <canvas
-              ref={canvasRef}
-              aria-hidden="true"
-              style={{ width: "100%", height: "100%", display: "block" }}
+          <div style={{ position: "relative", width: "100%", maxWidth: "1050px", height: "clamp(110px, 14vw, 170px)", cursor: "crosshair" }}>
+            <h1
+              style={{
+                position: "absolute",
+                width: "1px",
+                height: "1px",
+                overflow: "hidden",
+                clip: "rect(0, 0, 0, 0)",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {HERO.headline}
+            </h1>
+            <FluidMaskReveal
+              src="/images/hero-contora-texture.jpg"
+              background="#0c0c0c"
+              maskText={HERO.headline}
+              fluidStrength={0.14}
+              fluidRadius={0.28}
+              fluidWave={0.65}
+              chromaticSplit={0.85}
             />
           </div>
           <p className="intro" style={{ maxWidth: "56ch", margin: 0 }}>
