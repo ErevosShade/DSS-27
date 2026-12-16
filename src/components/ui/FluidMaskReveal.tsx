@@ -99,8 +99,9 @@ export default function FluidMaskReveal({
     let active = true;
     const renderMask = async () => {
       const rect = root.getBoundingClientRect();
-      const w = Math.max(1, Math.round(rect.width));
-      const h = Math.max(1, Math.round(rect.height));
+      const w = Math.round(rect.width);
+      const h = Math.round(rect.height);
+      if (w < 10 || h < 10) return;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       const c = document.createElement('canvas');
       c.width = w * dpr;
@@ -261,7 +262,6 @@ export default function FluidMaskReveal({
       ro.disconnect();
       window.removeEventListener('pointermove', onMove);
       document.documentElement.removeEventListener('pointerleave', onLeave);
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
   }, [src, fluidStrength, fluidRadius, fluidWave, chromaticSplit]);
 
@@ -283,14 +283,18 @@ export default function FluidMaskReveal({
         style={{
           position: 'absolute',
           inset: 0,
-          WebkitMaskImage: maskImg,
-          maskImage: maskImg,
-          WebkitMaskRepeat: 'no-repeat',
-          maskRepeat: 'no-repeat',
-          WebkitMaskPosition: 'center',
-          maskPosition: 'center',
-          WebkitMaskSize: '100% 100%',
-          maskSize: '100% 100%',
+          ...(textMaskUrl
+            ? {
+                WebkitMaskImage: maskImg,
+                maskImage: maskImg,
+                WebkitMaskRepeat: 'no-repeat',
+                maskRepeat: 'no-repeat',
+                WebkitMaskPosition: 'center',
+                maskPosition: 'center',
+                WebkitMaskSize: '100% 100%',
+                maskSize: '100% 100%',
+              }
+            : {}),
         }}
       >
         <canvas ref={canvasRef} aria-hidden="true" style={{ width: '100%', height: '100%', display: 'block' }} />
