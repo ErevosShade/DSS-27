@@ -54,7 +54,7 @@ export default function Hero() {
               DSS &apos;27
             </h1>
             <GhostCursor
-              color="#e0492a"
+              color="#d8ff00"
               size={100}
               trailLength={55}
               inertia={0.5}
