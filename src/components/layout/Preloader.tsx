@@ -81,6 +81,15 @@ export default function Preloader() {
   const pctRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
+    try {
+      if (sessionStorage.getItem("dss_visited") === "1") {
+        queueMicrotask(() => setState("done"));
+        window.dispatchEvent(new CustomEvent(PRELOADER_DONE));
+        return;
+      }
+    } catch {
+      // ignore storage errors
+    }
     const root = rootRef.current;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
@@ -204,6 +213,11 @@ export default function Preloader() {
     };
 
     const finish = (lineDrawn: boolean) => {
+      try {
+        sessionStorage.setItem("dss_visited", "1");
+      } catch {
+        // ignore storage errors
+      }
       window.__cursorBootDone = true;
       setState("done");
       window.dispatchEvent(new CustomEvent(PRELOADER_DONE, { detail: { lineDrawn } }));

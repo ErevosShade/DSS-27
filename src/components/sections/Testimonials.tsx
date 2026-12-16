@@ -13,7 +13,7 @@ const ITEMS = TESTIMONIALS.map((t, i) => ({
   num: String(i + 1).padStart(2, "0"),
 }));
 const TOTAL = String(ITEMS.length).padStart(2, "0");
-const MARQUEE_DURATION_MS = 68000;
+const MARQUEE_DURATION_MS = 14000;
 
 function PixelControlButton({
   label,
@@ -74,27 +74,17 @@ function SpeakerCard({
       style={{ "--card-accent": item.accent } as CSSProperties}
       aria-hidden={duplicate || undefined}
     >
-      <div className="testi-card-top">
-        <div className="testi-card-idx">
-          <span className="testi-accent" style={{ background: item.accent }} />
-          <span>
-            {item.num} / {TOTAL}
-          </span>
-        </div>
-        <span className="testi-card-tag">KEYNOTE</span>
-      </div>
+      <span className="testi-accent" style={{ background: item.accent }} />
       <div className="testi-photo">
         <Image
           src={item.photo}
           alt={duplicate ? "" : item.alt}
           fill
           loading="eager"
-          sizes="(max-width: 640px) 80vw, 350px"
+          sizes="(max-width: 640px) 80vw, 380px"
           style={{ objectPosition: "center 20%" }}
         />
-        <span className="testi-photo-corner" style={{ background: item.accent }} aria-hidden="true" />
       </div>
-      <p className="testi-quote">{item.quote}</p>
       <div className="testi-meta">
         <p className="testi-name">{item.name}</p>
         <p className="testi-role">{item.role}</p>
@@ -186,18 +176,6 @@ export default function Testimonials() {
           </div>
         </div>
       </div>
-
-      <footer className="testi-foot">
-        <div className="testi-foot-left">
-          <span className="testi-blocks" aria-hidden="true">
-            {ACCENTS.map((c) => (
-              <span key={c} style={{ background: c }} />
-            ))}
-          </span>
-          <span>{TESTIMONIALS_META.archiveTag}</span>
-        </div>
-        <span className="testi-foot-hint">HOVER CARD TO PAUSE · USE ARROWS TO STEP</span>
-      </footer>
     </section>
   );
 }

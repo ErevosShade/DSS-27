@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "awwwards-animations": {
+      "commit": "c92d00b1e09a510120f6d61957ab7cb10d82c14f",
+      "computedHash": "09697f61e14bdad907300271b903d04dee9700b45bc5529cd9844e5125bab26f",
+      "skillPath": "SKILL.md",
+      "source": "DevMartinese/awwwards-animations-skill",
+      "sourceType": "github"
+    },
+    "framer-motion-animator": {
+      "commit": "79ea6af485698b31060b63f0066f712560757b29",
+      "computedHash": "2f47c7af86096e9fe96c15d4e9e0b5e3462dcd549796402366e62343e4884c32",
+      "skillPath": "frontend/framer-motion-animator/SKILL.md",
+      "source": "patricio0312rev/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

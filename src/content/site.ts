@@ -11,11 +11,11 @@ export const SITE = {
 
 /* ---------- Nav ---------- */
 export const NAV = {
-  about: { label: "About", href: "#about" },
-  events: { label: "Events", sub: [{ label: "Hackathon", href: "#events" }, { label: "Contests", href: "#events" }] },
-  passes: { label: "Voices", href: "#testimonials" },
-  faqs: { label: "FAQs", href: "#faqs" },
-  register: { label: "Register", href: "#contact" },
+  about: { label: "Home", href: "/" },
+  events: { label: "Events", sub: [{ label: "Hackathon", href: "/events/hack-and-forge" }, { label: "All Events", href: "/events" }] },
+  passes: { label: "Voices", href: "/voices" },
+  faqs: { label: "FAQs", href: "/#faqs" },
+  register: { label: "Contact", href: "/contact" },
 };
 
 /* ---------- Loader + hero ---------- */
@@ -38,11 +38,11 @@ export const REVEAL = {
 
 /* The notebook inside the reveal's letters: three looping scenes. */
 export const HERO_NOTEBOOK = {
-  columns: ["ID", "FEATURE_A", "FEATURE_B", "SCORE", "CLASS"],
+  columns: ["DAY", "TRACK", "EVENT", "SEATS", "STAGE"],
   scenes: [
-    { prompt: "df = load('dss27.csv')", done: "1,024 ROWS × 5 COLS" },
-    { prompt: "model.fit(X, y)", done: "MODEL READY" },
-    { prompt: "kmeans(X, k=3).plot()", done: "3 CLUSTERS FOUND" },
+    { prompt: "df = load('dss27_bit_mesra.csv')", done: "3 DAYS · 1,000+ BUILDERS" },
+    { prompt: "summit.fit(tracks=['GenAI', 'ML', 'Data'])", done: "READY · APR 2027" },
+    { prompt: "kmeans(pillars, k=3).plot()", done: "TALKS · WORKSHOPS · HACKATHON" },
   ],
 };
 
@@ -71,23 +71,23 @@ export const PARTNERS = {
   ],
   previous: [
     { tier: "PAST TITLE", status: "ADROSONIC", dot: "#e0492a" },
-    { tier: "PAST TITLE", status: "AIMERZ.ai", dot: "#3b5bd9" },
-    { tier: "PAST PARTNER", status: "VMWARE", dot: "#f5c518" },
-    { tier: "PAST PARTNER", status: "JETBRAINS", dot: "#d8ff00" },
-    { tier: "CODING PARTNER", status: "GEEKSFORGEEKS", dot: "#f5c518" },
-    { tier: "PLATFORM", status: "UNSTOP", dot: "#3b5bd9" },
-    { tier: "ED-TECH", status: "CODING NINJAS", dot: "#e0492a" },
-    { tier: "PRODUCT", status: "BALSAMIQ", dot: "#aeaea8" },
-    { tier: "PRODUCT", status: "TASKADE", dot: "#d8ff00" },
-    { tier: "SPONSOR", status: "PHOENIX GLOBAL", dot: "#f5c518" },
-    { tier: "SPONSOR", status: "FLOXUS", dot: "#3b5bd9" },
-    { tier: "SPONSOR", status: "FOXMULA", dot: "#aeaea8" },
-    { tier: "CERT PARTNER", status: "GIVE MY CERTIFICATE", dot: "#d8ff00" },
+    { tier: "PAST TITLE", status: "AIMERZ.ai", dot: "#3b5bd9", domain: "aimerz.ai" },
+    { tier: "PAST PARTNER", status: "VMWARE", dot: "#f5c518", domain: "vmware.com" },
+    { tier: "PAST PARTNER", status: "JETBRAINS", dot: "#d8ff00", domain: "jetbrains.com" },
+    { tier: "CODING PARTNER", status: "GEEKSFORGEEKS", dot: "#f5c518", domain: "geeksforgeeks.org" },
+    { tier: "PLATFORM", status: "UNSTOP", dot: "#3b5bd9", domain: "unstop.com" },
+    { tier: "ED-TECH", status: "CODING NINJAS", dot: "#e0492a", domain: "codingninjas.com" },
+    { tier: "PRODUCT", status: "BALSAMIQ", dot: "#aeaea8", domain: "balsamiq.com" },
+    { tier: "PRODUCT", status: "TASKADE", dot: "#d8ff00", domain: "taskade.com" },
+    { tier: "SPONSOR", status: "PHOENIX GLOBAL", dot: "#f5c518", domain: "phoenixglobal.in" },
+    { tier: "SPONSOR", status: "FLOXUS", dot: "#3b5bd9", domain: "floxus.co" },
+    { tier: "SPONSOR", status: "FOXMULA", dot: "#aeaea8", domain: "foxmula.com" },
+    { tier: "CERT PARTNER", status: "GIVE MY CERTIFICATE", dot: "#d8ff00", domain: "givemycertificate.com" },
     { tier: "AI PARTNER", status: "TMLC", dot: "#e0492a" },
-    { tier: "SPONSOR", status: "MINDYOURLOGIC", dot: "#f5c518" },
-    { tier: "SPONSOR", status: "FOREIGNADMITS", dot: "#3b5bd9" },
-    { tier: "DATA PARTNER", status: "DPHI", dot: "#d8ff00" },
-    { tier: "SPONSOR", status: "CODE WARRIORS", dot: "#aeaea8" },
+    { tier: "SPONSOR", status: "MINDYOURLOGIC", dot: "#f5c518", domain: "mindyourlogic.com" },
+    { tier: "SPONSOR", status: "FOREIGNADMITS", dot: "#3b5bd9", domain: "foreignadmits.com" },
+    { tier: "DATA PARTNER", status: "DPHI", dot: "#d8ff00", domain: "dphi.tech" },
+    { tier: "SPONSOR", status: "CODE WARRIORS", dot: "#aeaea8", domain: "codewarriors.in" },
     { tier: "SPONSOR", status: "DEVS DUNGEON", dot: "#e0492a" },
     { tier: "SPONSOR", status: "INMOVIDU", dot: "#f5c518" },
     { tier: "MEDIA PARTNER", status: "NERD FOR TECH", dot: "#aeaea8" },
