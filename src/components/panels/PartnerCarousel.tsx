@@ -300,32 +300,6 @@ export default function PartnerCarousel({ frameRight = true, scrollProgress }: {
           ))}
         </div>
       </div>
-      <div className="partner-prev-bar">
-        <span className="partner-prev-tag">
-          <span style={{ width: 5, height: 5, background: "#f5c518", flex: "none" }} />
-          <span>{C.previousLabel}</span>
-        </span>
-        <div className="partner-prev-marquee">
-          <div className="partner-prev-track">
-            <div className="partner-prev-group">
-              {PARTNERS.previous.map((s) => (
-                <span key={s.status} className="partner-prev-item">
-                  <span style={{ width: 5, height: 5, background: s.dot, flex: "none" }} />
-                  <span>{s.status}</span>
-                </span>
-              ))}
-            </div>
-            <div className="partner-prev-group partner-prev-dup" aria-hidden="true">
-              {PARTNERS.previous.map((s) => (
-                <span key={`${s.status}-dup`} className="partner-prev-item">
-                  <span style={{ width: 5, height: 5, background: s.dot, flex: "none" }} />
-                  <span>{s.status}</span>
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
       <div style={{ borderTop: LINE, padding: "11px 20px", fontFamily: MONO, fontSize: 10.5, fontWeight: 400, letterSpacing: "0.1em", lineHeight: "1.4em", textTransform: "uppercase", color: C.logo }}>
         {C.caption}
       </div>
