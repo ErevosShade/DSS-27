@@ -1,15 +1,18 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { prefersReducedMotion } from '@/lib/motion';
 
 interface FluidMaskRevealProps {
-  src?: string;
+  videoSrc?: string;
+  poster?: string;
   background?: string;
   maskText?: string;
   fluidStrength?: number;
   fluidRadius?: number;
   fluidWave?: number;
   chromaticSplit?: number;
+  scrollProgress?: number; // 0 to 1
   style?: CSSProperties;
 }
 
@@ -56,7 +59,7 @@ void main() {
     float waveMix = mix(1.0, 0.72 + ripple * 0.28, uWave);
     vec2 direction = dist > 0.0001 ? delta / dist : vec2(0.0);
     vec2 flow = uVelocity * falloff * uStrength * waveMix;
-    flow += direction * falloff * uStrength * (0.45 + speed * 0.35) * (0.65 + 0.35 * ripple);
+    flow += direction * falloff * uStrength * (0.25 + speed * 0.45) * (0.7 + 0.3 * ripple);
 
     vec2 uv = coverUv(vUv - flow);
     vec2 split = flow * uChromatic;
@@ -80,18 +83,21 @@ function createShader(gl: WebGLRenderingContext, type: number, source: string) {
 }
 
 export default function FluidMaskReveal({
-  src = '/images/hero-contora-texture.jpg',
+  videoSrc = '/videos/hero-reveal.mp4',
+  poster = '/images/hero-contora-texture.jpg',
   background = '#0c0c0c',
-  maskText = "DATA SCIENCE SUMMIT '27",
-  fluidStrength = 0.14,
+  maskText = "Data Science Summit 2027",
+  fluidStrength = 0.12,
   fluidRadius = 0.28,
   fluidWave = 0.65,
-  chromaticSplit = 0.85,
+  chromaticSplit = 0.8,
+  scrollProgress = 0,
   style,
 }: FluidMaskRevealProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [textMaskUrl, setTextMaskUrl] = useState('');
+  const [webglFailed, setWebglFailed] = useState(false);
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -109,14 +115,14 @@ export default function FluidMaskReveal({
       const ctx = c.getContext('2d');
       if (!ctx) return;
       ctx.scale(dpr, dpr);
-      const fs = Math.min(Math.max(w * 0.11, 44), 108);
+      const fs = Math.min(Math.max(w * 0.115, 48), 148);
       try {
-        await document.fonts?.load(`700 ${fs}px "Pixelify Sans"`, maskText);
+        await document.fonts?.load(`800 ${fs}px "Pixelify Sans"`, maskText);
       } catch {
         // ignore
       }
       if (!active) return;
-      ctx.font = `700 ${fs}px "Pixelify Sans", sans-serif`;
+      ctx.font = `800 ${fs}px "Pixelify Sans", sans-serif`;
       ctx.fillStyle = '#FFFFFF';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -125,8 +131,8 @@ export default function FluidMaskReveal({
       const line1 = words.slice(0, mid).join(' ');
       const line2 = words.slice(mid).join(' ');
       if (line2) {
-        ctx.fillText(line1, w / 2, h * 0.32);
-        ctx.fillText(line2, w / 2, h * 0.72);
+        ctx.fillText(line1, w / 2, h * 0.42);
+        ctx.fillText(line2, w / 2, h * 0.58);
       } else {
         ctx.fillText(line1, w / 2, h / 2);
       }
@@ -142,26 +148,39 @@ export default function FluidMaskReveal({
   }, [maskText]);
 
   useEffect(() => {
+    if (prefersReducedMotion()) {
+      setWebglFailed(true);
+      return;
+    }
     const canvas = canvasRef.current;
     const root = rootRef.current;
     if (!canvas || !root) return;
     const gl = canvas.getContext('webgl', { alpha: true, antialias: false });
-    if (!gl) return;
+    if (!gl) {
+      setWebglFailed(true);
+      return;
+    }
 
     const vs = createShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
     const fs = createShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
     const prog = gl.createProgram();
-    if (!vs || !fs || !prog) return;
+    if (!vs || !fs || !prog) {
+      setWebglFailed(true);
+      return;
+    }
     gl.attachShader(prog, vs);
     gl.attachShader(prog, fs);
     gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      setWebglFailed(true);
+      return;
+    }
     gl.useProgram(prog);
 
     let raf = 0;
     let disposed = false;
-    let imgW = 1;
-    let imgH = 1;
+    let imgW = 1920;
+    let imgH = 1080;
     const pointer = { x: -10, y: -10 };
     const target = { x: -10, y: -10 };
     const vel = { x: 0, y: 0 };
@@ -221,6 +240,22 @@ export default function FluidMaskReveal({
     const ro = new ResizeObserver(resize);
     ro.observe(root);
 
+    const video = document.createElement('video');
+    video.src = videoSrc;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.autoplay = true;
+    video.preload = 'auto';
+    video.onloadedmetadata = () => {
+      imgW = video.videoWidth || 1920;
+      imgH = video.videoHeight || 1080;
+    };
+    video.oncanplay = () => {
+      void video.play().catch(() => undefined);
+    };
+    void video.play().catch(() => undefined);
+
     const render = (time: number) => {
       if (disposed) return;
       raf = requestAnimationFrame(render);
@@ -230,6 +265,11 @@ export default function FluidMaskReveal({
       vel.y += (velTarget.y - vel.y) * 0.22;
       velTarget.x *= 0.92;
       velTarget.y *= 0.92;
+
+      if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
+      }
 
       gl.uniform2f(u('uResolution'), canvas.width, canvas.height);
       gl.uniform2f(u('uImageResolution'), imgW, imgH);
@@ -243,18 +283,8 @@ export default function FluidMaskReveal({
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     };
 
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      if (disposed) return;
-      imgW = img.naturalWidth || 1;
-      imgH = img.naturalHeight || 1;
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-      resize();
-      raf = requestAnimationFrame(render);
-    };
-    img.src = src;
+    resize();
+    raf = requestAnimationFrame(render);
 
     return () => {
       disposed = true;
@@ -262,9 +292,15 @@ export default function FluidMaskReveal({
       ro.disconnect();
       window.removeEventListener('pointermove', onMove);
       document.documentElement.removeEventListener('pointerleave', onLeave);
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
     };
-  }, [src, fluidStrength, fluidRadius, fluidWave, chromaticSplit]);
+  }, [videoSrc, fluidStrength, fluidRadius, fluidWave, chromaticSplit]);
 
+  const eased = scrollProgress * scrollProgress * (3 - 2 * scrollProgress);
+  const maskScale = 100 + eased * 3400;
+  const maskComplete = scrollProgress >= 0.98;
   const maskImg = textMaskUrl ? `url("${textMaskUrl}")` : 'none';
 
   return (
@@ -283,7 +319,7 @@ export default function FluidMaskReveal({
         style={{
           position: 'absolute',
           inset: 0,
-          ...(textMaskUrl
+          ...(!maskComplete && textMaskUrl
             ? {
                 WebkitMaskImage: maskImg,
                 maskImage: maskImg,
@@ -291,13 +327,25 @@ export default function FluidMaskReveal({
                 maskRepeat: 'no-repeat',
                 WebkitMaskPosition: 'center',
                 maskPosition: 'center',
-                WebkitMaskSize: '100% 100%',
-                maskSize: '100% 100%',
+                WebkitMaskSize: `${maskScale}% auto`,
+                maskSize: `${maskScale}% auto`,
               }
             : {}),
         }}
       >
-        <canvas ref={canvasRef} aria-hidden="true" style={{ width: '100%', height: '100%', display: 'block' }} />
+        {webglFailed ? (
+          <video
+            src={videoSrc}
+            poster={poster}
+            autoPlay
+            muted
+            loop
+            playsInline
+            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+          />
+        ) : (
+          <canvas ref={canvasRef} aria-hidden="true" style={{ width: '100%', height: '100%', display: 'block' }} />
+        )}
       </div>
     </div>
   );
