@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import ProgressLine from "@/components/hero/ProgressLine";
 import PixelHover from "@/components/effects/PixelHover";
+import MaskedHeading from "@/components/ui/MaskedHeading";
 import { HERO } from "@/content/site";
 import { prefersReducedMotion } from "@/lib/motion";
 
@@ -31,6 +32,8 @@ export default function HeroAeterna() {
       y: Math.random() * canvas.clientHeight,
       vx: (Math.random() - 0.5) * 0.45,
       vy: (Math.random() - 0.5) * 0.45,
+      baseVx: (Math.random() - 0.5) * 0.45,
+      baseVy: (Math.random() - 0.5) * 0.45,
       size: Math.random() > 0.5 ? 3 : 5,
       weight: 0.4 + Math.random() * 0.6,
       color: COLORS[Math.floor(Math.random() * COLORS.length)],
@@ -46,8 +49,26 @@ export default function HeroAeterna() {
     const onLeave = () => {
       mouse.active = false;
     };
+    const onDown = (e: PointerEvent) => {
+      const r = canvas.getBoundingClientRect();
+      const bx = e.clientX - r.left;
+      const by = e.clientY - r.top;
+      if (bx < 0 || by < 0 || bx > r.width || by > r.height) return;
+      for (const p of particles) {
+        const dx = p.x - bx;
+        const dy = p.y - by;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 240) {
+          const force = (1 - dist / 240) * 14 + 3;
+          const angle = dist > 0.1 ? Math.atan2(dy, dx) : Math.random() * Math.PI * 2;
+          p.vx += Math.cos(angle) * force;
+          p.vy += Math.sin(angle) * force;
+        }
+      }
+    };
     window.addEventListener("mousemove", onMove, { passive: true });
     document.documentElement.addEventListener("mouseleave", onLeave);
+    window.addEventListener("pointerdown", onDown, { passive: true });
 
     const frame = () => {
       const w = canvas.clientWidth;
@@ -56,15 +77,30 @@ export default function HeroAeterna() {
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
+
+        let glow = 0;
+        if (mouse.active) {
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
+          const mdist = Math.hypot(dx, dy);
+          if (mdist < 200) {
+            glow = 1 - mdist / 200;
+            // Magnetic convergence toward cursor
+            if (mdist > 8) {
+              p.vx += (dx / mdist) * 0.22 * glow;
+              p.vy += (dy / mdist) * 0.22 * glow;
+            }
+          }
+        }
+
+        // Damp back toward calm base drift
+        p.vx += (p.baseVx - p.vx) * 0.04;
+        p.vy += (p.baseVy - p.vy) * 0.04;
         p.x = (p.x + p.vx + w) % w;
         p.y = (p.y + p.vy + h) % h;
 
         const inTitleZone = p.x > w * 0.22 && p.x < w * 0.78 && p.y > h * 0.18 && p.y < h * 0.62;
-        let glow = inTitleZone ? 0.32 : 0;
-        if (mouse.active) {
-          const mdist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-          if (mdist < 180) glow = Math.max(glow, 1 - mdist / 180);
-        }
+        if (inTitleZone) glow = Math.max(glow, 0.32);
 
         ctx.save();
         if (glow > 0.05) {
@@ -89,6 +125,7 @@ export default function HeroAeterna() {
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMove);
       document.documentElement.removeEventListener("mouseleave", onLeave);
+      window.removeEventListener("pointerdown", onDown);
     };
   }, []);
 
@@ -96,11 +133,6 @@ export default function HeroAeterna() {
     <div className="hero-pin">
       <div className="nav-spacer" aria-hidden="true" />
       <section className="hero" style={{ position: "relative", overflow: "hidden" }}>
-        <canvas
-          ref={canvasRef}
-          aria-hidden="true"
-          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none", zIndex: 0 }}
-        />
 
         <div
           style={{
@@ -119,7 +151,31 @@ export default function HeroAeterna() {
             <span className="hero-kicker-sq" />
             {HERO.kicker}
           </p>
-          <h1 style={{ maxWidth: "14ch", margin: 0 }}>{HERO.headline}</h1>
+          <MaskedHeading
+            text={HERO.headline}
+            tag="h1"
+            media={
+              <canvas
+                ref={canvasRef}
+                aria-hidden="true"
+                style={{ width: "100%", height: "100%", display: "block", background: "#141412" }}
+              />
+            }
+            fillScale={1.0}
+            parallax={0}
+            drift={0}
+            reveal="rise"
+            trigger="mount"
+            outline
+            outlineColor="rgba(242, 242, 240, 0.35)"
+            textScale={0.09}
+            style={{
+              fontFamily: '"Pixelify Sans", sans-serif',
+              lineHeight: 0.94,
+              maxWidth: "1000px",
+              width: "100%",
+            }}
+          />
           <p className="intro" style={{ maxWidth: "56ch", margin: 0 }}>
             {HERO.intro}
           </p>
