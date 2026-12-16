@@ -179,7 +179,7 @@ export default function HeroAeterna() {
             <span className="hero-kicker-sq" />
             {HERO.kicker}
           </p>
-          <div style={{ position: "relative", width: "100%", maxWidth: "1050px", height: "clamp(110px, 14vw, 170px)", cursor: "crosshair" }}>
+          <div style={{ position: "relative", width: "100%", maxWidth: "1050px", height: "clamp(160px, 22vw, 240px)", cursor: "crosshair" }}>
             <h1
               style={{
                 position: "absolute",

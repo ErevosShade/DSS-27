@@ -108,7 +108,7 @@ export default function FluidMaskReveal({
       const ctx = c.getContext('2d');
       if (!ctx) return;
       ctx.scale(dpr, dpr);
-      const fs = Math.min(Math.max(w * 0.088, 40), 96);
+      const fs = Math.min(Math.max(w * 0.11, 44), 108);
       try {
         await document.fonts?.load(`700 ${fs}px "Pixelify Sans"`, maskText);
       } catch {
@@ -119,7 +119,16 @@ export default function FluidMaskReveal({
       ctx.fillStyle = '#FFFFFF';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(maskText, w / 2, h / 2);
+      const words = maskText.split(/\s+/).filter(Boolean);
+      const mid = Math.ceil(words.length / 2);
+      const line1 = words.slice(0, mid).join(' ');
+      const line2 = words.slice(mid).join(' ');
+      if (line2) {
+        ctx.fillText(line1, w / 2, h * 0.32);
+        ctx.fillText(line2, w / 2, h * 0.72);
+      } else {
+        ctx.fillText(line1, w / 2, h / 2);
+      }
       setTextMaskUrl(c.toDataURL('image/png'));
     };
     const ro = new ResizeObserver(renderMask);
