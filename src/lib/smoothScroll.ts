@@ -71,7 +71,7 @@ export function startSmoothScroll(intensity = 20) {
     if (!e.cancelable) return;
     e.preventDefault();
     if (!raf) cur = target = window.scrollY;
-    target = clamp(target + dy, 0, maxScroll());
+    target = clamp(target + dy * 0.75, 0, maxScroll());
     run();
   };
   const onScroll = () => {

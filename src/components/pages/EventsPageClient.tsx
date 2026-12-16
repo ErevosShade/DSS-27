@@ -7,6 +7,8 @@ import SmoothScroll from "@/components/layout/SmoothScroll";
 import PixelHover from "@/components/effects/PixelHover";
 import { FadeUp, WordsAppear } from "@/components/effects/Reveal";
 import LinesAppear from "@/components/effects/LinesAppear";
+import SpotlightCard from "@/components/ui/SpotlightCard";
+import ScrambleText from "@/components/ui/ScrambleText";
 import type { EventDossier, TrackCategory as BaseTrackCategory } from "@/lib/data/types";
 
 type TrackCategory = "ALL" | BaseTrackCategory;
@@ -67,13 +69,11 @@ export default function EventsPageClient({ initialEvents }: { initialEvents: Eve
         <section className="evp-grid" aria-label="Events directory">
           {visible.map((d, idx) => (
             <FadeUp key={d.id} delay={(idx % 2) * 60}>
-              <article id={d.id} className="evp-card">
+              <SpotlightCard id={d.id} className="evp-card">
                 <div className="evp-card-top">
                   <span className="evp-card-idx">
                     <span className="sub-filter-sq" style={{ background: d.accent }} aria-hidden="true" />
-                    <span>
-                      {d.num} // {d.tag}
-                    </span>
+                    <ScrambleText text={`${d.num} // ${d.tag}`} />
                   </span>
                   <span className="evp-card-status">{d.status}</span>
                 </div>
@@ -98,7 +98,7 @@ export default function EventsPageClient({ initialEvents }: { initialEvents: Eve
                 >
                   VIEW &amp; REGISTER →
                 </PixelHover>
-              </article>
+              </SpotlightCard>
             </FadeUp>
           ))}
         </section>

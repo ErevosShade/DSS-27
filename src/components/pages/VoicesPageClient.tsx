@@ -8,6 +8,7 @@ import SmoothScroll from "@/components/layout/SmoothScroll";
 import PixelHover from "@/components/effects/PixelHover";
 import { FadeUp, WordsAppear } from "@/components/effects/Reveal";
 import LinesAppear from "@/components/effects/LinesAppear";
+import SpotlightCard from "@/components/ui/SpotlightCard";
 import { TESTIMONIALS_META } from "@/content/site";
 import type { SpeakerVoice, VoiceGroup } from "@/lib/data/types";
 
@@ -69,7 +70,7 @@ export default function VoicesPageClient({ initialVoices }: { initialVoices: Spe
         <section className="vp-grid" aria-label="Past speakers directory">
           {visible.map((item, idx) => (
             <FadeUp key={item.name} delay={(idx % 3) * 60}>
-              <article className="testi-card">
+              <SpotlightCard className="testi-card">
                 <span className="testi-accent" style={{ background: item.accent }} />
                 <p className="testi-quote">{item.quote}</p>
                 <div className="testi-photo">
@@ -85,7 +86,7 @@ export default function VoicesPageClient({ initialVoices }: { initialVoices: Spe
                   <p className="testi-name">{item.name}</p>
                   <p className="testi-role">{item.role}</p>
                 </div>
-              </article>
+              </SpotlightCard>
             </FadeUp>
           ))}
         </section>

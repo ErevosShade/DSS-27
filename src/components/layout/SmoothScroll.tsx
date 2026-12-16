@@ -5,6 +5,6 @@ import { startSmoothScroll } from "@/lib/smoothScroll";
 
 /* Eases mouse-wheel scrolling across the page. Renders nothing. */
 export default function SmoothScroll() {
-  useEffect(() => startSmoothScroll(20), []);
+  useEffect(() => startSmoothScroll(62), []);
   return null;
 }
