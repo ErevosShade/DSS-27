@@ -9,7 +9,7 @@ import { clamp, prefersReducedMotion } from "@/lib/motion";
 import { PARTNERS, STATEMENT } from "@/content/site";
 
 
-function TrustBy({ phase2 }: { phase2: boolean }) {
+function TrustBy({ phase2, partnerProgress }: { phase2: boolean; partnerProgress: number }) {
   const textRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = textRef.current;
@@ -40,7 +40,7 @@ function TrustBy({ phase2 }: { phase2: boolean }) {
             </div>
           </div>
           <div className="trust-logos">
-            <PartnerCarousel />
+            <PartnerCarousel scrollProgress={partnerProgress} />
           </div>
         </div>
       </div>
@@ -65,7 +65,9 @@ export default function About() {
   const infOff = useRef<HTMLDivElement>(null);
   const trustOn = useRef<HTMLDivElement>(null);
   const trustVariant = useRef<HTMLDivElement>(null);
+  const partnerScroll = useRef<HTMLDivElement>(null);
   const [phase2, setPhase2] = useState(false);
+  const [partnerProgress, setPartnerProgress] = useState(0);
 
   useEffect(() => {
     // Progress of a trigger block: 0 when its top meets the viewport bottom, 1 once fully in view.
@@ -96,6 +98,7 @@ export default function About() {
       }
       const v = trustVariant.current?.getBoundingClientRect();
       if (v) setPhase2(v.top <= window.innerHeight * 0.5);
+      setPartnerProgress(prog(partnerScroll.current));
     };
     const onScroll = () => {
       raf ||= requestAnimationFrame(update);
@@ -124,7 +127,7 @@ export default function About() {
           <span style={{ color: "#ed5637" }}>{STATEMENT.infinite}</span> <span style={{ color: "#f2f2f0" }}>{STATEMENT.last}</span>.
         </p>
         <div ref={trust} className="statement-trust" style={{ opacity: 0 }}>
-          <TrustBy phase2={phase2} />
+          <TrustBy phase2={phase2} partnerProgress={partnerProgress} />
         </div>
       </div>
       <div className="statement-triggers" aria-hidden="true">
@@ -135,7 +138,7 @@ export default function About() {
         <div style={{ height: "15svh" }} />
         <div ref={trustOn} style={{ height: "50svh" }} />
         <div ref={trustVariant} style={{ height: "65svh" }} />
-        <div style={{ height: "145svh" }} />
+        <div ref={partnerScroll} style={{ height: "145svh" }} />
       </div>
     </section>
   );

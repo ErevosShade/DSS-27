@@ -70,7 +70,7 @@ function NavButton({ dir, onClick, enabled, style }: { dir: "left" | "right"; on
   );
 }
 
-export default function PartnerCarousel({ frameRight = true }: { frameRight?: boolean }) {
+export default function PartnerCarousel({ frameRight = true, scrollProgress }: { frameRight?: boolean; scrollProgress?: number }) {
   const viewport = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const activeList = PARTNERS.previous;
@@ -90,6 +90,13 @@ export default function PartnerCarousel({ frameRight = true }: { frameRight?: bo
     setLastReset(resetKey);
     setAnimate(false);
     setIndex(home);
+  }
+  const scrollStep = scrollProgress !== undefined && loops ? Math.round(Math.min(1, Math.max(0, scrollProgress)) * 4) * per : null;
+  const [lastScrollStep, setLastScrollStep] = useState<number | null>(null);
+  if (scrollStep !== null && scrollStep !== lastScrollStep) {
+    setLastScrollStep(scrollStep);
+    setAnimate(true);
+    setIndex(home + scrollStep);
   }
 
   const indexRef = useRef(index);
