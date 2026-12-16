@@ -5,11 +5,9 @@ import HeroCountdown from "@/components/hero/HeroCountdown";
 import ProgressLine from "@/components/hero/ProgressLine";
 import InfoRows from "@/components/hero/InfoRows";
 import PixelHover from "@/components/effects/PixelHover";
-import Orb from "@/components/ui/Orb";
-import ScrambleText from "@/components/ui/ScrambleText";
 import { HERO } from "@/content/site";
 
-/* Contora-inspired Hero: giant centered DSS '27 wordmark masking a 3D data-sphere texture that shifts on hover. */
+/* Contora-inspired Hero: 3D neural cluster masked inside the D S S '27 typography on #0c0c0c. */
 export default function Hero() {
   const [pos, setPos] = useState({ x: 50, y: 50 });
 
@@ -18,7 +16,6 @@ export default function Hero() {
       <div className="dots" aria-hidden="true" />
       <div className="nav-spacer" aria-hidden="true" />
       <section className="hero" style={{ position: "relative", overflow: "hidden", background: "#0c0c0c" }}>
-        <Orb hoverIntensity={0.85} />
         <div
           style={{
             position: "relative",
@@ -38,19 +35,34 @@ export default function Hero() {
           </p>
 
           <h1
+            onPointerMove={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              setPos({
+                x: ((e.clientX - r.left) / r.width) * 100,
+                y: ((e.clientY - r.top) / r.height) * 100,
+              });
+            }}
+            onPointerLeave={() => setPos({ x: 50, y: 50 })}
             style={{
               margin: 0,
               fontFamily: '"Pixelify Sans", sans-serif',
               fontWeight: 600,
               fontSize: "clamp(64px, 16vw, 200px)",
               lineHeight: 0.92,
-              letterSpacing: "0.06em",
-              color: "#f2f2f0",
+              letterSpacing: "0.04em",
+              backgroundImage: "url('/images/hero-contora-texture.jpg')",
+              backgroundSize: "150% auto",
+              backgroundPosition: `${pos.x}% ${pos.y}%`,
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+              WebkitTextStroke: "1px rgba(242, 242, 240, 0.25)",
+              color: "transparent",
+              transition: "background-position 0.2s ease-out",
               cursor: "crosshair",
               userSelect: "none",
             }}
           >
-            <ScrambleText text="D S S '27" />
+            D S S &apos;27
           </h1>
 
           <p className="intro" style={{ maxWidth: "56ch", margin: 0 }}>
