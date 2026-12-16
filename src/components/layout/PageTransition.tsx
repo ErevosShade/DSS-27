@@ -23,7 +23,7 @@ export default function PageTransition() {
     prevPath.current = pathname;
 
     if (prefersReducedMotion()) return;
-    setActive(true);
+    queueMicrotask(() => setActive(true));
   }, [pathname]);
 
   useEffect(() => {

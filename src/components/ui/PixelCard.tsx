@@ -150,9 +150,9 @@ export default function PixelCard({
   };
 
   const doAnimate = (fnName: "appear" | "disappear") => {
-    animationRef.current = requestAnimationFrame(() => doAnimate(fnName));
-    const timeNow = performance.now();
-    const timePassed = timeNow - timePreviousRef.current;
+    animationRef.current = requestAnimationFrame((timeNow) => {
+      doAnimate(fnName);
+      const timePassed = timeNow - timePreviousRef.current;
     if (timePassed < 1000 / 60) return;
     timePreviousRef.current = timeNow - (timePassed % (1000 / 60));
 
@@ -168,6 +168,7 @@ export default function PixelCard({
     if (allIdle && animationRef.current !== null) {
       cancelAnimationFrame(animationRef.current);
     }
+    });
   };
 
   const handleAnimation = (name: "appear" | "disappear") => {

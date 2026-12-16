@@ -7,7 +7,6 @@ import SmoothScroll from "@/components/layout/SmoothScroll";
 import PixelHover from "@/components/effects/PixelHover";
 import { FadeUp, WordsAppear } from "@/components/effects/Reveal";
 import LinesAppear from "@/components/effects/LinesAppear";
-import PixelCard from "@/components/ui/PixelCard";
 import ScrambleText from "@/components/ui/ScrambleText";
 import EventTimelineMatrix from "@/components/ui/EventTimelineMatrix";
 import type { EventDossier, TrackCategory as BaseTrackCategory } from "@/lib/data/types";

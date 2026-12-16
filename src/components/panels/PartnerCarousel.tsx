@@ -4,8 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { usePixelFill } from "@/hooks/usePixelFill";
 import { PARTNERS } from "@/content/site";
 
-/* "Partners" strip with pixel-hover arrow buttons, drag/swipe, DSS'27 slots, and previous sponsors. */
-type Mode = "slots" | "previous";
+/* "Partners" strip with pixel-hover arrow buttons, drag/swipe, and sponsor logos. */
 
 const C = {
   label: PARTNERS.label,

@@ -47,6 +47,7 @@ export default function Nav() {
     <div className="nav-fixed" style={{ transform: hidden ? "translateY(-150px)" : "none" }}>
     <nav className={`nav ${mobileOpen ? "is-mobile-open" : ""}`}>
       <div className="nav-left">
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a href="/" className="nav-logo" aria-label={`Society for Data Science, BIT Mesra — ${SITE.name} home`} onClick={closeAll}>
           <Logo />
         </a>

@@ -18,7 +18,7 @@ export default function ScrambleText({
 
   useEffect(() => {
     if (!active) {
-      setDisplay(text);
+      queueMicrotask(() => setDisplay(text));
       return;
     }
     let frame = 0;

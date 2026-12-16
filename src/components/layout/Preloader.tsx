@@ -83,7 +83,7 @@ export default function Preloader() {
   useEffect(() => {
     try {
       if (sessionStorage.getItem("dss_visited") === "1") {
-        setState("done");
+        queueMicrotask(() => setState("done"));
         window.dispatchEvent(new CustomEvent(PRELOADER_DONE));
         return;
       }

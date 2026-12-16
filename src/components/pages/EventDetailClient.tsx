@@ -31,7 +31,7 @@ export default function EventDetailClient({ event }: { event: EventDossier }) {
           <div className="sub-kicker">
             <span className="sub-kicker-sq" style={{ background: event.accent }} aria-hidden="true" />
             <span>
-              {event.num} // {event.tag}
+              {event.num} {"//"} {event.tag}
             </span>
           </div>
           <WordsAppear text={event.title.toUpperCase()} className="sub-title" />
