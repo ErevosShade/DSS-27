@@ -6,13 +6,12 @@ import PixelHover from "@/components/effects/PixelHover";
 import { HERO } from "@/content/site";
 import { prefersReducedMotion } from "@/lib/motion";
 
-const COLORS = ["#e0492a", "#3b5bd9", "#f5c518", "#d8ff00"];
-
+/* Aeterna-inspired Hero: headline + CTAs above a reaching-hands generative particle stage. */
 export default function HeroAeterna() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const hoverRef = useRef(false);
 
   useEffect(() => {
-    if (prefersReducedMotion()) return;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
@@ -26,31 +25,48 @@ export default function HeroAeterna() {
     };
     resize();
 
-    const particles = Array.from({ length: 48 }, () => ({
-      x: Math.random() * canvas.clientWidth,
-      y: Math.random() * canvas.clientHeight,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      size: Math.random() > 0.5 ? 4 : 6,
-      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+    const particles = Array.from({ length: 140 }, (_, i) => ({
+      baseX: 0.12 + (i % 20) * 0.015 + Math.random() * 0.02,
+      baseY: 0.25 + Math.floor(i / 20) * 0.07 + Math.random() * 0.03,
+      phase: Math.random() * Math.PI * 2,
+      size: Math.random() > 0.4 ? 3 : 5,
+      color: i % 5 === 0 ? "#e0492a" : i % 7 === 0 ? "#3b5bd9" : "#f2f2f0",
     }));
 
-    const frame = () => {
+    const draw = (t: number) => {
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
       ctx.clearRect(0, 0, w, h);
+
+      const reduce = prefersReducedMotion();
+      const spread = hoverRef.current ? 18 : 6;
+
+      // Left: generative disintegrating hand-silhouette particles
       for (const p of particles) {
-        p.x = (p.x + p.vx + w) % w;
-        p.y = (p.y + p.vy + h) % h;
+        const ox = reduce ? 0 : Math.sin(t * 0.002 + p.phase) * spread;
+        const oy = reduce ? 0 : Math.cos(t * 0.0022 + p.phase) * (spread * 0.6);
         ctx.fillStyle = p.color;
-        ctx.globalAlpha = 0.35;
-        ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+        ctx.globalAlpha = 0.78;
+        ctx.fillRect(p.baseX * w + ox, p.baseY * h + oy, p.size, p.size);
       }
       ctx.globalAlpha = 1;
-      raf = requestAnimationFrame(frame);
+
+      // Right: crisp geometric/stippled reaching hand
+      ctx.strokeStyle = "#f2f2f0";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.96, h * 0.42);
+      ctx.lineTo(w * 0.68, h * 0.46);
+      ctx.lineTo(w * 0.58, h * 0.48);
+      ctx.lineTo(w * 0.68, h * 0.54);
+      ctx.lineTo(w * 0.74, h * 0.68);
+      ctx.lineTo(w * 0.96, h * 0.64);
+      ctx.stroke();
+
+      if (!reduce) raf = requestAnimationFrame(draw);
     };
 
-    raf = requestAnimationFrame(frame);
+    raf = requestAnimationFrame(draw);
     window.addEventListener("resize", resize);
     return () => {
       cancelAnimationFrame(raf);
@@ -62,33 +78,21 @@ export default function HeroAeterna() {
     <div className="hero-pin">
       <div className="nav-spacer" aria-hidden="true" />
       <section className="hero" style={{ position: "relative", overflow: "hidden" }}>
-        <canvas
-          ref={canvasRef}
-          aria-hidden="true"
-          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none", zIndex: 0 }}
-        />
-
         <div
           style={{
-            position: "relative",
-            zIndex: 1,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            justifyContent: "center",
             textAlign: "center",
-            padding: "88px 24px 64px",
-            gap: "24px",
+            padding: "56px 24px 24px",
+            gap: "18px",
           }}
         >
           <p className="label-text hero-kicker" style={{ justifyContent: "center" }}>
             <span className="hero-kicker-sq" />
             {HERO.kicker}
           </p>
-          <h1 style={{ maxWidth: "14ch", margin: 0 }}>{HERO.headline}</h1>
-          <p className="intro" style={{ maxWidth: "56ch", margin: 0 }}>
-            {HERO.intro}
-          </p>
+          <h1 style={{ maxWidth: "15ch", margin: 0 }}>{HERO.headline}</h1>
           <div className="ctas" style={{ justifyContent: "center" }}>
             <PixelHover href="/events" className="cta cta-primary" fill="#f2f2f0" hoverText="#0c0c0c">
               {HERO.primary.label}
@@ -99,22 +103,26 @@ export default function HeroAeterna() {
           </div>
         </div>
 
+        <div
+          onMouseEnter={() => {
+            hoverRef.current = true;
+          }}
+          onMouseLeave={() => {
+            hoverRef.current = false;
+          }}
+          style={{ width: "100%", height: "clamp(180px, 24vw, 280px)", cursor: "crosshair" }}
+        >
+          <canvas ref={canvasRef} aria-hidden="true" style={{ width: "100%", height: "100%", display: "block" }} />
+        </div>
+
         <ProgressLine />
 
-        <div
-          style={{
-            position: "relative",
-            zIndex: 1,
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            borderTop: "1px solid var(--line)",
-          }}
-        >
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", borderTop: "1px solid var(--line)" }}>
           {HERO.stats.map(([v, l], i) => (
             <div
               key={l}
               style={{
-                padding: "24px",
+                padding: "20px 24px",
                 textAlign: "center",
                 borderRight: i < 2 ? "1px solid var(--line)" : undefined,
               }}
