@@ -118,7 +118,80 @@
   color: var(--dots);
 }
 
-/* ---------- Events Page ---------- */
+/* ---------- Events Grid ---------- */
+.evp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.evp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+  padding: 36px 32px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.evp-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.evp-card-idx {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.evp-card-status {
+  color: var(--dots);
+}
+
+.evp-card-specs {
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  margin-top: auto;
+}
+
+.evp-card-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: #141412;
+  border: 1px solid var(--line);
+  text-decoration: none;
+}
+
+@media (max-width: 960px) {
+  .evp-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .evp-card {
+    padding: 28px 20px;
+  }
+}
 .evp-shell {
   position: relative;
   display: grid;

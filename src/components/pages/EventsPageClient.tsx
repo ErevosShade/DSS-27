@@ -5,9 +5,8 @@ import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import PixelHover from "@/components/effects/PixelHover";
-import { DrawLine, FadeUp, WordsAppear } from "@/components/effects/Reveal";
+import { FadeUp, WordsAppear } from "@/components/effects/Reveal";
 import LinesAppear from "@/components/effects/LinesAppear";
-
 import type { EventDossier, TrackCategory as BaseTrackCategory } from "@/lib/data/types";
 
 type TrackCategory = "ALL" | BaseTrackCategory;
@@ -33,11 +32,11 @@ export default function EventsPageClient({ initialEvents }: { initialEvents: Eve
         <section className="sub-hero">
           <div className="sub-kicker">
             <span className="sub-kicker-sq" aria-hidden="true" />
-            <span>DSS &apos;27 · BIT MESRA · EVENT DOSSIERS</span>
+            <span>DSS &apos;27 · BIT MESRA · EVENT DIRECTORY</span>
           </div>
           <WordsAppear text="EVENTS & TRACKS." className="sub-title" />
           <LinesAppear
-            text="Three days of hackathons, competitive programming brackets, AI prompting sprints, and keynote sessions hosted by the Society for Data Science, BIT Mesra."
+            text="Select any event below to view full specifications, rules, and register your team for Data Science Summit '27."
             className="sub-lead"
           />
         </section>
@@ -60,59 +59,48 @@ export default function EventsPageClient({ initialEvents }: { initialEvents: Eve
           </div>
           <div className="sub-filter-meta">
             <span>
-              SHOWING {String(visible.length).padStart(2, "0")} / {String(initialEvents.length).padStart(2, "0")} TRACKS
+              SHOWING {String(visible.length).padStart(2, "0")} / {String(initialEvents.length).padStart(2, "0")} EVENTS
             </span>
           </div>
         </div>
 
-        <section className="evp-shell">
-          <aside className="evp-index" aria-label="Event index">
-            <div className="evp-index-head">INDEX // {visible.length} ACTIVE</div>
-            {visible.map((d) => (
-              <a key={d.id} href={`#${d.id}`} className="evp-index-item">
-                <span>
-                  {d.num} · {d.title}
-                </span>
-                <span className="sub-filter-sq" style={{ background: d.accent }} aria-hidden="true" />
-              </a>
-            ))}
-          </aside>
+        <section className="evp-grid" aria-label="Events directory">
+          {visible.map((d, idx) => (
+            <FadeUp key={d.id} delay={(idx % 2) * 60}>
+              <article id={d.id} className="evp-card">
+                <div className="evp-card-top">
+                  <span className="evp-card-idx">
+                    <span className="sub-filter-sq" style={{ background: d.accent }} aria-hidden="true" />
+                    <span>
+                      {d.num} // {d.tag}
+                    </span>
+                  </span>
+                  <span className="evp-card-status">{d.status}</span>
+                </div>
 
-          <div className="evp-list">
-            {visible.map((d, idx) => (
-              <article key={d.id} id={d.id} className="evp-dossier">
-                {idx > 0 && <DrawLine side="top" />}
-                <FadeUp>
-                  <div className="evp-dossier-head">
-                    <h2 className="evp-dossier-title">
-                      {d.num} / {d.title}
-                    </h2>
-                    <span className="evp-dossier-tag">{d.tag}</span>
-                  </div>
-                </FadeUp>
-
+                <h2 className="evp-dossier-title">{d.title}</h2>
                 <p className="evp-dossier-desc">{d.description}</p>
 
-                <div className="evp-panel">
-                  <div className="evp-panel-bar">
-                    <span>{d.panelLabel}</span>
-                    <span className="evp-panel-status">
-                      <span className="sub-filter-sq" style={{ background: d.accent }} aria-hidden="true" />
-                      <span>{d.status}</span>
-                    </span>
-                  </div>
-                  <div className="evp-specs">
-                    {d.specs.map((s) => (
-                      <div key={s.label} className="evp-spec">
-                        <span className="evp-spec-label">{s.label}</span>
-                        <span className="evp-spec-val">{s.value}</span>
-                      </div>
-                    ))}
-                  </div>
+                <div className="evp-specs evp-card-specs">
+                  {d.specs.slice(0, 4).map((s) => (
+                    <div key={s.label} className="evp-spec">
+                      <span className="evp-spec-label">{s.label}</span>
+                      <span className="evp-spec-val">{s.value}</span>
+                    </div>
+                  ))}
                 </div>
+
+                <PixelHover
+                  href={`/events/${d.id}`}
+                  fill="#e0492a"
+                  hoverText="#fff"
+                  className="evp-card-cta"
+                >
+                  VIEW &amp; REGISTER →
+                </PixelHover>
               </article>
-            ))}
-          </div>
+            </FadeUp>
+          ))}
         </section>
 
         <Footer />

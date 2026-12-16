@@ -132,3 +132,8 @@ export async function getEvents(): Promise<EventDossier[]> {
     (a, b) => (a.order ?? 0) - (b.order ?? 0)
   );
 }
+
+export async function getEventBySlug(slug: string): Promise<EventDossier | undefined> {
+  const events = await getEvents();
+  return events.find((e) => e.id === slug);
+}
