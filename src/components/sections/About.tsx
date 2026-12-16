@@ -9,7 +9,7 @@ import { clamp, prefersReducedMotion } from "@/lib/motion";
 import { PARTNERS, STATEMENT } from "@/content/site";
 
 
-function TrustBy({ phase2, partnerProgress, morphProgress }: { phase2: boolean; partnerProgress: number; morphProgress: React.RefObject<number> }) {
+function TrustBy({ phase2, partnerProgress }: { phase2: boolean; partnerProgress: number }) {
   const textRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = textRef.current;
@@ -23,9 +23,8 @@ function TrustBy({ phase2, partnerProgress, morphProgress }: { phase2: boolean; 
       scatter: 1.5,
       flashShare: 0.4,
       flashes: ["#f5c518", "#3b5bd9"],
-      scrollProgress: morphProgress,
     });
-  }, [morphProgress]);
+  }, []);
   return (
     <section aria-label={PARTNERS.label} className={`trust ${phase2 ? "is-p2" : "is-p1"}`}>
       <div className="trust-wrap">
@@ -62,7 +61,6 @@ export default function About() {
   const t1 = useRef<HTMLParagraphElement>(null);
   const t2 = useRef<HTMLParagraphElement>(null);
   const trust = useRef<HTMLDivElement>(null);
-  const morphProgress = useRef(0);
   const [phase2, setPhase2] = useState(false);
   const [partnerProgress, setPartnerProgress] = useState(0);
 
@@ -104,9 +102,8 @@ export default function About() {
         trust.current.style.pointerEvents = tb > 0.5 ? "auto" : "none";
       }
 
-      // 0.56..0.76: textMorph scrubs 0..1 forward and 1..0 in reverse
+      // 0.56..0.76: sticky hold while independent textMorph runs
       setPhase2(p >= 0.56);
-      morphProgress.current = band(p, 0.56, 0.76);
 
       // 0.76..1.00: PartnerCarousel scrubs 4 horizontal steps
       setPartnerProgress(band(p, 0.76, 1));
@@ -138,7 +135,7 @@ export default function About() {
           <span style={{ color: "#ed5637" }}>{STATEMENT.infinite}</span> <span style={{ color: "#f2f2f0" }}>{STATEMENT.last}</span>.
         </p>
         <div ref={trust} className="statement-trust" style={{ opacity: 0 }}>
-          <TrustBy phase2={phase2} partnerProgress={partnerProgress} morphProgress={morphProgress} />
+          <TrustBy phase2={phase2} partnerProgress={partnerProgress} />
         </div>
       </div>
       <div className="statement-triggers" aria-hidden="true" style={{ height: "420svh" }} />
