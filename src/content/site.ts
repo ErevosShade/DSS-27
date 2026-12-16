@@ -39,6 +39,13 @@ export const HERO = {
   countdownDone: "Summit is live",
 };
 
+/* First screen: the word is a window onto the live notebook below. */
+export const REVEAL = {
+  word: SITE.short,
+  date: "Feb 12–14, 2027 · BIT Mesra, Ranchi", // PLACEHOLDER dates
+  cue: "Scroll to enter",
+};
+
 /* The right-hand panel in the hero: three looping notebook scenes. */
 export const HERO_NOTEBOOK = {
   columns: ["ID", "FEATURE_A", "FEATURE_B", "SCORE", "CLASS"],
