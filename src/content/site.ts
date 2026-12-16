@@ -70,7 +70,7 @@ export const PARTNERS = {
     { tier: "TECH PARTNER", status: "COMING SOON", dot: "#aeaea8" },
   ],
   previous: [
-    { tier: "PAST TITLE", status: "ADROSONIC", dot: "#e0492a", domain: "adrosonic.com" },
+    { tier: "PAST TITLE", status: "ADROSONIC", dot: "#e0492a" },
     { tier: "PAST TITLE", status: "AIMERZ.ai", dot: "#3b5bd9", domain: "aimerz.ai" },
     { tier: "PAST PARTNER", status: "VMWARE", dot: "#f5c518", domain: "vmware.com" },
     { tier: "PAST PARTNER", status: "JETBRAINS", dot: "#d8ff00", domain: "jetbrains.com" },
@@ -83,14 +83,14 @@ export const PARTNERS = {
     { tier: "SPONSOR", status: "FLOXUS", dot: "#3b5bd9", domain: "floxus.co" },
     { tier: "SPONSOR", status: "FOXMULA", dot: "#aeaea8", domain: "foxmula.com" },
     { tier: "CERT PARTNER", status: "GIVE MY CERTIFICATE", dot: "#d8ff00", domain: "givemycertificate.com" },
-    { tier: "AI PARTNER", status: "TMLC", dot: "#e0492a", domain: "themachinelearningcompany.com" },
+    { tier: "AI PARTNER", status: "TMLC", dot: "#e0492a" },
     { tier: "SPONSOR", status: "MINDYOURLOGIC", dot: "#f5c518", domain: "mindyourlogic.com" },
     { tier: "SPONSOR", status: "FOREIGNADMITS", dot: "#3b5bd9", domain: "foreignadmits.com" },
     { tier: "DATA PARTNER", status: "DPHI", dot: "#d8ff00", domain: "dphi.tech" },
     { tier: "SPONSOR", status: "CODE WARRIORS", dot: "#aeaea8", domain: "codewarriors.in" },
-    { tier: "SPONSOR", status: "DEVS DUNGEON", dot: "#e0492a", domain: "devsdungeon.com" },
-    { tier: "SPONSOR", status: "INMOVIDU", dot: "#f5c518", domain: "inmovidu.com" },
-    { tier: "MEDIA PARTNER", status: "NERD FOR TECH", dot: "#aeaea8", domain: "nerdfortech.org" },
+    { tier: "SPONSOR", status: "DEVS DUNGEON", dot: "#e0492a" },
+    { tier: "SPONSOR", status: "INMOVIDU", dot: "#f5c518" },
+    { tier: "MEDIA PARTNER", status: "NERD FOR TECH", dot: "#aeaea8" },
   ],
 };
 

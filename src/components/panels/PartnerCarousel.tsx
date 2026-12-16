@@ -279,6 +279,9 @@ export default function PartnerCarousel({ frameRight = true, scrollProgress }: {
                       alt=""
                       width={16}
                       height={16}
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
                       style={{ width: 16, height: 16, objectFit: "contain", borderRadius: 2, flex: "none" }}
                     />
                   ) : (
