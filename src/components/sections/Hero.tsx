@@ -49,7 +49,7 @@ export default function Hero() {
               fontWeight: 600,
               fontSize: "clamp(64px, 16vw, 200px)",
               lineHeight: 0.92,
-              letterSpacing: "0.04em",
+              letterSpacing: "-0.02em",
               backgroundImage: "url('/images/hero-contora-texture.jpg')",
               backgroundSize: "150% auto",
               backgroundPosition: `${pos.x}% ${pos.y}%`,
@@ -62,7 +62,7 @@ export default function Hero() {
               userSelect: "none",
             }}
           >
-            D S S &apos;27
+            DSS &apos;27
           </h1>
 
           <p className="intro" style={{ maxWidth: "56ch", margin: 0 }}>
