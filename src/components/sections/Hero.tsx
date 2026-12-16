@@ -35,7 +35,19 @@ export default function Hero() {
               <span className="hero-kicker-sq" />
               {HERO.kicker}
             </p>
-            <WordsAppear text={HERO.headline} className="hero-h1" />
+            <h1
+              style={{
+                margin: 0,
+                fontFamily: '"Pixelify Sans", sans-serif',
+                fontWeight: 500,
+                fontSize: "clamp(46px, 5.8vw, 80px)",
+                lineHeight: 0.96,
+                letterSpacing: "-0.02em",
+                color: "var(--ink)",
+              }}
+            >
+              {HERO.headline}
+            </h1>
             <LinesAppear text={HERO.intro} className="intro" />
             <div className="ctas">
               <PixelHover href="/events" className="cta cta-primary" fill="#f2f2f0" hoverText="#0c0c0c">
@@ -98,7 +110,45 @@ export default function Hero() {
               ))}
             </div>
 
-            <div style={{ padding: "20px" }}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                borderBottom: "1px solid var(--line)",
+              }}
+            >
+              {[
+                { num: "01", name: "Hack & Forge · 24H", href: "/events/hack-and-forge", color: "#3b5bd9" },
+                { num: "02", name: "Coder's Cup · Bracket", href: "/events/coders-cup", color: "#f5c518" },
+                { num: "03", name: "Speaker's Session", href: "/events/speakers-session", color: "#d8ff00" },
+              ].map((t) => (
+                <a
+                  key={t.num}
+                  href={t.href}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    padding: "12px 20px",
+                    borderBottom: "1px solid var(--line)",
+                    fontFamily: "var(--mono)",
+                    fontSize: "12px",
+                    letterSpacing: "0.06em",
+                    textTransform: "uppercase",
+                    color: "var(--muted)",
+                    textDecoration: "none",
+                  }}
+                >
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}>
+                    <span style={{ width: "7px", height: "7px", background: t.color, display: "inline-block" }} />
+                    <span>{t.num} · {t.name}</span>
+                  </span>
+                  <span style={{ color: "var(--orange)" }}>→</span>
+                </a>
+              ))}
+            </div>
+
+            <div style={{ padding: "16px 20px" }}>
               <HeroCountdown />
             </div>
           </div>
