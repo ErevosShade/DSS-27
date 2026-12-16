@@ -5,6 +5,7 @@ import HeroCountdown from "@/components/hero/HeroCountdown";
 import ProgressLine from "@/components/hero/ProgressLine";
 import InfoRows from "@/components/hero/InfoRows";
 import PixelHover from "@/components/effects/PixelHover";
+import Squares from "@/components/ui/Squares";
 import { HERO } from "@/content/site";
 
 /* Contora-inspired Hero: giant centered DSS '27 wordmark masking a 3D data-sphere texture that shifts on hover. */
@@ -15,9 +16,12 @@ export default function Hero() {
     <div className="hero-pin">
       <div className="dots" aria-hidden="true" />
       <div className="nav-spacer" aria-hidden="true" />
-      <section className="hero">
+      <section className="hero" style={{ position: "relative", overflow: "hidden" }}>
+        <Squares direction="diagonal" speed={0.35} squareSize={44} borderColor="#242420" hoverFillColor="#e0492a" />
         <div
           style={{
+            position: "relative",
+            zIndex: 1,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
