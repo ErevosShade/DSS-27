@@ -34,7 +34,7 @@ export default function HeroAeterna() {
       vy: (Math.random() - 0.5) * 0.45,
       baseVx: (Math.random() - 0.5) * 0.45,
       baseVy: (Math.random() - 0.5) * 0.45,
-      size: Math.random() > 0.5 ? 3 : 5,
+      size: Math.random() > 0.5 ? 4 : 7,
       weight: 0.4 + Math.random() * 0.6,
       color: COLORS[Math.floor(Math.random() * COLORS.length)],
     }));
@@ -99,8 +99,8 @@ export default function HeroAeterna() {
         p.x = (p.x + p.vx + w) % w;
         p.y = (p.y + p.vy + h) % h;
 
-        const inTitleZone = p.x > w * 0.22 && p.x < w * 0.78 && p.y > h * 0.18 && p.y < h * 0.62;
-        if (inTitleZone) glow = Math.max(glow, 0.32);
+        const inTitleZone = true;
+        if (inTitleZone) glow = Math.max(glow, 0.55);
 
         ctx.save();
         if (glow > 0.05) {
@@ -115,13 +115,40 @@ export default function HeroAeterna() {
         ctx.restore();
       }
       ctx.globalAlpha = 1;
+
+      // Mask fireflies directly inside "DATA SCIENCE / SUMMIT 2027."
+      ctx.globalCompositeOperation = "destination-in";
+      ctx.fillStyle = "#000";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      const fs = Math.min(Math.max(w * 0.088, 40), 92);
+      ctx.font = `600 ${fs}px "Pixelify Sans", sans-serif`;
+      ctx.fillText("DATA SCIENCE", w / 2, h * 0.34);
+      ctx.fillText("SUMMIT 2027.", w / 2, h * 0.72);
+      ctx.globalCompositeOperation = "source-over";
+
+      // Crisp outline around the masked letters
+      ctx.strokeStyle = "rgba(242, 242, 240, 0.32)";
+      ctx.lineWidth = 1;
+      ctx.strokeText("DATA SCIENCE", w / 2, h * 0.34);
+      ctx.strokeText("SUMMIT 2027.", w / 2, h * 0.72);
+
       raf = requestAnimationFrame(frame);
     };
 
     raf = requestAnimationFrame(frame);
+    const ro = new ResizeObserver(() => {
+      resize();
+      for (const p of particles) {
+        p.x = Math.random() * Math.max(1, canvas.clientWidth);
+        p.y = Math.random() * Math.max(1, canvas.clientHeight);
+      }
+    });
+    ro.observe(canvas);
     window.addEventListener("resize", resize);
     return () => {
       cancelAnimationFrame(raf);
+      ro.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMove);
       document.documentElement.removeEventListener("mouseleave", onLeave);
@@ -151,31 +178,14 @@ export default function HeroAeterna() {
             <span className="hero-kicker-sq" />
             {HERO.kicker}
           </p>
-          <MaskedHeading
-            text={HERO.headline}
-            tag="h1"
-            media={
-              <canvas
-                ref={canvasRef}
-                aria-hidden="true"
-                style={{ width: "100%", height: "100%", display: "block", background: "#141412" }}
-              />
-            }
-            fillScale={1.0}
-            parallax={0}
-            drift={0}
-            reveal="rise"
-            trigger="mount"
-            outline
-            outlineColor="rgba(242, 242, 240, 0.35)"
-            textScale={0.09}
-            style={{
-              fontFamily: '"Pixelify Sans", sans-serif',
-              lineHeight: 0.94,
-              maxWidth: "1000px",
-              width: "100%",
-            }}
-          />
+          <div style={{ position: "relative", width: "100%", maxWidth: "1000px", height: "clamp(120px, 18vw, 200px)", cursor: "crosshair" }}>
+            <h1 className="sr-only">{HERO.headline}</h1>
+            <canvas
+              ref={canvasRef}
+              aria-hidden="true"
+              style={{ width: "100%", height: "100%", display: "block" }}
+            />
+          </div>
           <p className="intro" style={{ maxWidth: "56ch", margin: 0 }}>
             {HERO.intro}
           </p>
