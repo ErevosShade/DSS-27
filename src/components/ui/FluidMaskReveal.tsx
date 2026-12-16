@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
@@ -7,7 +6,6 @@ interface FluidMaskRevealProps {
   src?: string;
   background?: string;
   maskText?: string;
-  maskFont?: CSSProperties;
   fluidStrength?: number;
   fluidRadius?: number;
   fluidWave?: number;
@@ -51,13 +49,14 @@ void main() {
     vec2 delta = vUv - uPointer;
     delta.x *= uResolution.x / max(uResolution.y, 1.0);
     float dist = length(delta);
-    float falloff = exp(-3.2 * pow(dist / max(uRadius, 0.001), 2.0));
+    float rNorm = dist / max(uRadius, 0.001);
+    float falloff = exp(-3.2 * (rNorm * rNorm));
     float speed = min(length(uVelocity) * 14.0, 1.5);
     float ripple = sin(dist * 42.0 - uTime * 0.012);
     float waveMix = mix(1.0, 0.72 + ripple * 0.28, uWave);
-    vec2 direction = normalize(delta + vec2(0.00001));
+    vec2 direction = dist > 0.0001 ? delta / dist : vec2(0.0);
     vec2 flow = uVelocity * falloff * uStrength * waveMix;
-    flow += direction * ripple * falloff * speed * uStrength * 0.18 * uWave;
+    flow += direction * falloff * uStrength * (0.45 + speed * 0.35) * (0.65 + 0.35 * ripple);
 
     vec2 uv = coverUv(vUv - flow);
     vec2 split = flow * uChromatic;
@@ -70,11 +69,12 @@ void main() {
 
 function createShader(gl: WebGLRenderingContext, type: number, source: string) {
   const shader = gl.createShader(type);
-  if (!shader) throw new Error('Unable to create shader');
+  if (!shader) return null;
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
   if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    throw new Error(gl.getShaderInfoLog(shader) || 'Shader error');
+    gl.deleteShader(shader);
+    return null;
   }
   return shader;
 }
@@ -83,7 +83,6 @@ export default function FluidMaskReveal({
   src = '/images/hero-contora-texture.jpg',
   background = '#0c0c0c',
   maskText = "DATA SCIENCE SUMMIT '27",
-  maskFont = { fontFamily: '"Pixelify Sans", sans-serif', fontWeight: 700, fontSize: '96px' },
   fluidStrength = 0.14,
   fluidRadius = 0.28,
   fluidWave = 0.65,
@@ -93,7 +92,6 @@ export default function FluidMaskReveal({
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [textMaskUrl, setTextMaskUrl] = useState('');
-  const [webglFailed, setWebglFailed] = useState(false);
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -117,7 +115,7 @@ export default function FluidMaskReveal({
         // ignore
       }
       if (!active) return;
-      ctx.font = `700 ${fs}px ${maskFont.fontFamily || '"Pixelify Sans", sans-serif'}`;
+      ctx.font = `700 ${fs}px "Pixelify Sans", sans-serif`;
       ctx.fillStyle = '#FFFFFF';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -131,7 +129,7 @@ export default function FluidMaskReveal({
       active = false;
       ro.disconnect();
     };
-  }, [maskText, maskFont.fontFamily]);
+  }, [maskText]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -139,6 +137,16 @@ export default function FluidMaskReveal({
     if (!canvas || !root) return;
     const gl = canvas.getContext('webgl', { alpha: true, antialias: false });
     if (!gl) return;
+
+    const vs = createShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
+    const fs = createShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
+    const prog = gl.createProgram();
+    if (!vs || !fs || !prog) return;
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
 
     let raf = 0;
     let disposed = false;
@@ -150,20 +158,6 @@ export default function FluidMaskReveal({
     const velTarget = { x: 0, y: 0 };
     let lastP = { x: 0, y: 0 };
     let lastT = performance.now();
-
-    let prog: WebGLProgram;
-    try {
-      const vs = createShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
-      const fs = createShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
-      prog = gl.createProgram()!;
-      gl.attachShader(prog, vs);
-      gl.attachShader(prog, fs);
-      gl.linkProgram(prog);
-      gl.useProgram(prog);
-    } catch {
-      setWebglFailed(true);
-      return;
-    }
 
     const buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -212,8 +206,8 @@ export default function FluidMaskReveal({
       velTarget.y = 0;
     };
 
-    root.addEventListener('pointermove', onMove, { passive: true });
-    root.addEventListener('pointerleave', onLeave, { passive: true });
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.documentElement.addEventListener('pointerleave', onLeave);
     const ro = new ResizeObserver(resize);
     ro.observe(root);
 
@@ -256,8 +250,8 @@ export default function FluidMaskReveal({
       disposed = true;
       cancelAnimationFrame(raf);
       ro.disconnect();
-      root.removeEventListener('pointermove', onMove);
-      root.removeEventListener('pointerleave', onLeave);
+      window.removeEventListener('pointermove', onMove);
+      document.documentElement.removeEventListener('pointerleave', onLeave);
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
   }, [src, fluidStrength, fluidRadius, fluidWave, chromaticSplit]);
@@ -290,11 +284,7 @@ export default function FluidMaskReveal({
           maskSize: '100% 100%',
         }}
       >
-        {webglFailed ? (
-          <img src={src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-        ) : (
-          <canvas ref={canvasRef} aria-hidden="true" style={{ width: '100%', height: '100%', display: 'block' }} />
-        )}
+        <canvas ref={canvasRef} aria-hidden="true" style={{ width: '100%', height: '100%', display: 'block' }} />
       </div>
     </div>
   );
