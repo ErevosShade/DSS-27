@@ -73,8 +73,7 @@ function NavButton({ dir, onClick, enabled, style }: { dir: "left" | "right"; on
 export default function PartnerCarousel({ frameRight = true }: { frameRight?: boolean }) {
   const viewport = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
-  const [mode, setMode] = useState<Mode>("slots");
-  const activeList = mode === "slots" ? PARTNERS.slots : PARTNERS.previous;
+  const activeList = [...PARTNERS.slots, ...PARTNERS.previous];
   const count = activeList.length;
   const per = width > 0 ? Math.max(1, Math.min(C.perView, count, Math.floor(width / Math.max(60, C.minCellWidth)))) : Math.min(C.perView, count);
   const loops = count > per;
@@ -84,8 +83,8 @@ export default function PartnerCarousel({ frameRight = true }: { frameRight?: bo
   const [index, setIndex] = useState(home);
   const [animate, setAnimate] = useState(false);
 
-  // Jump back to the home slot without animating when tab or layout changes.
-  const resetKey = `${mode}|${count}|${per}|${loops}|${home}`;
+  // Jump back to the home slot without animating when layout changes.
+  const resetKey = `${count}|${per}|${loops}|${home}`;
   const [lastReset, setLastReset] = useState(resetKey);
   if (lastReset !== resetKey) {
     setLastReset(resetKey);
@@ -228,26 +227,10 @@ export default function PartnerCarousel({ frameRight = true }: { frameRight?: bo
         </div>
         <div style={{ display: "flex", alignItems: "stretch" }}>
           <div className="partner-tabs" role="tablist" aria-label="Sponsor views">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === "slots"}
-              className={`partner-tab ${mode === "slots" ? "is-active" : ""}`}
-              onClick={() => setMode("slots")}
-            >
-              <span style={{ width: 5, height: 5, background: mode === "slots" ? "#e0492a" : C.divider, flex: "none" }} />
-              <span>DSS &apos;27</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === "previous"}
-              className={`partner-tab ${mode === "previous" ? "is-active" : ""}`}
-              onClick={() => setMode("previous")}
-            >
-              <span style={{ width: 5, height: 5, background: mode === "previous" ? "#d8ff00" : C.divider, flex: "none" }} />
-              <span>PREVIOUS ({PARTNERS.previous.length})</span>
-            </button>
+            <span className="partner-tab is-active" role="tab" aria-selected="true">
+              <span style={{ width: 5, height: 5, background: "#e0492a", flex: "none" }} />
+              <span>PARTNERS ({activeList.length})</span>
+            </span>
           </div>
           <NavButton dir="left" onClick={() => move(-per)} enabled={loops} style={btn} />
           <NavButton dir="right" onClick={() => move(per)} enabled={loops} style={btn} />
@@ -264,7 +247,7 @@ export default function PartnerCarousel({ frameRight = true }: { frameRight?: bo
           }}
         >
           {items.map((slot, i) => (
-            <div key={`${mode}-${i}`} style={{ flex: `0 0 ${basis}`, display: "flex" }}>
+            <div key={i} style={{ flex: `0 0 ${basis}`, display: "flex" }}>
               <div
                 style={{
                   flex: "1 1 auto",
@@ -283,12 +266,22 @@ export default function PartnerCarousel({ frameRight = true }: { frameRight?: bo
                 }}
               >
                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                  <span style={{ width: 6, height: 6, background: slot.dot, flex: "none" }} />
+                  {"domain" in slot && slot.domain ? (
+                    <img
+                      src={`https://www.google.com/s2/favicons?domain=${slot.domain}&sz=64`}
+                      alt=""
+                      width={16}
+                      height={16}
+                      style={{ width: 16, height: 16, objectFit: "contain", borderRadius: 2, flex: "none" }}
+                    />
+                  ) : (
+                    <span style={{ width: 6, height: 6, background: slot.dot, flex: "none" }} />
+                  )}
                   <span style={{ fontFamily: MONO, fontSize: 10, letterSpacing: "0.08em", textTransform: "uppercase", color: C.divider, whiteSpace: "nowrap" }}>
                     {slot.tier}
                   </span>
                 </div>
-                <span style={{ fontFamily: MONO, fontSize: 12, fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", color: mode === "previous" ? "#f2f2f0" : C.text, whiteSpace: "nowrap" }}>
+                <span style={{ fontFamily: MONO, fontSize: 12, fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", color: "domain" in slot ? "#f2f2f0" : C.text, whiteSpace: "nowrap" }}>
                   {slot.status}
                 </span>
               </div>
@@ -298,28 +291,18 @@ export default function PartnerCarousel({ frameRight = true }: { frameRight?: bo
         </div>
       </div>
       <div className="partner-prev-bar">
-        <button
-          type="button"
-          className="partner-prev-tag"
-          onClick={() => setMode((m) => (m === "previous" ? "slots" : "previous"))}
-          title="Toggle full previous sponsors view"
-        >
+        <span className="partner-prev-tag">
           <span style={{ width: 5, height: 5, background: "#f5c518", flex: "none" }} />
           <span>{C.previousLabel}</span>
-        </button>
+        </span>
         <div className="partner-prev-marquee">
           <div className="partner-prev-track">
             <div className="partner-prev-group">
               {PARTNERS.previous.map((s) => (
-                <button
-                  type="button"
-                  key={s.status}
-                  className="partner-prev-item"
-                  onClick={() => setMode("previous")}
-                >
+                <span key={s.status} className="partner-prev-item">
                   <span style={{ width: 5, height: 5, background: s.dot, flex: "none" }} />
                   <span>{s.status}</span>
-                </button>
+                </span>
               ))}
             </div>
             <div className="partner-prev-group partner-prev-dup" aria-hidden="true">
