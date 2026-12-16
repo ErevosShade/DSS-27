@@ -58,55 +58,58 @@ function TrustBy({ phase2, partnerProgress, morphProgress }: { phase2: boolean; 
 
 /* Sticky "One Agent, / Infinite Leverage." stage, driven by scroll trigger blocks. */
 export default function About() {
+  const rootRef = useRef<HTMLElement>(null);
   const t1 = useRef<HTMLParagraphElement>(null);
   const t2 = useRef<HTMLParagraphElement>(null);
   const trust = useRef<HTMLDivElement>(null);
-  const agentOff = useRef<HTMLDivElement>(null);
-  const infOn = useRef<HTMLDivElement>(null);
-  const infOff = useRef<HTMLDivElement>(null);
-  const trustOn = useRef<HTMLDivElement>(null);
-  const trustVariant = useRef<HTMLDivElement>(null);
-  const partnerScroll = useRef<HTMLDivElement>(null);
   const morphProgress = useRef(0);
   const [phase2, setPhase2] = useState(false);
   const [partnerProgress, setPartnerProgress] = useState(0);
 
   useEffect(() => {
-    // Progress of a trigger block: 0 when its top meets the viewport bottom, 1 once fully in view.
-    const prog = (el: HTMLElement | null) => {
-      if (!el) return 0;
-      const r = el.getBoundingClientRect();
-      return clamp((window.innerHeight - r.top) / Math.max(1, r.height));
-    };
-    const set = (el: HTMLElement | null, opacity: number, scale: number) => {
+    const band = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
+    const set = (el: HTMLElement | null, opacity: number, scale: number, visible: boolean) => {
       if (!el) return;
+      el.style.display = visible ? "" : "none";
+      if (!visible) return;
       el.style.opacity = String(opacity);
       el.style.transform = `translate(-50%, -50%) scale(${scale})`;
     };
     let raf = 0;
     const update = () => {
       raf = 0;
-      const a = prog(agentOff.current);
-      set(t1.current, 1 - a, 1 - 0.2 * a);
-      const on = prog(infOn.current);
-      const off = prog(infOff.current);
-      if (off > 0) set(t2.current, 1 - off, 1 - 0.2 * off);
-      else set(t2.current, on, 1.2 - 0.2 * on);
-      const tb = prog(trustOn.current);
-      if (t2.current) t2.current.style.display = tb > 0 ? "none" : "";
-      if (tb > 0) set(t2.current, 0, 0.8);
+      const root = rootRef.current;
+      if (!root) return;
+      const r = root.getBoundingClientRect();
+      const total = Math.max(1, r.height - window.innerHeight);
+      const p = clamp(-r.top / total);
+
+      // 0.00..0.14: t1 fades out
+      const a = band(p, 0, 0.14);
+      set(t1.current, 1 - a, 1 - 0.2 * a, p < 0.14);
+
+      // 0.14..0.28: t2 fades in, 0.28..0.42: t2 fades out
+      const t2In = band(p, 0.14, 0.28);
+      const t2Out = band(p, 0.28, 0.42);
+      const t2Vis = p >= 0.14 && p < 0.42;
+      if (p < 0.28) set(t2.current, t2In, 1.2 - 0.2 * t2In, t2Vis);
+      else set(t2.current, 1 - t2Out, 1 - 0.2 * t2Out, t2Vis);
+
+      // 0.42..0.56: trust fades in (and fades out cleanly in reverse)
+      const tb = band(p, 0.42, 0.56);
       if (trust.current) {
+        trust.current.style.display = p >= 0.42 ? "" : "none";
         trust.current.style.opacity = String(tb);
         trust.current.style.transform = `scale(${1.2 - 0.2 * tb})`;
         trust.current.style.pointerEvents = tb > 0.5 ? "auto" : "none";
       }
-      const v = trustVariant.current?.getBoundingClientRect();
-      if (v) {
-        const triggerY = window.innerHeight * 0.5;
-        setPhase2(v.top <= triggerY);
-        morphProgress.current = clamp((triggerY - v.top) / Math.max(1, v.height));
-      }
-      setPartnerProgress(prog(partnerScroll.current));
+
+      // 0.56..0.76: textMorph scrubs 0..1 forward and 1..0 in reverse
+      setPhase2(p >= 0.56);
+      morphProgress.current = band(p, 0.56, 0.76);
+
+      // 0.76..1.00: PartnerCarousel scrubs 4 horizontal steps
+      setPartnerProgress(band(p, 0.76, 1));
     };
     const onScroll = () => {
       raf ||= requestAnimationFrame(update);
@@ -122,7 +125,7 @@ export default function About() {
   }, []);
 
   return (
-    <section className="statement" id="about">
+    <section ref={rootRef} className="statement" id="about">
       <div className="statement-stage">
         <div className="statement-automata">
           <PixelAutomata />
@@ -138,16 +141,7 @@ export default function About() {
           <TrustBy phase2={phase2} partnerProgress={partnerProgress} morphProgress={morphProgress} />
         </div>
       </div>
-      <div className="statement-triggers" aria-hidden="true">
-        <div ref={agentOff} style={{ height: "50svh" }} />
-        <div style={{ height: "15svh" }} />
-        <div ref={infOn} style={{ height: "50svh" }} />
-        <div ref={infOff} style={{ height: "50svh" }} />
-        <div style={{ height: "15svh" }} />
-        <div ref={trustOn} style={{ height: "50svh" }} />
-        <div ref={trustVariant} style={{ height: "65svh" }} />
-        <div ref={partnerScroll} style={{ height: "145svh" }} />
-      </div>
+      <div className="statement-triggers" aria-hidden="true" style={{ height: "420svh" }} />
     </section>
   );
 }
