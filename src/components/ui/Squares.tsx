@@ -41,32 +41,60 @@ export default function Squares({
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
 
+    const ripples: { x: number; y: number; born: number; strength: number }[] = [];
+
     const drawGrid = () => {
       if (!ctx) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const now = performance.now();
 
       const startX = Math.floor(gridOffset.current.x / squareSize) * squareSize;
       const startY = Math.floor(gridOffset.current.y / squareSize) * squareSize;
+
+      for (let k = ripples.length - 1; k >= 0; k--) {
+        if (now - ripples[k].born > 900) ripples.splice(k, 1);
+      }
 
       for (let x = startX; x < canvas.width + squareSize; x += squareSize) {
         for (let y = startY; y < canvas.height + squareSize; y += squareSize) {
           const squareX = x - (gridOffset.current.x % squareSize);
           const squareY = y - (gridOffset.current.y % squareSize);
+          const cx = squareX + squareSize / 2;
+          const cy = squareY + squareSize / 2;
 
-          if (
-            hoveredSquare.current &&
-            Math.floor((x - startX) / squareSize) === hoveredSquare.current.x &&
-            Math.floor((y - startY) / squareSize) === hoveredSquare.current.y
-          ) {
-            ctx.fillStyle = hoverFillColor;
-            ctx.globalAlpha = 0.22;
-            ctx.fillRect(squareX, squareY, squareSize, squareSize);
-            ctx.globalAlpha = 1;
+          let wave = 0;
+          if (hoveredSquare.current) {
+            const hx = hoveredSquare.current.x;
+            const hy = hoveredSquare.current.y;
+            const d = Math.hypot(cx - hx, cy - hy) / (squareSize * 2.6);
+            if (d < 1) wave = Math.max(wave, (1 - d * d) * (1 - d * d));
+          }
+          for (const rp of ripples) {
+            const r = ((now - rp.born) / 900) * 320;
+            const dist = Math.abs(Math.hypot(cx - rp.x, cy - rp.y) - r);
+            if (dist < squareSize * 1.1) {
+              wave = Math.max(wave, (1 - dist / (squareSize * 1.1)) * rp.strength);
+            }
           }
 
-          ctx.strokeStyle = borderColor;
-          ctx.lineWidth = 1;
-          ctx.strokeRect(squareX, squareY, squareSize, squareSize);
+          const shrink = wave * (squareSize * 0.28);
+          const drawSize = Math.max(4, squareSize - shrink);
+          const drawX = squareX + shrink * 0.5;
+          const drawY = squareY + shrink * 0.5;
+
+          if (wave > 0.08) {
+            ctx.fillStyle = hoverFillColor;
+            ctx.globalAlpha = Math.min(0.18, wave * 0.14);
+            ctx.fillRect(drawX, drawY, drawSize, drawSize);
+            ctx.strokeStyle = hoverFillColor;
+            ctx.globalAlpha = Math.min(0.65, 0.2 + wave * 0.45);
+          } else {
+            ctx.strokeStyle = borderColor;
+            ctx.globalAlpha = 0.75;
+          }
+          ctx.lineWidth = 1 + wave * 0.5;
+          ctx.strokeRect(drawX, drawY, drawSize, drawSize);
+          ctx.globalAlpha = 1;
         }
       }
 
@@ -98,30 +126,47 @@ export default function Squares({
       requestRef.current = requestAnimationFrame(updateAnimation);
     };
 
+    let lastRipple = 0;
     const handleMouseMove = (event: MouseEvent) => {
       const rect = canvas.getBoundingClientRect();
       const mouseX = event.clientX - rect.left;
       const mouseY = event.clientY - rect.top;
-      const startX = Math.floor(gridOffset.current.x / squareSize) * squareSize;
-      const startY = Math.floor(gridOffset.current.y / squareSize) * squareSize;
-      const hoveredSquareX = Math.floor((mouseX + gridOffset.current.x - startX) / squareSize);
-      const hoveredSquareY = Math.floor((mouseY + gridOffset.current.y - startY) / squareSize);
-      hoveredSquare.current = { x: hoveredSquareX, y: hoveredSquareY };
+      if (mouseX < 0 || mouseY < 0 || mouseX > rect.width || mouseY > rect.height) {
+        hoveredSquare.current = null;
+        return;
+      }
+      hoveredSquare.current = { x: mouseX, y: mouseY };
+      const now = performance.now();
+      if (now - lastRipple > 90) {
+        lastRipple = now;
+        ripples.push({ x: mouseX, y: mouseY, born: now, strength: 0.65 });
+      }
     };
 
     const handleMouseLeave = () => {
       hoveredSquare.current = null;
     };
 
-    canvas.addEventListener("mousemove", handleMouseMove);
-    canvas.addEventListener("mouseleave", handleMouseLeave);
+    const handlePointerDown = (event: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      const px = event.clientX - rect.left;
+      const py = event.clientY - rect.top;
+      if (px >= 0 && py >= 0 && px <= rect.width && py <= rect.height) {
+        ripples.push({ x: px, y: py, born: performance.now(), strength: 1.65 });
+      }
+    };
+
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    document.documentElement.addEventListener("mouseleave", handleMouseLeave);
+    window.addEventListener("pointerdown", handlePointerDown, { passive: true });
     requestRef.current = requestAnimationFrame(updateAnimation);
 
     return () => {
       window.removeEventListener("resize", resizeCanvas);
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
-      canvas.removeEventListener("mousemove", handleMouseMove);
-      canvas.removeEventListener("mouseleave", handleMouseLeave);
+      window.removeEventListener("mousemove", handleMouseMove);
+      document.documentElement.removeEventListener("mouseleave", handleMouseLeave);
+      window.removeEventListener("pointerdown", handlePointerDown);
     };
   }, [direction, speed, borderColor, hoverFillColor, squareSize]);
 

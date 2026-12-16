@@ -87,7 +87,6 @@ export default function Preloader() {
         window.dispatchEvent(new CustomEvent(PRELOADER_DONE));
         return;
       }
-      sessionStorage.setItem("dss_visited", "1");
     } catch {
       // ignore storage errors
     }
@@ -214,6 +213,11 @@ export default function Preloader() {
     };
 
     const finish = (lineDrawn: boolean) => {
+      try {
+        sessionStorage.setItem("dss_visited", "1");
+      } catch {
+        // ignore storage errors
+      }
       window.__cursorBootDone = true;
       setState("done");
       window.dispatchEvent(new CustomEvent(PRELOADER_DONE, { detail: { lineDrawn } }));

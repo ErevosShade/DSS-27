@@ -1,12 +1,10 @@
 "use client";
 
+import HeroCountdown from "@/components/hero/HeroCountdown";
 import ProgressLine from "@/components/hero/ProgressLine";
 import PixelHover from "@/components/effects/PixelHover";
-import LinesAppear from "@/components/effects/LinesAppear";
 import Squares from "@/components/ui/Squares";
-import GhostCursor from "@/components/ui/GhostCursor";
-import { Magnet, ShinyText } from "@/components/ui/ReactBitsPrimitives";
-import { HERO } from "@/content/site";
+import { Magnet } from "@/components/ui/ReactBitsPrimitives";
 
 export default function Hero() {
   return (
@@ -24,18 +22,7 @@ export default function Hero() {
           justifyContent: "space-between",
         }}
       >
-        <Squares direction="diagonal" speed={0.22} squareSize={44} borderColor="#1c1c18" hoverFillColor="#e0492a" />
-        <GhostCursor
-          color="#e0492a"
-          size={95}
-          trailLength={50}
-          inertia={0.55}
-          turbulence={0.5}
-          drift={0.25}
-          bloomStrength={0.55}
-          grainIntensity={0.04}
-          zIndex={1}
-        />
+        <Squares direction="diagonal" speed={0.25} squareSize={44} borderColor="#22221e" hoverFillColor="#3b5bd9" />
 
         <div
           style={{
@@ -51,57 +38,97 @@ export default function Hero() {
             gap: "24px",
           }}
         >
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-              padding: "6px 14px",
-              background: "#141412",
-              border: "1px solid var(--line)",
-              fontFamily: "var(--mono)",
-              fontSize: "11px",
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-            }}
-          >
-            <span style={{ width: "7px", height: "7px", background: "#d8ff00", display: "inline-block" }} />
-            <ShinyText text="SDS · BIT MESRA · JAN 22–24, 2027" />
-          </div>
-
           <h1
             style={{
               margin: 0,
-              maxWidth: "14ch",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
               fontFamily: '"Pixelify Sans", sans-serif',
-              fontWeight: 500,
-              fontSize: "clamp(48px, 7.2vw, 104px)",
+              fontWeight: 700,
+              fontSize: "clamp(50px, 8.2vw, 118px)",
               lineHeight: 0.92,
               letterSpacing: "-0.02em",
-              color: "var(--ink)",
             }}
           >
-            {HERO.headline}
+            <span
+              style={{
+                background: "linear-gradient(180deg, #f2f2f0 25%, #8a8a82 100%)",
+                WebkitBackgroundClip: "text",
+                backgroundClip: "text",
+                color: "transparent",
+              }}
+            >
+              DATA SCIENCE
+            </span>
+            <span style={{ display: "inline-flex", alignItems: "flex-start" }}>
+              <span
+                style={{
+                  background: "linear-gradient(180deg, #f2f2f0 25%, #8a8a82 100%)",
+                  WebkitBackgroundClip: "text",
+                  backgroundClip: "text",
+                  color: "transparent",
+                }}
+              >
+                SUMMIT
+              </span>
+              <sup
+                style={{
+                  fontSize: "clamp(20px, 2.8vw, 38px)",
+                  lineHeight: 1,
+                  color: "#e0492a",
+                  marginLeft: "8px",
+                  marginTop: "6px",
+                }}
+              >
+                &apos;27
+              </sup>
+            </span>
           </h1>
 
-          <LinesAppear
-            text="Three days of talks, workshops, and competitions on data, machine learning, and AI."
-            className="intro"
-          />
+          <p className="intro" style={{ maxWidth: "48ch", margin: 0, color: "var(--muted)" }}>
+            Three days of talks, workshops, and{" "}
+            <span style={{ color: "#3b5bd9", fontWeight: 500 }}>AI-generated possibilities.</span>
+          </p>
 
           <div className="ctas" style={{ justifyContent: "center", marginTop: "8px" }}>
             <Magnet strength={6}>
-              <PixelHover href="/events" className="cta cta-primary" fill="#f2f2f0" hoverText="#0c0c0c">
-                {HERO.primary.label}
+              <PixelHover
+                href="/events"
+                className="cta cta-primary"
+                fill="#f2f2f0"
+                hoverText="#0c0c0c"
+                style={{ background: "#e0492a", color: "#fff", borderColor: "#e0492a" }}
+              >
+                REGISTER NOW →
               </PixelHover>
             </Magnet>
             <PixelHover href="/events/hack-and-forge" className="cta cta-secondary" fill="#e0492a" hoverText="#fff">
-              Explore Events
+              VIEW EVENTS
             </PixelHover>
           </div>
         </div>
 
         <div style={{ position: "relative", zIndex: 2 }}>
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "12px",
+              padding: "12px 24px",
+              borderTop: "1px solid var(--line)",
+              fontFamily: "var(--mono)",
+              fontSize: "11px",
+              letterSpacing: "0.12em",
+              textTransform: "uppercase",
+              color: "var(--muted)",
+            }}
+          >
+            <span>JAN 22–24, 2027 · BIT MESRA, RANCHI</span>
+            <HeroCountdown />
+          </div>
           <ProgressLine />
         </div>
       </section>

@@ -26,25 +26,57 @@ export default function HeroAeterna() {
     };
     resize();
 
-    const particles = Array.from({ length: 48 }, () => ({
+    const particles = Array.from({ length: 220 }, () => ({
       x: Math.random() * canvas.clientWidth,
       y: Math.random() * canvas.clientHeight,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      size: Math.random() > 0.5 ? 4 : 6,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      size: Math.random() > 0.5 ? 3 : 5,
+      weight: 0.4 + Math.random() * 0.6,
       color: COLORS[Math.floor(Math.random() * COLORS.length)],
     }));
+
+    const mouse = { x: -9999, y: -9999, active: false };
+    const onMove = (e: MouseEvent) => {
+      const r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+      mouse.active = mouse.x >= 0 && mouse.y >= 0 && mouse.x <= r.width && mouse.y <= r.height;
+    };
+    const onLeave = () => {
+      mouse.active = false;
+    };
+    window.addEventListener("mousemove", onMove, { passive: true });
+    document.documentElement.addEventListener("mouseleave", onLeave);
 
     const frame = () => {
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
       ctx.clearRect(0, 0, w, h);
-      for (const p of particles) {
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
         p.x = (p.x + p.vx + w) % w;
         p.y = (p.y + p.vy + h) % h;
+
+        const inTitleZone = p.x > w * 0.22 && p.x < w * 0.78 && p.y > h * 0.18 && p.y < h * 0.62;
+        let glow = inTitleZone ? 0.32 : 0;
+        if (mouse.active) {
+          const mdist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+          if (mdist < 180) glow = Math.max(glow, 1 - mdist / 180);
+        }
+
+        ctx.save();
+        if (glow > 0.05) {
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 18 * glow;
+          ctx.globalAlpha = 0.2 + glow * 0.8;
+        } else {
+          ctx.globalAlpha = 0.14;
+        }
         ctx.fillStyle = p.color;
-        ctx.globalAlpha = 0.35;
         ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+        ctx.restore();
       }
       ctx.globalAlpha = 1;
       raf = requestAnimationFrame(frame);
@@ -55,6 +87,8 @@ export default function HeroAeterna() {
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
+      window.removeEventListener("mousemove", onMove);
+      document.documentElement.removeEventListener("mouseleave", onLeave);
     };
   }, []);
 
