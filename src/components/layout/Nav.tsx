@@ -86,37 +86,9 @@ export default function Nav() {
           {NAV.about.label}
         </PixelHover>
         <div className="nav-sep" />
-        <div
-          className="nav-dropdown"
-          onPointerEnter={(e) => {
-            if (e.pointerType === "mouse" && window.innerWidth > 960) setResOpen(true);
-          }}
-          onPointerLeave={(e) => {
-            if (e.pointerType === "mouse" && window.innerWidth > 960) setResOpen(false);
-          }}
-        >
-          <PixelHover
-            as="button"
-            className="nav-item nav-item-res"
-            fill={ORANGE}
-            hoverText="#fff"
-            after={<PixelCaret color="#f2f2f0" />}
-            aria-expanded={resOpen}
-            onClick={() => setResOpen((o) => !o)}
-          >
-            {NAV.events.label}
-          </PixelHover>
-          <div className="nav-panel" style={{ height: resOpen ? 98 : 0, visibility: resOpen ? "visible" : "hidden" }}>
-            <PixelHover href={NAV.events.sub[0].href} className="nav-sub" fill={ORANGE} hoverText="#fff" onClick={closeAll}>
-              {NAV.events.sub[0].label}
-            </PixelHover>
-            <div className="nav-hsep" />
-            <PixelHover href={NAV.events.sub[1].href} className="nav-sub" fill={ORANGE} hoverText="#fff" onClick={closeAll}>
-              {NAV.events.sub[1].label}
-            </PixelHover>
-            <div className="nav-hsep" />
-          </div>
-        </div>
+        <PixelHover href={NAV.events.href} className="nav-item" fill={ORANGE} hoverText="#fff" onClick={closeAll}>
+          {NAV.events.label}
+        </PixelHover>
         <div className="nav-sep" />
         <PixelHover href={NAV.passes.href} className="nav-item" fill={ORANGE} hoverText="#fff" onClick={closeAll}>
           {NAV.passes.label}
