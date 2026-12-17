@@ -354,7 +354,7 @@ export const FAQS: [string, string][] = [
 /* ---------- Footer ---------- */
 export const FOOTER = {
   wordmark: "DSS'27",
-  tagline: "AI-Generated Possibilities. Data Science Summit '27, by SDS BIT Mesra.",
+  tagline: "Data Science Summit '27, by SDS BIT Mesra.",
   email: "sds@bitmesra.ac.in",
   address: "BIT Mesra, Ranchi — Jharkhand, India",
   pages: [
