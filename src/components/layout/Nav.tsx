@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import PixelHover from "@/components/effects/PixelHover";
-import { Logo, PixelArrow, PixelCaret, PixelMoon } from "@/components/icons/Icons";
+import { Logo, PixelArrow, PixelMoon } from "@/components/icons/Icons";
 import { NAV, SITE } from "@/content/site";
 
 const ORANGE = "#e0492a";
@@ -10,7 +10,6 @@ const ORANGE = "#e0492a";
 export default function Nav() {
   const [themeHover, setThemeHover] = useState(false);
   const [menuHover, setMenuHover] = useState(false);
-  const [resOpen, setResOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
 
@@ -40,7 +39,6 @@ export default function Nav() {
 
   const closeAll = () => {
     setMobileOpen(false);
-    setResOpen(false);
   };
 
   return (
