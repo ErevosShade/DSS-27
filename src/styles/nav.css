@@ -152,6 +152,8 @@
   padding: 0 13px;
 }
 
+.nav-menu > .nav-item:nth-child(1),
+.nav-menu > .nav-item:nth-child(3),
 .nav-menu > .nav-item:nth-child(5),
 .nav-menu > .nav-item:nth-child(7) {
   width: 115px;

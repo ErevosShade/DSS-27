@@ -133,7 +133,7 @@ export default function CallToAction() {
           burst();
         }
       },
-      { threshold: 0.95 }
+      { threshold: 0.6 }
     );
     io.observe(sec);
     return () => {
