@@ -157,6 +157,7 @@
 .nav-menu > .nav-item:nth-child(5),
 .nav-menu > .nav-item:nth-child(7) {
   width: 115px;
+  flex: none;
 }
 
 .nav-contact {

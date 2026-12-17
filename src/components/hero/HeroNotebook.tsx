@@ -406,7 +406,7 @@ export default function HeroNotebook({ scale = 1, mix, progress }: Props) {
       last = now;
       t += dt;
       if (t > sceneEnd + T.out) {
-        sc = (sc + 1) % 3;
+        sc = (sc + 1) % NB.scenes.length;
         if (sc === 0) cyc = makeCycle(++seed);
         t = 0;
         sceneEnd = Infinity;
@@ -450,7 +450,7 @@ export default function HeroNotebook({ scale = 1, mix, progress }: Props) {
     };
   }, [scale, mix, progress]);
 
-  const prompt = NB.scenes[scene].prompt;
+  const prompt = (NB.scenes[scene] ?? NB.scenes[0]).prompt;
   return (
     <div aria-hidden="true" className="terminal" style={{ gap: 20 * scale }}>
       <div className="terminal-prompt" style={{ color: "var(--nb-ink, #f2f2f0)", fontSize: `clamp(12px, 3.6vw, ${18 * scale}px)` }}>
