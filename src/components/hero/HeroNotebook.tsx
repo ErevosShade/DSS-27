@@ -453,7 +453,7 @@ export default function HeroNotebook({ scale = 1, mix, progress }: Props) {
   const prompt = NB.scenes[scene].prompt;
   return (
     <div aria-hidden="true" className="terminal" style={{ gap: 20 * scale }}>
-      <div className="terminal-prompt" style={{ color: "var(--nb-ink, #f2f2f0)", fontSize: 18 * scale }}>
+      <div className="terminal-prompt" style={{ color: "var(--nb-ink, #f2f2f0)", fontSize: `clamp(12px, 3.6vw, ${18 * scale}px)` }}>
         <span style={{ color: ACCENT.blue }}>{"> "}</span>
         {reduced ? prompt : prompt.slice(0, typed)}
         <span className="terminal-cursor" style={{ background: ACCENT.lime, border: `${1.5 * scale}px solid var(--nb-ink, #f2f2f0)` }} />

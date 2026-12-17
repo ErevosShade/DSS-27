@@ -11,7 +11,7 @@ const C = {
   caption: PARTNERS.caption,
   previousLabel: PARTNERS.previousLabel,
   perView: 4,
-  minCellWidth: 165,
+  minCellWidth: 120,
   rowHeight: 112,
   bg: "#0c0c0c",
   border: "#33332a",
@@ -278,12 +278,12 @@ export default function PartnerCarousel({ frameRight = true, scrollProgress }: {
                 <img
                   src={`https://www.google.com/s2/favicons?domain=${slot.domain}&sz=128`}
                   alt=""
-                  width={36}
-                  height={36}
+                  width={44}
+                  height={44}
                   onError={(e) => {
                     e.currentTarget.style.display = "none";
                   }}
-                  style={{ width: 36, height: 36, objectFit: "contain", borderRadius: 4, flex: "none" }}
+                  style={{ width: 44, height: 44, objectFit: "contain", borderRadius: 4, flex: "none" }}
                 />
                 <span style={{ fontFamily: MONO, fontSize: 12, fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", color: "#f2f2f0", whiteSpace: "nowrap" }}>
                   {slot.status}

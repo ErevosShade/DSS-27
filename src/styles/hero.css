@@ -106,8 +106,8 @@
   font-size: 18px;
   letter-spacing: 0.04em;
   line-height: 1.45;
-  white-space: nowrap;
-  overflow: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
   flex-shrink: 0;
 }
 
