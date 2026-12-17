@@ -32,7 +32,7 @@
 .cta {
   height: 42px;
   padding: 13px 24px;
-  font-family: var(--mono);
+  font-family: "Instrument Sans", sans-serif;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.2;
