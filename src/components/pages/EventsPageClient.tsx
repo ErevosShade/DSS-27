@@ -24,8 +24,10 @@ const FILTERS: { key: TrackCategory; label: string; color: string }[] = [
 
 export default function EventsPageClient({ initialEvents }: { initialEvents: EventDossier[] }) {
   const [filter, setFilter] = useState<TrackCategory>("ALL");
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const visible = filter === "ALL" ? initialEvents : initialEvents.filter((d) => d.category === filter);
+  const activeFilter = FILTERS.find((f) => f.key === filter) ?? FILTERS[0];
 
   return (
     <>
@@ -46,7 +48,28 @@ export default function EventsPageClient({ initialEvents }: { initialEvents: Eve
           </section>
 
           <div className="sub-filter-bar">
-            <div className="sub-filter-group" role="tablist" aria-label="Filter events by track">
+            <button
+              type="button"
+              className="evp-filter-toggle"
+              aria-expanded={mobileFiltersOpen}
+              aria-controls="evp-filter-panel"
+              onClick={() => setMobileFiltersOpen((prev) => !prev)}
+            >
+              <span className="evp-filter-hamburger" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
+              <span className="sub-filter-sq" style={{ background: activeFilter.color }} aria-hidden="true" />
+              <span className="evp-filter-label">{activeFilter.label}</span>
+            </button>
+
+            <div
+              id="evp-filter-panel"
+              className={`sub-filter-group ${mobileFiltersOpen ? "is-open" : ""}`}
+              role="tablist"
+              aria-label="Filter events by track"
+            >
               {FILTERS.map((f) => {
                 const count =
                   f.key === "ALL" ? initialEvents.length : initialEvents.filter((d) => d.category === f.key).length;
@@ -58,7 +81,10 @@ export default function EventsPageClient({ initialEvents }: { initialEvents: Eve
                     aria-selected={filter === f.key}
                     style={{ "--tab-accent": f.color } as React.CSSProperties}
                     className={`sub-filter-btn evp-filter-tab ${filter === f.key ? "is-active" : ""}`}
-                    onClick={() => setFilter(f.key)}
+                    onClick={() => {
+                      setFilter(f.key);
+                      setMobileFiltersOpen(false);
+                    }}
                   >
                     <span className="sub-filter-sq" style={{ background: f.color }} aria-hidden="true" />
                     <span className="evp-filter-label">{f.label}</span>
