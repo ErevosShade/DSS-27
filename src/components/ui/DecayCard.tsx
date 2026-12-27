@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
+import NextImage from "next/image";
 import "./DecayCard.css";
 
 const SCOPES = ["window", "card"] as const;
@@ -557,7 +558,7 @@ const DecayCard = ({
     >
       <canvas ref={canvasRef} className="decay-card__canvas" aria-hidden="true" />
       {fallback && image && (
-        <img
+        <NextImage fill unoptimized
           className="decay-card__fallback"
           src={image}
           alt=""
