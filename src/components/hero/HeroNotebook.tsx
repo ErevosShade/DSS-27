@@ -32,8 +32,8 @@ export function notebookColors(mix: number): Record<Neutral, string> {
   return out;
 }
 
-const ACCENT = { blue: "#3b5bd9", yellow: "#f5c518", orange: "#e0492a", lime: "#d8ff00" };
-const CLASS = [ACCENT.blue, ACCENT.yellow, ACCENT.orange];
+const ACCENT = { mint: "#c5ff41", yellow: "#efffe0", orange: "#929b8f", lime: "#c5ff41" };
+const CLASS = [ACCENT.mint, ACCENT.yellow, ACCENT.orange];
 const FONT = `400 10px "Chivo Mono", ui-monospace, monospace`;
 const BAR_H = 6;
 const PITCH = 11;
@@ -240,7 +240,7 @@ export default function HeroNotebook({ scale = 1, mix, progress }: Props) {
         rect(GUTTER, y, 18, BAR_H, C.muted, 0.35);
         rect(GUTTER + fr[1] * span, y, r.a * span * 0.24, BAR_H, C.muted, 0.55);
         rect(GUTTER + fr[2] * span, y, r.b * span * 0.24, BAR_H, r.flag ? C.yellow : C.muted, r.flag ? 0.6 : 0.45);
-        rect(GUTTER + fr[3] * span, y, r.s * span * 0.2, BAR_H, C.blue, 0.6);
+        rect(GUTTER + fr[3] * span, y, r.s * span * 0.2, BAR_H, C.mint, 0.6);
         rect(GUTTER + fr[4] * span, y, BAR_H, BAR_H, CLASS[r.cls]);
       }
       if (n >= fit) doneLabel(NB.scenes[0].done, GUTTER, HEAD + fit * PITCH + 2);
@@ -267,7 +267,7 @@ export default function HeroNotebook({ scale = 1, mix, progress }: Props) {
         }
       };
       curve(cyc.val, C.yellow, 0.85);
-      curve(cyc.train, C.blue, 1);
+      curve(cyc.train, C.mint, 1);
       const last = k - 1;
       if (k < EPOCHS) cursor(px(last), py(cyc.train[last]), 10);
       const acc = 100 * (0.52 + 0.43 * (1 - cyc.val[last] / cyc.val[0]));
@@ -277,7 +277,7 @@ export default function HeroNotebook({ scale = 1, mix, progress }: Props) {
       // Legend top-right; on narrow panels the top row is full, so it goes under the axis.
       const lx = narrow ? f.l : W - 100;
       const ly = narrow ? f.bottom + 5 : 0;
-      rect(lx, ly + 2, 7, 7, C.blue);
+      rect(lx, ly + 2, 7, 7, C.mint);
       text("TRAIN", lx + 11, ly);
       rect(lx + 55, ly + 2, 7, 7, C.yellow);
       text("VAL", lx + 66, ly);
@@ -334,7 +334,7 @@ export default function HeroNotebook({ scale = 1, mix, progress }: Props) {
       const start = typeTime(sc);
       if (t < start) return;
       const local = t - start;
-      const run = sc === 0 ? drawRows(local) : drawFit(local);
+      const run = sc === 0 ? drawRows(local) : sc === 1 ? drawFit(local) : drawClusters(local);
       const hold = sc === 0 ? T.rowsHold : T.fitHold;
       sceneEnd = start + run + hold;
       if (t > sceneEnd) {
@@ -346,7 +346,7 @@ export default function HeroNotebook({ scale = 1, mix, progress }: Props) {
     }
 
     if (prefersReducedMotion()) {
-      t = 99;
+      t = typeTime(0) + 1.5;
       draw();
       return () => ro.disconnect();
     }
@@ -454,7 +454,7 @@ export default function HeroNotebook({ scale = 1, mix, progress }: Props) {
   return (
     <div aria-hidden="true" className="terminal" style={{ gap: 20 * scale }}>
       <div className="terminal-prompt" style={{ color: "var(--nb-ink, #f2f2f0)", fontSize: `clamp(12px, 3.6vw, ${18 * scale}px)` }}>
-        <span style={{ color: ACCENT.blue }}>{"> "}</span>
+        <span style={{ color: ACCENT.mint }}>{"> "}</span>
         {reduced ? prompt : prompt.slice(0, typed)}
         <span className="terminal-cursor" style={{ background: ACCENT.lime, border: `${1.5 * scale}px solid var(--nb-ink, #f2f2f0)` }} />
       </div>

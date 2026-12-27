@@ -1,65 +1,23 @@
-"use client";
-
-import { useRef, useState } from "react";
-import PixelHover from "@/components/effects/PixelHover";
+import Link from "next/link";
+import HowItWorks from "./HowItWorks";
 import { FAQS, FAQ_TITLE } from "@/content/site";
-
-const QA = FAQS;
-
-function FaqItem({ q, a }: { q: string; a: string }) {
-  const [open, setOpen] = useState(false);
-  const [h, setH] = useState(1);
-  const inner = useRef<HTMLParagraphElement>(null);
-  const toggle = () => {
-    setH(open ? 1 : (inner.current?.offsetHeight ?? 0) + 16);
-    setOpen(!open);
-  };
-  return (
-    <div
-      className={`faq-item ${open ? "is-open" : ""}`}
-      role="button"
-      tabIndex={0}
-      aria-expanded={open}
-      onClick={toggle}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          toggle();
-        }
-      }}
-    >
-      <PixelHover
-        as="div"
-        className="faq-head"
-        fill="#e0492a"
-        hoverText="#fff"
-        after={
-          <span className="faq-icon" style={{ transform: open ? "rotate(45deg)" : "none" }}>
-            <span className="faq-bar-h" />
-            <span className="faq-bar-v" />
-          </span>
-        }
-      >
-        <h3 className="faq-q">{q}</h3>
-      </PixelHover>
-      <div className="faq-answer" aria-hidden={!open} style={{ height: h, paddingTop: open ? 16 : 0 }}>
-        <p ref={inner} className="faq-answer-text">
-          {a}
-        </p>
-      </div>
-    </div>
-  );
-}
+import { Pixel } from "@/components/icons/Pixel";
 
 export default function Faq() {
   return (
-    <section className="faq" id="faqs">
-      <header className="faq-intro">
-        <h2 className="faq-title">{FAQ_TITLE}</h2>
-      </header>
-      <div className="faq-questions">
-        {QA.map(([q, a]) => (
-          <FaqItem key={q} q={q} a={a} />
+    <section className="wrap section faq" id="faqs" aria-labelledby="faq-title">
+      <div>
+        <p className="eyebrow">05 / FAQs</p>
+        <h2 className="heading" id="faq-title">{FAQ_TITLE}</h2>
+        <Link className="text-link" href="/contact">Contact the team <Pixel name="arrow" size={16} /></Link>
+      </div>
+      <div className="questions">
+        <HowItWorks />
+        {FAQS.map(([question, answer]) => (
+          <details key={question}>
+            <summary>{question}<Pixel name="plus" size={19} /></summary>
+            <p>{answer}</p>
+          </details>
         ))}
       </div>
     </section>
