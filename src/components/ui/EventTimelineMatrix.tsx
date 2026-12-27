@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import PixelHover from "@/components/effects/PixelHover";
+
 
 const DAYS = [
   {
     key: "DAY 01",
     date: "JAN 22, 2027",
-    accent: "#3b5bd9",
     slots: [
       { time: "09:30", title: "Opening Keynote & Speaker's Session", track: "MAIN AUDITORIUM" },
       { time: "14:00", title: "Hack & Forge: 50-Q ML/DL Qualifier", track: "ONLINE / LABS" },
@@ -17,7 +16,6 @@ const DAYS = [
   {
     key: "DAY 02",
     date: "JAN 23, 2027",
-    accent: "#f5c518",
     slots: [
       { time: "10:00", title: "Hack & Forge: 24H Open-Source Build Kickoff", track: "INNOVATION HALL" },
       { time: "13:30", title: "Coder's Cup: 4×10 Group Brackets", track: "CP ARENA" },
@@ -27,7 +25,6 @@ const DAYS = [
   {
     key: "DAY 03",
     date: "JAN 24, 2027",
-    accent: "#d8ff00",
     slots: [
       { time: "10:00", title: "Hack & Forge: Final Demos & Jury Pitch", track: "INNOVATION HALL" },
       { time: "14:00", title: "Coder's Cup: Top 8 → 1v1 Coding Duels", track: "CP ARENA" },
@@ -41,29 +38,21 @@ export default function EventTimelineMatrix() {
   const activeDay = DAYS[dayIdx];
 
   return (
-    <section className="etm-shell" aria-label="Summit schedule and format matrix">
-      <div className="etm-head">
-        <div className="etm-head-left">
-          <span className="sub-filter-sq" style={{ background: activeDay.accent }} aria-hidden="true" />
-          <span>SUMMIT SCHEDULE // {activeDay.date}</span>
+    <section className="etm-shell" id="schedule" aria-label="Summit schedule and format matrix">
+      <div className="section-top">
+        <div>
+          <p className="eyebrow">Schedule / {activeDay.date} / IST</p>
+          <h2 className="heading">Three days at DSS</h2>
         </div>
-        <div className="etm-tabs" role="tablist" aria-label="Select summit day">
-          {DAYS.map((d, i) => (
-            <PixelHover
-              key={d.key}
-              as="button"
-              fill="#e0492a"
-              hoverText="#fff"
-              className={`sub-filter-btn ${dayIdx === i ? "is-active" : ""}`}
-              onClick={() => setDayIdx(i)}
-            >
-              <span>{d.key}</span>
-            </PixelHover>
+        <div className="filters" role="group" aria-label="Select summit day">
+          {DAYS.map((day, index) => (
+            <button key={day.key} aria-pressed={index === dayIdx} onClick={() => setDayIdx(index)}>
+              {day.key}
+            </button>
           ))}
         </div>
       </div>
-
-      <div className="etm-rows">
+      <div className="etm-rows" aria-live="polite">
         {activeDay.slots.map((slot) => (
           <div key={slot.time + slot.title} className="etm-row">
             <span className="etm-time">{slot.time}</span>

@@ -1,73 +1,37 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
-import PixelHover from "@/components/effects/PixelHover";
+import { Pixel } from "@/components/icons/Pixel";
 import type { SpeakerVoice } from "@/lib/data/types";
 
-export default function VoicesSpotlightCarousel({ speakers }: { speakers: SpeakerVoice[] }) {
-  const [index, setIndex] = useState(0);
-  if (!speakers.length) return null;
-
+export default function VoicesSpotlightCarousel({ speakers, index, select }: {
+  speakers: SpeakerVoice[];
+  index: number;
+  select: (index: number) => void;
+}) {
   const current = speakers[index];
-  const prev = () => setIndex((i) => (i - 1 + speakers.length) % speakers.length);
-  const next = () => setIndex((i) => (i + 1) % speakers.length);
-
+  if (!current) return null;
   return (
-    <section className="vsc-shell" aria-label="Featured speaker spotlight">
-      <div className="vsc-bar">
-        <div className="vsc-bar-left">
-          <span className="sub-filter-sq" style={{ background: current.accent }} aria-hidden="true" />
-          <span>
-            SPOTLIGHT // {String(index + 1).padStart(2, "0")} OF {String(speakers.length).padStart(2, "0")}
-          </span>
-        </div>
-        <div className="vsc-controls">
-          <PixelHover as="button" fill="#e0492a" hoverText="#fff" className="vsc-btn" onClick={prev}>
-            ← PREV
-          </PixelHover>
-          <PixelHover as="button" fill="#e0492a" hoverText="#fff" className="vsc-btn" onClick={next}>
-            NEXT →
-          </PixelHover>
-        </div>
-      </div>
-
-      <div className="vsc-body">
-        <div className="vsc-quote-col">
-          <span className="testi-accent" style={{ background: current.accent }} />
-          <blockquote className="vsc-quote">&ldquo;{current.quote}&rdquo;</blockquote>
-          <div className="vsc-meta">
-            <p className="vsc-name">{current.name}</p>
-            <p className="vsc-role">{current.role}</p>
+    <section className="spotlight" aria-label="Featured speakers" id="spotlight">
+      <Image src={current.photo} alt={current.alt} width={420} height={462} key={current.photo} />
+      <div className="spotlight-body">
+        <div className="spotlight-nav">
+          <span className="micro">Spotlight / {String(index + 1).padStart(2, "0")} of {speakers.length}</span>
+          <div className="controls">
+            <button className="icon-button prev" onClick={() => select((index + speakers.length - 1) % speakers.length)} aria-label="Previous speaker"><Pixel name="right" /></button>
+            <button className="icon-button" onClick={() => select((index + 1) % speakers.length)} aria-label="Next speaker"><Pixel name="right" /></button>
           </div>
         </div>
-
-        <div className="vsc-photo-col">
-          <div className="vsc-photo">
-            <Image
-              src={current.photo}
-              alt={current.alt}
-              fill
-              sizes="(max-width: 960px) 100vw, 420px"
-              style={{ objectPosition: "center 20%" }}
-            />
-          </div>
+        <div aria-live="polite">
+          <h2 key={current.name}>{current.name}</h2>
+          <p>{current.role}</p>
+          <p className="body-copy">{current.quote}</p>
         </div>
-      </div>
-
-      <div className="vsc-dots" role="tablist" aria-label="Select featured speaker">
-        {speakers.map((s, i) => (
-          <button
-            key={s.id}
-            type="button"
-            role="tab"
-            aria-selected={i === index}
-            aria-label={`Show ${s.name}`}
-            onClick={() => setIndex(i)}
-            className={`vsc-dot ${i === index ? "is-active" : ""}`}
-            style={{ background: i === index ? current.accent : undefined }}
-          />
-        ))}
+        <div className="spotlight-picker">
+          {speakers.map((speaker, i) => (
+            <button key={speaker.id} onClick={() => select(i)} aria-label={`Show ${speaker.name}`} aria-pressed={index === i} />
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 import { TESTIMONIALS } from "@/content/site";
 import type { SpeakerVoice, VoiceGroup } from "./types";
 
-const ACCENTS = ["#3b5bd9", "#f5c518", "#e0492a", "#d8ff00"];
+const ACCENTS = ["#c5ff41", "#dee6d4", "#b4f82c", "#b3bf9a"];
 
 function classifySpeaker(role: string): VoiceGroup {
   const r = role.toLowerCase();

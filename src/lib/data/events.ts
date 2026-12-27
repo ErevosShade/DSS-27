@@ -7,7 +7,7 @@ const SEED_EVENTS: EventDossier[] = [
     title: "Hack & Forge",
     category: "HACKATHON",
     tag: "24H FLAGSHIP HACKATHON",
-    accent: "#3b5bd9",
+    accent: "#c5ff41",
     panelLabel: "HACK & FORGE · 24H",
     status: "OPEN SOURCE",
     description:
@@ -27,7 +27,7 @@ const SEED_EVENTS: EventDossier[] = [
     title: "Coder's Cup",
     category: "CONTESTS",
     tag: "CP CONTEST · BRACKET",
-    accent: "#f5c518",
+    accent: "#dee6d4",
     panelLabel: "CP CONTEST · BRACKET",
     status: "ELITE DUELS",
     description:
@@ -47,7 +47,7 @@ const SEED_EVENTS: EventDossier[] = [
     title: "Speaker's Session",
     category: "SESSIONS",
     tag: "KEYNOTE · Q&A",
-    accent: "#d8ff00",
+    accent: "#b3bf9a",
     panelLabel: "KEYNOTE · Q&A",
     status: "500+ EXPECTED",
     description:
@@ -67,7 +67,7 @@ const SEED_EVENTS: EventDossier[] = [
     title: "Render Replicas",
     category: "CONTESTS",
     tag: "AI PROMPTING",
-    accent: "#e0492a",
+    accent: "#b4f82c",
     panelLabel: "RENDER REPLICAS · 1H",
     status: "TEAMS 1–2",
     description:
@@ -87,7 +87,7 @@ const SEED_EVENTS: EventDossier[] = [
     title: "Feature Selection Relay",
     category: "CONTESTS",
     tag: "STRATEGY RELAY",
-    accent: "#3b5bd9",
+    accent: "#c5ff41",
     panelLabel: "FEATURE RELAY · 2 ROUNDS",
     status: "SQUADS 3–5",
     description:
@@ -107,7 +107,7 @@ const SEED_EVENTS: EventDossier[] = [
     title: "Past Edition Benchmarks",
     category: "LEGACY",
     tag: "DSS '23 – '24 ARCHIVE",
-    accent: "#f5c518",
+    accent: "#dee6d4",
     panelLabel: "DSS ARCHIVE · BENCHMARKS",
     status: "VERIFIED",
     description:

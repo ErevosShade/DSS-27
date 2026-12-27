@@ -1,170 +1,50 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Nav from "@/components/layout/Nav";
-import Footer from "@/components/layout/Footer";
-import SmoothScroll from "@/components/layout/SmoothScroll";
-import PixelHover from "@/components/effects/PixelHover";
-import { WordsAppear } from "@/components/effects/Reveal";
-import LinesAppear from "@/components/effects/LinesAppear";
-import SpotlightCard from "@/components/ui/SpotlightCard";
+import Image from "next/image";
+import Link from "next/link";
+import { Pixel } from "@/components/icons/Pixel";
+import { FOOTER } from "@/content/site";
 import type { EventDossier } from "@/lib/data/types";
 
 export default function EventDetailClient({ event }: { event: EventDossier }) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [team, setTeam] = useState("");
-  const [college, setCollege] = useState("BIT Mesra");
-  const [submitted, setSubmitted] = useState(false);
+  const [preview, setPreview] = useState<{ name: string; email: string } | null>(null);
 
-  const handleRegister = (e: FormEvent) => {
+  function register(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSubmitted(true);
-  };
+    const form = new FormData(e.currentTarget);
+    setPreview({ name: String(form.get("name")), email: String(form.get("email")) });
+  }
 
   return (
-    <>
-      <SmoothScroll />
-      <Nav />
-      <main className="page">
-        <section className="evd-hero">
-          <div className="evd-hero-top">
-            <PixelHover href="/events" fill="#f2f2f0" hoverText="#0c0c0c" className="evd-back-btn">
-              ← ALL EVENTS
-            </PixelHover>
-            <div className="evd-hero-badges">
-              <span className="evd-track-chip">
-                <span className="sub-filter-sq" style={{ background: event.accent }} aria-hidden="true" />
-                <span>
-                  {event.num} {"//"} {event.tag}
-                </span>
-              </span>
-              <span className="evd-status-chip" style={{ color: event.accent }}>
-                {event.status}
-              </span>
-            </div>
-          </div>
-
-          <div className="evd-hero-main">
-            <WordsAppear text={event.title.toUpperCase()} className="sub-title evd-title" />
-            <LinesAppear text={event.description} className="sub-lead evd-lead" />
-          </div>
-
-          <dl className="evd-hero-specs" aria-label="Event specifications">
-            {event.specs.map((s) => (
-              <div key={s.label} className="evd-hero-spec">
-                <dt className="evp-spec-label">{s.label}</dt>
-                <dd className="evp-spec-val">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        <section className="evd-shell">
-          <div className="evd-left">
-            <SpotlightCard
-              theme="dark"
-              spotlightColor={event.accent}
-              intensity={0.18}
-              spotlightSize={300}
-              softness={0.74}
-              shape="circle"
-              borderGlow={0.85}
-              proximity={80}
-              smoothing={0.28}
-              grain={0.14}
-              flare
-              className="evd-poster-card"
-            >
-              <img
-                src="/images/event-poster-placeholder.jpg"
-                alt={`${event.title} poster`}
-                className="evd-poster-img"
-              />
-              <div className="evd-poster-vignette" aria-hidden="true" />
-              <div className="evd-poster-caption">
-                <span>{event.panelLabel}</span>
-                <span style={{ color: event.accent }}>{event.category}</span>
-              </div>
-            </SpotlightCard>
-          </div>
-
-          <div className="cp-form-wrap evd-form-col">
-            <form className="cp-console" onSubmit={handleRegister}>
-              <div className="evp-panel-bar">
-                <span>REGISTER // {event.id.toUpperCase()}</span>
-                <span className="evp-panel-status">
-                  <span
-                    className="sub-filter-sq"
-                    style={{ background: submitted ? "#3b5bd9" : "#d8ff00" }}
-                    aria-hidden="true"
-                  />
-                  <span>{submitted ? "RECORDED (PREVIEW)" : "OPEN"}</span>
-                </span>
-              </div>
-
-              <label className="cp-field">
-                <span className="cp-field-label">01 // PARTICIPANT / LEAD NAME</span>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Enter your full name"
-                  className="cp-input"
-                />
-              </label>
-
-              <label className="cp-field">
-                <span className="cp-field-label">02 // EMAIL ADDRESS</span>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@domain.com"
-                  className="cp-input"
-                />
-              </label>
-
-              <label className="cp-field">
-                <span className="cp-field-label">03 // TEAM NAME (IF APPLICABLE)</span>
-                <input
-                  type="text"
-                  value={team}
-                  onChange={(e) => setTeam(e.target.value)}
-                  placeholder="Solo or team name"
-                  className="cp-input"
-                />
-              </label>
-
-              <label className="cp-field">
-                <span className="cp-field-label">04 // INSTITUTE / ORGANIZATION</span>
-                <input
-                  type="text"
-                  required
-                  value={college}
-                  onChange={(e) => setCollege(e.target.value)}
-                  placeholder="BIT Mesra"
-                  className="cp-input"
-                />
-              </label>
-
-              <button type="submit" className="cp-submit">
-                {submitted ? "REGISTRATION RECORDED ✓" : `REGISTER FOR ${event.title.toUpperCase()} →`}
-              </button>
-
-              {submitted && (
-                <div className="cp-status-msg">
-                  Preview registration captured for {name} ({email}). Backend submission will be wired here.
-                </div>
-              )}
-            </form>
-          </div>
-        </section>
-
-        <Footer />
-      </main>
-    </>
+    <div className="wrap inner-page">
+      <Link href="/events" className="text-link prev back-link"><Pixel name="right" /> All events</Link>
+      <div className="two-col">
+        <article className="detail">
+          <p className="eyebrow">{event.num} / {event.tag}</p>
+          <h1 className="heading">{event.title}</h1>
+          <p className="body-copy">{event.description}</p>
+          <dl>{event.specs.map(({ label, value }) => (
+            <div key={label}><dt className="micro">{label}</dt><dd>{value}</dd></div>
+          ))}</dl>
+          <a className="text-link form-jump" href="#registration">Registration <Pixel name="down" size={14} /></a>
+          <figure className="detail-poster">
+            <Image src="/images/event-poster-placeholder.jpg" alt="" width={735} height={416} />
+            <figcaption className="micro">{event.panelLabel} <span>{event.status}</span></figcaption>
+          </figure>
+        </article>
+        <form className="form" id="registration" onSubmit={register} onChange={() => setPreview(null)}>
+          <p className="eyebrow">{event.category === "LEGACY" ? "Past edition" : "DSS ’27"} / Preview</p>
+          <h2>Registration</h2>
+          <p>Preview only. This form does not save your details or reserve a place. For registration help, <a href={FOOTER.contact.href}>email SDS</a>.</p>
+          <label>Participant / lead name<input name="name" autoComplete="name" required pattern=".*\S.*" placeholder="Enter your full name" /></label>
+          <label>Email address<input type="email" name="email" autoComplete="email" required placeholder="you@domain.com" /></label>
+          <label>Team name (optional)<input name="team" placeholder="Solo or team name" /></label>
+          <label>Institute / organization<input name="college" autoComplete="organization" pattern=".*\S.*" required defaultValue="BIT Mesra" /></label>
+          <button type="submit" className="button">Preview registration <Pixel name="right" /></button>
+          <div role="status">{preview && <p>Preview ready for {preview.name} ({preview.email}) · {event.title}. No registration was sent.</p>}</div>
+        </form>
+      </div>
+    </div>
   );
 }

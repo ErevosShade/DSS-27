@@ -1,198 +1,80 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Nav from "@/components/layout/Nav";
-import Footer from "@/components/layout/Footer";
-import SmoothScroll from "@/components/layout/SmoothScroll";
-import PixelHover from "@/components/effects/PixelHover";
-import { DrawLine, WordsAppear } from "@/components/effects/Reveal";
-import LinesAppear from "@/components/effects/LinesAppear";
-import { FOOTER } from "@/content/site";
+import { Pixel } from "@/components/icons/Pixel";
+import { FOOTER, PARTNERS } from "@/content/site";
 
-const TOPICS = ["SPONSORSHIP", "SPEAKING", "REGISTRATIONS", "GENERAL"] as const;
-type Topic = (typeof TOPICS)[number];
-
-const POCS = [
+const topics = ["Sponsorship", "Speaking", "Registrations", "General"];
+const contacts = [
   { name: "Vedant Pasari", phone: "7488775047" },
   { name: "Aditi Kumari", phone: "9835274907" },
   { name: "Vatsalya Brahmatmaj", phone: "8235168840" },
 ];
 
 export default function ContactPageClient() {
-  const [topic, setTopic] = useState<Topic>("GENERAL");
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [sent, setSent] = useState(false);
+  const [topic, setTopic] = useState("General");
+  const [prepared, setPrepared] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  function prepare(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const subject = encodeURIComponent(`[DSS '27 · ${topic}] Inquiry from ${name || "Participant"}`);
+    const data = new FormData(e.currentTarget);
+    const subject = encodeURIComponent(`[DSS '27 · ${topic.toUpperCase()}] Inquiry from ${data.get("name")}`);
     const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`
+      `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nTopic: ${topic.toUpperCase()}\n\n${data.get("message")}`
     );
-    window.location.href = `mailto:sds@bitmesra.ac.in?subject=${subject}&body=${body}`;
-    setSent(true);
-  };
+    window.location.href = `mailto:${FOOTER.email}?subject=${subject}&body=${body}`;
+    setPrepared(true);
+  }
 
   return (
-    <>
-      <SmoothScroll />
-      <Nav />
-      <main className="page">
-        <section className="sub-hero">
-          <div className="sub-kicker">
-            <span className="sub-kicker-sq" aria-hidden="true" />
-            <span>SOCIETY FOR DATA SCIENCE · BIT MESRA</span>
+    <div className="wrap inner-page two-col contact">
+      <section>
+        <p className="eyebrow">Society for Data Science / BIT Mesra</p>
+        <h1 className="heading">Contact<span>.</span></h1>
+        <p className="body-copy">Reach the organizing team about sponsorships, speaker invitations, registration or campus logistics.</p>
+        <div className="contact-info">
+          <div>
+            <h2 className="micro">Official email</h2>
+            <a href={FOOTER.contact.href}>{FOOTER.email}<Pixel name="arrow" /></a>
           </div>
-          <WordsAppear text="CONTACT & DESK." className="sub-title" />
-          <LinesAppear
-            text="Reach the Society for Data Science organizing desk for sponsorships, speaker invitations, event registrations, and campus logistics at BIT Mesra, Ranchi."
-            className="sub-lead"
-          />
-        </section>
-
-        <section className="cp-grid">
-          <div className="cp-info">
-            <div className="cp-cell">
-              <span className="cp-cell-label">
-                <span className="sub-filter-sq" style={{ background: "#e0492a" }} aria-hidden="true" />
-                <span>OFFICIAL EMAIL</span>
-              </span>
-              <a href="mailto:sds@bitmesra.ac.in" className="cp-cell-val">
-                sds@bitmesra.ac.in
-              </a>
-            </div>
-
-            <div className="cp-cell">
-              <DrawLine side="top" />
-              <span className="cp-cell-label">
-                <span className="sub-filter-sq" style={{ background: "#3b5bd9" }} aria-hidden="true" />
-                <span>CAMPUS VENUE</span>
-              </span>
-              <span className="cp-cell-val">Birla Institute of Technology, Mesra — Ranchi, Jharkhand</span>
-            </div>
-
-            <div className="cp-cell">
-              <DrawLine side="top" />
-              <span className="cp-cell-label">
-                <span className="sub-filter-sq" style={{ background: "#f5c518" }} aria-hidden="true" />
-                <span>STUDENT POINTS OF CONTACT</span>
-              </span>
-              <div className="cp-poc-list">
-                {POCS.map((p) => (
-                  <div key={p.phone} className="cp-poc-row">
-                    <strong>{p.name}</strong>
-                    <span>{p.phone}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="cp-cell">
-              <DrawLine side="top" />
-              <span className="cp-cell-label">
-                <span className="sub-filter-sq" style={{ background: "#d8ff00" }} aria-hidden="true" />
-                <span>OFFICIAL CHANNELS</span>
-              </span>
-              <div className="cp-poc-list">
-                {FOOTER.socials.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cp-cell-val"
-                  >
-                    {s.label} ↗
-                  </a>
-                ))}
-              </div>
-            </div>
+          <div>
+            <h2 className="micro">Campus venue</h2>
+            <p>Birla Institute of Technology, Mesra<br />Ranchi, Jharkhand, India</p>
           </div>
-
-          <div className="cp-form-wrap">
-            <form className="cp-console" onSubmit={handleSubmit}>
-              <div className="evp-panel-bar">
-                <span>DISPATCH // CONSOLE</span>
-                <span className="evp-panel-status">
-                  <span
-                    className="sub-filter-sq"
-                    style={{ background: sent ? "#3b5bd9" : "#d8ff00" }}
-                    aria-hidden="true"
-                  />
-                  <span>{sent ? "MAIL CLIENT OPENED" : "READY"}</span>
-                </span>
-              </div>
-
-              <div className="cp-field">
-                <span className="cp-field-label">01 // SELECT TOPIC</span>
-                <div className="cp-topics">
-                  {TOPICS.map((t) => (
-                    <PixelHover
-                      key={t}
-                      as="button"
-                      fill="#e0492a"
-                      hoverText="#fff"
-                      className={`sub-filter-btn ${topic === t ? "is-active" : ""}`}
-                      onClick={() => setTopic(t)}
-                    >
-                      <span>{t}</span>
-                    </PixelHover>
-                  ))}
-                </div>
-              </div>
-
-              <label className="cp-field">
-                <span className="cp-field-label">02 // YOUR NAME</span>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Enter your full name"
-                  className="cp-input"
-                />
-              </label>
-
-              <label className="cp-field">
-                <span className="cp-field-label">03 // EMAIL ADDRESS</span>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@domain.com"
-                  className="cp-input"
-                />
-              </label>
-
-              <label className="cp-field">
-                <span className="cp-field-label">04 // MESSAGE</span>
-                <textarea
-                  required
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Write your inquiry for SDS BIT Mesra..."
-                  className="cp-textarea"
-                />
-              </label>
-
-              <button type="submit" className="cp-submit">
-                DISPATCH MESSAGE →
-              </button>
-
-              {sent && (
-                <div className="cp-status-msg">
-                  Draft prepared for sds@bitmesra.ac.in. Complete sending in your mail client.
-                </div>
-              )}
-            </form>
+          <div>
+            <h2 className="micro">Student points of contact</h2>
+            {contacts.map(({ name, phone }) => <a key={phone} href={`tel:+91${phone}`}>{name}<span>{phone}</span></a>)}
           </div>
-        </section>
-
-        <Footer />
-      </main>
-    </>
+          <div>
+            <h2 className="micro">Official channels</h2>
+            {FOOTER.socials.map(({ href, label }) => <a key={label} href={href} target="_blank" rel="noopener noreferrer">{label}<Pixel name="arrow" /></a>)}
+          </div>
+        </div>
+        <details className="partnerships">
+          <summary>2027 partners <Pixel name="plus" /></summary>
+          <ul id="partnerships">
+            {PARTNERS.slots.map(({ tier, status }) => <li key={tier} className="micro">{tier}<span>{status}</span></li>)}
+          </ul>
+          <a href="#inquiry" className="text-link" onClick={() => setTopic("Sponsorship")}>Partner with DSS <Pixel name="arrow" /></a>
+        </details>
+      </section>
+      <form className="form" id="inquiry" onSubmit={prepare} onChange={() => setPrepared(false)}>
+        <h2>Write to SDS</h2>
+        <p>Prepare a draft, then send it in your email app.</p>
+        <fieldset>
+          <legend>Select topic</legend>
+          <div className="filters">
+            {topics.map((item) => (
+              <button key={item} type="button" aria-pressed={topic === item} onClick={() => { setTopic(item); setPrepared(false); }}>{item}</button>
+            ))}
+          </div>
+        </fieldset>
+        <label>Your name<input name="name" autoComplete="name" required pattern=".*\S.*" placeholder="Enter your full name" /></label>
+        <label>Email address<input name="email" type="email" autoComplete="email" required placeholder="you@domain.com" /></label>
+        <label>Message<textarea name="message" required placeholder="Write your inquiry for SDS BIT Mesra..." rows={5} /></label>
+        <button type="submit" className="button">Open email draft <Pixel name="arrow" /></button>
+        <div role="status">{prepared && <p>Draft prepared for {FOOTER.email}. Complete sending in your email app.</p>}</div>
+      </form>
+    </div>
   );
 }
