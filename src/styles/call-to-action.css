@@ -1,87 +1,15 @@
-/* ---------- CTA section ---------- */
-.cta-sec {
-  position: relative;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 128px 32px;
-  background: var(--bg);
-  overflow: clip;
-}
-
-.cta-content {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  width: 100%;
-  max-width: 760px;
-}
-
-.cta-headline {
-  width: 100%;
-  font-family: "Pixelify Sans", sans-serif;
-  font-weight: 700;
-  font-size: 72px;
-  line-height: 0.9;
-  letter-spacing: -1px;
-  color: var(--ink);
-  text-align: center;
-  text-wrap: balance;
-}
-
-.cta-body {
-  width: 100%;
-  max-width: 520px;
-  font-family: "Instrument Sans", sans-serif;
-  font-weight: 500;
-  font-size: 15.04px;
-  line-height: 1.28;
-  letter-spacing: -0.02em;
-  color: var(--muted);
-  text-align: center;
-  text-wrap: pretty;
-}
-
-.cta-actions {
-  display: flex;
-  gap: 12px;
-  padding-top: 8px;
-}
-
-.cta-sec .corner {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  background: var(--orange);
-  z-index: 4;
-  pointer-events: none;
-}
-
-@media (max-width: 960px) {
-  .cta-sec {
-    height: auto;
-    min-height: 70vh;
-    padding: 80px 20px;
-  }
-
-  .cta-headline {
-    font-size: clamp(38px, 11vw, 72px);
-  }
-
-  .cta-actions {
-    width: 100%;
-    max-width: 340px;
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .cta-actions > * {
-    width: 100%;
-    justify-content: center;
-  }
+.closing { background: var(--lime); color: var(--void); padding-top: var(--space); text-align: center; overflow: hidden; }
+.closing .heading { max-width: 14ch; margin: 0 auto; text-wrap: balance; }
+.closing .body-copy { margin: 26px auto 36px; color: #202919; }
+.closing .wrap > div { display: flex; gap: 30px; align-items: center; justify-content: center; }
+.closing .button { background: var(--void); color: var(--ink); }
+.closing .button:hover { background: var(--ink); color: var(--void); }
+.closing .text-link:hover { color: var(--void); text-decoration: underline; }
+.closing-mark { position: relative; margin-top: 6vw; padding-block: 2vw; overflow: hidden; }
+.closing-word { font-size: 22vw; letter-spacing: -.035em; line-height: 1; }
+.pp-root, .pp-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+@media (max-width: 600px) {
+  .closing .wrap > div { gap: 18px; }
+  .closing .heading { font-size: 44px; }
+  .closing-mark { margin-top: 50px; }
 }

@@ -1,35 +1,26 @@
-import Preloader from "@/components/layout/Preloader";
-import Nav from "@/components/layout/Nav";
-import Footer from "@/components/layout/Footer";
-import SmoothScroll from "@/components/layout/SmoothScroll";
-import HeroReveal from "@/components/hero/HeroReveal";
-import About from "@/components/sections/About";
-import WhatsOn from "@/components/sections/WhatsOn";
-import Events from "@/components/sections/Events";
-import HowItWorks from "@/components/sections/HowItWorks";
-import Passes from "@/components/sections/Passes";
 import Testimonials from "@/components/sections/Testimonials";
-import CallToAction from "@/components/sections/CallToAction";
+import PartnerCarousel from "@/components/panels/PartnerCarousel";
 import Faq from "@/components/sections/Faq";
+import CallToAction from "@/components/sections/CallToAction";
+import Journey from "@/components/hero/Journey";
+import Society from "@/components/sections/Society";
+import About from "@/components/sections/About";
+import Events from "@/components/sections/Events";
+import { getEvents } from "@/lib/data/events";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const events = await getEvents();
   return (
     <>
-      <SmoothScroll />
-      <Preloader />
-      <Nav />
-      <main className="page">
-        <HeroReveal />
+      <Journey>
         <About />
-        <WhatsOn />
-        <Events />
-        <HowItWorks />
-        <Passes />
-        <Testimonials />
-        <CallToAction />
-        <Faq />
-        <Footer />
-      </main>
+      </Journey>
+      <Society />
+      <Events events={events.filter((event) => event.category !== "LEGACY")} />
+      <Testimonials />
+      <PartnerCarousel />
+      <Faq />
+      <CallToAction />
     </>
   );
 }
