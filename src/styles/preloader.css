@@ -1,39 +1,37 @@
-/* preloader tag */
-
-.preloader-tag {
-  position: absolute;
-  left: 12px;
-  top: calc(50% - 40px);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 9px;
-  font-family: var(--mono);
-  font-weight: 400;
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  line-height: 15px;
-  text-transform: uppercase;
-  white-space: nowrap;
+html:has(.intro-film[open]) { overflow: hidden; }
+.intro-film {
+  position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none;
+  color: var(--ink); background: var(--void); border: none; padding: 0; margin: 0; overflow: hidden;
 }
-
-.preloader-dot {
-  width: 7px;
-  height: 7px;
-  display: inline-block;
-  animation: pfp-blink 0.8s steps(1) infinite;
+.intro-film::backdrop { background: transparent; }
+.intro-film[data-scene=exit] { background: transparent; }
+.intro-film canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.intro-hud {
+  position: absolute; top: 0; left: 0; width: 100%; display: flex; align-items: center; justify-content: space-between;
+  padding: clamp(20px,4vh,42px) var(--gutter); background: linear-gradient(#080908ba, transparent);
 }
-
-@keyframes pfp-blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0.15; }
+.intro-hud .display { font-size: clamp(20px,2.25vw,42px); text-shadow: 0 3px 0 #000; }
+.intro-hud span span { color: var(--lime); }
+.intro-hud button { display: flex; gap: 16px; align-items: center; background: #090909cc; border: 1px solid #989a90; padding: 11px 18px; font-size: 15px; font-weight: 530; }
+.intro-hud button:focus:not(:focus-visible) { outline: none; }
+.intro-hud button:hover { color: var(--void); background: var(--lime); }
+.speech {
+  position: absolute; bottom: calc(27% + min(41.5vh,53vw)); padding: 10px 14px;
+  color: var(--void); background: var(--ink); opacity: 0; font-weight: 650;
+  transform: translate(-50%, 8px); box-shadow: 0 4px #090909; transition: transform .12s steps(3), opacity .12s;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .cue-arrow,
-  .terminal-cursor,
-  .boot-cursor,
-  .preloader-dot {
-    animation: none;
-  }
+.speech.one { left: calc(50% - min(24vw, 30vh)); }
+.speech.two { left: calc(50% + min(24vw, 30vh)); background: var(--lime); }
+.speech::after { content: ""; position: absolute; border: 7px solid transparent; border-top-color: var(--ink); left: 42%; top: 100%; }
+.speech.two::after { border-top-color: var(--lime); }
+.intro-film[data-scene=pack] .one, .intro-film[data-scene=ready] .two { opacity: 1; transform: translate(-50%, 0); }
+.packing-progress { position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(transparent, #090909 70%); text-align: center; padding: 5vh 0 5.5vh; }
+.packing-progress .micro { font-size: clamp(12px,1.1vw,18px); letter-spacing: .13em; text-shadow: 0 2px 4px #000; }
+.packing-progress > div {
+  width: min(420px,80vw); height: 11px; margin: 16px auto 0; background: #383c32;
+  mask-image: repeating-linear-gradient(90deg, black 0 11px, transparent 11px 14px);
 }
+.packing-progress div span { display: block; height: 100%; background: var(--lime); transform-origin: left; transform: scaleX(0); }
+.intro-film[data-scene=exit] :is(.intro-hud,.packing-progress) { opacity: 0; transition: opacity .15s; }
+@media (max-height: 490px) { .packing-progress { padding: 8px 0 15px; } .packing-progress > div { margin-top: 6px; height: 7px; } .intro-hud { padding-block: 12px; } }
+@media (max-width: 420px) { .speech { font-size: 10px; padding: 9px 10px; } }
