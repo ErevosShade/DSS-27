@@ -61,7 +61,7 @@ export default function SecretSignature() {
           backgroundColor: "rgba(12, 12, 12, 0.74)",
           backdropFilter: "blur(16px)",
           backgroundImage:
-            "radial-gradient(circle at 90% 10%, rgba(224, 73, 42, 0.18), transparent 45%), radial-gradient(circle at 10% 90%, rgba(56, 102, 255, 0.14), transparent 50%), radial-gradient(rgba(242, 242, 240, 0.08) 1px, transparent 1px)",
+            "radial-gradient(circle at 90% 10%, rgba(197, 255, 65, 0.18), transparent 45%), radial-gradient(circle at 10% 90%, rgba(197, 255, 65, 0.14), transparent 50%), radial-gradient(rgba(242, 242, 240, 0.08) 1px, transparent 1px)",
           backgroundSize: "100% 100%, 100% 100%, 16px 16px",
           color: "var(--ink, #f2f2f0)",
           border: "1px solid var(--line, #33332a)",
@@ -91,7 +91,7 @@ export default function SecretSignature() {
               color: "var(--muted, #aeaea8)",
             }}
           >
-            <span style={{ width: 6, height: 6, background: "#e0492a", flex: "none" }} />
+            <span style={{ width: 6, height: 6, background: "#b4f82c", flex: "none" }} />
             <span>DSS&apos;27 // CREDITS</span>
           </div>
           <div style={{ borderLeft: "1px solid var(--line, #33332a)", display: "flex" }}>
@@ -99,7 +99,7 @@ export default function SecretSignature() {
               as="button"
               aria-label="Close developer signature"
               onClick={() => setOpen(false)}
-              fill="#e0492a"
+              fill="#b4f82c"
               hoverText="#fff"
               style={{
                 width: 42,
@@ -121,7 +121,7 @@ export default function SecretSignature() {
         <div style={{ padding: "28px 22px 24px" }}>
           <div
             style={{
-              fontFamily: '"Pixelify Sans", sans-serif',
+              fontFamily: '"Mesra Pixel", sans-serif',
               fontSize: 32,
               lineHeight: 1.05,
               letterSpacing: "0.01em",
@@ -133,7 +133,7 @@ export default function SecretSignature() {
           <p
             style={{
               margin: "0 0 22px",
-              fontFamily: '"Instrument Sans", sans-serif',
+              fontFamily: 'Geist, sans-serif',
               fontSize: 14,
               lineHeight: 1.55,
               color: "var(--muted, #aeaea8)",
@@ -147,7 +147,7 @@ export default function SecretSignature() {
               padding: "14px 16px",
               border: "1px solid var(--line, #33332a)",
               background: "rgba(242, 242, 240, 0.03)",
-              fontFamily: '"Instrument Sans", sans-serif',
+              fontFamily: 'Geist, sans-serif',
               fontSize: 15,
               fontWeight: 500,
               lineHeight: 1.5,

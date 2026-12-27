@@ -1,94 +1,45 @@
-import PixelHover from "@/components/effects/PixelHover";
-import PixelPaint from "@/components/effects/PixelPaint";
-import { PixelArrow } from "@/components/icons/Icons";
+import { ReplayIntro } from "./Preloader";
+import Link from "next/link";
+import { Pixel } from "@/components/icons/Pixel";
 import { FOOTER } from "@/content/site";
-
-const PAGES = FOOTER.pages;
-const RESOURCES = FOOTER.resources;
-
-function FootLink({ label, href }: { label: string; href: string }) {
-  return (
-    <>
-      <PixelHover as="a" href={href} className="ft-link" fill="#e0492a" hoverText="#fff">
-        {label}
-      </PixelHover>
-      <div className="ft-hline" />
-    </>
-  );
-}
+import { Brand } from "./Nav";
 
 export default function Footer() {
   return (
-    <footer className="ft" id="contact">
-      <div className="ft-wordmark">
-        <PixelPaint
-          paint="#0c0c0c"
-          lines="#33332a"
-          linesOpacity={20}
-          colors={["#3b5bd9", "#d8ff00", "#f5c518", "#e0492a"]}
-          cellSize={24}
-          brush={2}
-          growth={1}
-          trail={0.995}
-          seed={3}
-          resetWhenHidden
-          textSelector=".ft-word"
-        />
-        <p className="ft-word">{FOOTER.wordmark}</p>
-      </div>
-      <div className="ft-hline" />
-      <div className="ft-main">
-        <div className="ft-brand">
-          <div className="ft-tagline">
-            <p>{FOOTER.tagline}</p>
+    <footer className="footer" id="contact">
+      <div className="wrap">
+        <div className="foot-main">
+          <div>
+            <Brand />
+            <p>Data Science Summit 2027<br />Organized by the Society for Data Science<br />{FOOTER.address}</p>
           </div>
-          <div className="ft-hline" />
-          <div className="ft-contact">
-            <div className="ft-contact-cell">
-              <span className="ft-label">Email</span>
-              <p className="ft-body">
-                <a href={`mailto:${FOOTER.email}`} className="ft-mail" target="_blank" rel="noreferrer">
-                  {FOOTER.email}
-                </a>
-              </p>
-            </div>
-            <div className="ft-vline" />
-            <div className="ft-contact-cell">
-              <span className="ft-label">Address</span>
-              <p className="ft-body">{FOOTER.address}</p>
-            </div>
-          </div>
-        </div>
-        <div className="ft-vline" />
-        <div className="ft-nav">
-          <nav aria-label="Footer" className="ft-col ft-col-pages">
-            {PAGES.map(({ label, href }) => (
-              <FootLink key={label} label={label} href={href} />
-            ))}
+          <nav aria-label="Footer">
+            <h2 className="micro">Summit</h2>
+            <Link href="/#about">About DSS</Link>
+            <Link href="/events">Events</Link>
+            <Link href="/events#schedule">Schedule</Link>
+            <Link href="/voices">Voices</Link>
           </nav>
-          <div className="ft-col">
-            {RESOURCES.map(({ label, href }) => (
-              <FootLink key={label} label={label} href={href} />
+          <nav aria-label="Resources">
+            <h2 className="micro">Resources</h2>
+            <Link id="past-competitions" href="/events#past-competitions">Past competitions</Link>
+            <Link href="/#faqs">FAQs</Link>
+            <Link href="/contact">Contact</Link>
+            <Link href="/contact#partnerships">Partner with DSS</Link>
+            <ReplayIntro />
+          </nav>
+          <div>
+            <h2 className="micro">Connect</h2>
+            <a href={FOOTER.contact.href}>{FOOTER.email}</a>
+            {FOOTER.socials.map(({ href, label }) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer">{label} <Pixel name="arrow" size={13} /></a>
             ))}
-            <PixelHover as="a" href={FOOTER.contact.href} className="ft-link ft-link-contact" fill="#e0492a" hoverText="#fff" after={<PixelArrow color="#e0492a" className="ft-arrow" />}>
-              {FOOTER.contact.label}
-            </PixelHover>
-            <div className="ft-hline" />
           </div>
         </div>
-      </div>
-      <div className="ft-bottom">
-        <p>{FOOTER.copyright}</p>
-        <p>
-          {FOOTER.socials.map((s, i) => (
-            <span key={s.label}>
-              {i > 0 && " · "}
-              <a href={s.href} className="ft-mail" target="_blank" rel="noreferrer">
-                {s.label}
-              </a>
-            </span>
-          ))}
-        </p>
+        <div className="foot-end micro">
+          <span>{FOOTER.copyright}</span>
+          <a href="#top">Back to top <Pixel name="right" size={16} /></a>
+        </div>
       </div>
     </footer>
   );

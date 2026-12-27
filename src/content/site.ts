@@ -6,33 +6,33 @@ export const SITE = {
   org: "Society for Data Science (SDS), BIT Mesra",
   title: "Data Science Summit '27 — SDS, BIT Mesra",
   description:
-    "AI-Generated Possibilities — Jan 22–24, 2027 at BIT Mesra. Flagship 24-hour hackathon Hack & Forge, Coder's Cup, Render Replicas, Feature Selection Relay, and keynote talks by SDS, BIT Mesra.",
+    "January 22–24, 2027 at BIT Mesra, Ranchi. Data Science Summit is the flagship event of the Society for Data Science. Explore five events, the three-day schedule and registration.",
 };
 
 /* ---------- Nav ---------- */
 export const NAV = {
-  about: { label: "Home", href: "/" },
+  about: { label: "About", href: "/#about" },
   events: { label: "Events", href: "/events" },
-  passes: { label: "Voices", href: "/#testimonials" },
+  voices: { label: "Voices", href: "/voices" },
   faqs: { label: "FAQs", href: "/#faqs" },
-  register: { label: "Contact", href: "/contact" },
+  contact: { label: "Contact", href: "/contact" },
 };
 
 /* ---------- Loader + hero ---------- */
 export const LOADER_LABEL = "LOADING DATASETS";
 
 export const HERO = {
-  kicker: "SDS · BIT Mesra presents",
-  headline: "DATA SCIENCE SUMMIT 2027.",
+  kicker: "The flagship event of the Society for Data Science",
+  headline: "Data Science Summit 2027",
   intro: "Three days of talks, workshops and competitions on data, machine learning and AI — hosted by SDS, BIT Mesra.",
-  primary: { label: "Register Now", href: "#pricing" },
-  secondary: { label: "View Events", href: "#events" },
+  primary: { label: "Register", href: "/events" },
+  secondary: { label: "Explore Events", href: "#events" },
 };
 
 /* First screen: the word is a window onto the live notebook below. */
 export const REVEAL = {
   word: SITE.short,
-  date: "Feb 12–14, 2027 · BIT Mesra, Ranchi", // PLACEHOLDER dates
+  date: "Jan 22–24, 2027 · BIT Mesra, Ranchi",
   cue: "Scroll to enter",
 };
 
@@ -41,7 +41,8 @@ export const HERO_NOTEBOOK = {
   columns: ["DAY", "TRACK", "EVENT", "SEATS", "STAGE"],
   scenes: [
     { prompt: "df = load('dss27_bit_mesra.csv')", done: "3 DAYS · 1,000+ BUILDERS" },
-    { prompt: "summit.fit(tracks=['GenAI', 'ML', 'Data'])", done: "READY · APR 2027" },
+    { prompt: "summit.fit(tracks=['GenAI', 'ML', 'Data'])", done: "READY · JAN 2027" },
+    { prompt: "clusters = model.fit_predict(dataset)", done: "3 CLUSTERS" },
   ],
 };
 
@@ -52,8 +53,14 @@ export const STATEMENT = {
   infinite: "Infinite",
   last: "Insight",
   about:
-    "Organised by the Society for Data Science, BIT Mesra. Students, researchers and industry experts come together to learn, compete and build with data.",
+    "Data Science Summit is the flagship event of the Society for Data Science, BIT Mesra. Students, researchers and industry experts come together to learn, compete and build with data.",
   aboutStrong: "See you in 2027.",
+};
+
+export const SOCIETY = {
+  name: "Society for Data Science",
+  intro: "Founded in 2019, SDS is BIT Mesra’s student community for data science, machine learning and AI.",
+  body: "We run bootcamps, workshops and webinars on data analysis, visualization and machine learning. At DSS, our flagship summit, we bring students, researchers and industry practitioners together on campus.",
 };
 
 /* Partner strip — DSS'27 sponsorship tiers plus previous edition sponsors. */
@@ -62,33 +69,33 @@ export const PARTNERS = {
   caption: "ORGANISATIONS BACKING DSS · PREVIOUS PARTNERS & DSS '27 SLOTS",
   previousLabel: "PREVIOUS SPONSORS",
   slots: [
-    { tier: "TITLE SPONSOR", status: "REVEALED SOON", dot: "#e0492a" },
-    { tier: "DIAMOND SPONSOR", status: "REVEALED SOON", dot: "#3b5bd9" },
-    { tier: "GOLD SPONSOR", status: "REVEALED SOON", dot: "#f5c518" },
-    { tier: "SILVER SPONSOR", status: "REVEALED SOON", dot: "#d8ff00" },
+    { tier: "TITLE SPONSOR", status: "REVEALED SOON", dot: "#b4f82c" },
+    { tier: "DIAMOND SPONSOR", status: "REVEALED SOON", dot: "#c5ff41" },
+    { tier: "GOLD SPONSOR", status: "REVEALED SOON", dot: "#dee6d4" },
+    { tier: "SILVER SPONSOR", status: "REVEALED SOON", dot: "#b3bf9a" },
     { tier: "TECH PARTNER", status: "COMING SOON", dot: "#aeaea8" },
   ],
   previous: [
-    { tier: "PAST TITLE", status: "ADROSONIC", dot: "#e0492a" },
-    { tier: "PAST TITLE", status: "AIMERZ.ai", dot: "#3b5bd9", domain: "aimerz.ai" },
-    { tier: "PAST PARTNER", status: "VMWARE", dot: "#f5c518", domain: "vmware.com" },
-    { tier: "PAST PARTNER", status: "JETBRAINS", dot: "#d8ff00", domain: "jetbrains.com" },
-    { tier: "CODING PARTNER", status: "GEEKSFORGEEKS", dot: "#f5c518", domain: "geeksforgeeks.org" },
-    { tier: "PLATFORM", status: "UNSTOP", dot: "#3b5bd9", domain: "unstop.com" },
-    { tier: "ED-TECH", status: "CODING NINJAS", dot: "#e0492a", domain: "codingninjas.com" },
+    { tier: "PAST TITLE", status: "ADROSONIC", dot: "#b4f82c" },
+    { tier: "PAST TITLE", status: "AIMERZ.ai", dot: "#c5ff41", domain: "aimerz.ai" },
+    { tier: "PAST PARTNER", status: "VMWARE", dot: "#dee6d4", domain: "vmware.com" },
+    { tier: "PAST PARTNER", status: "JETBRAINS", dot: "#b3bf9a", domain: "jetbrains.com" },
+    { tier: "CODING PARTNER", status: "GEEKSFORGEEKS", dot: "#dee6d4", domain: "geeksforgeeks.org" },
+    { tier: "PLATFORM", status: "UNSTOP", dot: "#c5ff41", domain: "unstop.com" },
+    { tier: "ED-TECH", status: "CODING NINJAS", dot: "#b4f82c", domain: "codingninjas.com" },
     { tier: "PRODUCT", status: "BALSAMIQ", dot: "#aeaea8", domain: "balsamiq.com" },
-    { tier: "PRODUCT", status: "TASKADE", dot: "#d8ff00", domain: "taskade.com" },
-    { tier: "SPONSOR", status: "PHOENIX GLOBAL", dot: "#f5c518", domain: "phoenixglobal.in" },
-    { tier: "SPONSOR", status: "FLOXUS", dot: "#3b5bd9", domain: "floxus.co" },
+    { tier: "PRODUCT", status: "TASKADE", dot: "#b3bf9a", domain: "taskade.com" },
+    { tier: "SPONSOR", status: "PHOENIX GLOBAL", dot: "#dee6d4", domain: "phoenixglobal.in" },
+    { tier: "SPONSOR", status: "FLOXUS", dot: "#c5ff41", domain: "floxus.co" },
     { tier: "SPONSOR", status: "FOXMULA", dot: "#aeaea8", domain: "foxmula.com" },
-    { tier: "CERT PARTNER", status: "GIVE MY CERTIFICATE", dot: "#d8ff00", domain: "givemycertificate.com" },
-    { tier: "AI PARTNER", status: "TMLC", dot: "#e0492a" },
-    { tier: "SPONSOR", status: "MINDYOURLOGIC", dot: "#f5c518", domain: "mindyourlogic.com" },
-    { tier: "SPONSOR", status: "FOREIGNADMITS", dot: "#3b5bd9", domain: "foreignadmits.com" },
-    { tier: "DATA PARTNER", status: "DPHI", dot: "#d8ff00", domain: "dphi.tech" },
+    { tier: "CERT PARTNER", status: "GIVE MY CERTIFICATE", dot: "#b3bf9a", domain: "givemycertificate.com" },
+    { tier: "AI PARTNER", status: "TMLC", dot: "#b4f82c" },
+    { tier: "SPONSOR", status: "MINDYOURLOGIC", dot: "#dee6d4", domain: "mindyourlogic.com" },
+    { tier: "SPONSOR", status: "FOREIGNADMITS", dot: "#c5ff41", domain: "foreignadmits.com" },
+    { tier: "DATA PARTNER", status: "DPHI", dot: "#b3bf9a", domain: "dphi.tech" },
     { tier: "SPONSOR", status: "CODE WARRIORS", dot: "#aeaea8", domain: "codewarriors.in" },
-    { tier: "SPONSOR", status: "DEVS DUNGEON", dot: "#e0492a" },
-    { tier: "SPONSOR", status: "INMOVIDU", dot: "#f5c518" },
+    { tier: "SPONSOR", status: "DEVS DUNGEON", dot: "#b4f82c" },
+    { tier: "SPONSOR", status: "INMOVIDU", dot: "#dee6d4" },
     { tier: "MEDIA PARTNER", status: "NERD FOR TECH", dot: "#aeaea8" },
   ],
 };
@@ -158,7 +165,7 @@ export const STEPS = [
 export const TOOLS = {
   line1: ["BUILT ON THE ", "TOOLS", ""],
   line2: ["YOU ", "KNOW", "."],
-  sub: "Challenges and open-source builds spanning Linear Algebra, Probability, ML, Deep Learning, AI prompting, and competitive programming.",
+  sub: "The challenges cover linear algebra, probability, machine learning, deep learning, AI prompting and competitive programming. Try the summit notebook or explore the interactive tool network.",
 };
 
 /* ---------- Past Competitions (uses the Passes card layout & design language) ---------- */
