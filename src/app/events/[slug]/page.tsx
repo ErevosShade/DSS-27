@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import EventDetailClient from "@/components/pages/EventDetailClient";
 import { getEventBySlug, getEvents } from "@/lib/data/events";
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const events = await getEvents();
   return events.map((e) => ({ slug: e.id }));
