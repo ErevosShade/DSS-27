@@ -17,24 +17,10 @@
   z-index: 5;
 }
 
-.ft-hline {
-  width: 100%;
-  height: 1px;
-  flex: none;
-  background: var(--line);
-}
-
-.ft-vline {
-  width: 1px;
-  align-self: stretch;
-  flex: none;
-  background: var(--line);
-}
-
 .ft-wordmark {
   position: relative;
   display: flex;
-  padding: 36px 32px;
+  padding: 0 clamp(16px, 4vw, 70px);
   background: var(--ink);
   overflow: clip;
   container-type: inline-size;
@@ -49,7 +35,7 @@
   /* Sized so the wordmark spans the full width, like the template's fit-to-width text.
      Re-measure if FOOTER.wordmark changes. */
   font-size: 30.6cqw;
-  line-height: 1.2;
+  line-height: 1.06;
   text-align: center;
   white-space: pre;
   color: var(--bg);
@@ -72,221 +58,52 @@
 }
 
 .ft-main {
-  position: relative;
-  display: flex;
-  height: 304px;
-  box-shadow: inset 0 -1px 0 var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: clamp(32px, 4vw, 66px) clamp(20px, 3vw, 48px);
+  gap: 32px;
 }
-
-.ft-brand {
-  flex: 1 0 0;
-  width: 1px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding-top: 44px;
-}
-
 .ft-tagline {
-  flex: 1 0 0;
-  padding: 0 32px;
+  max-width: 21ch;
+  font: 600 clamp(25px, 2.6vw, 44px)/1.08 "Instrument Sans", sans-serif;
+  letter-spacing: -.035em;
+  padding-bottom: 24px;
 }
-
-.ft-tagline p {
-  font-family: "Instrument Sans", sans-serif;
-  font-weight: 500;
-  font-size: 32px;
-  line-height: 1.02;
-  color: var(--ink);
-}
-
-.ft-contact {
-  display: flex;
-  height: 121px;
-  flex: none;
-}
-
-.ft-contact-cell {
-  flex: 1 0 0;
-  width: 1px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 0 32px;
-}
-
-.ft-label,
-.ft-bottom p {
-  font-family: var(--mono);
-  font-size: 11px;
-  line-height: 1.3;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.ft-address, .ft-mail, .ft-bottom {
+  font: 500 12px/1.55 var(--mono);
   color: var(--muted);
-  white-space: pre;
 }
-
-.ft-body {
-  font-family: "Instrument Sans", sans-serif;
-  font-weight: 500;
-  font-size: 15.04px;
-  line-height: 1.28;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  white-space: pre;
-}
-
-.ft-mail {
-  color: var(--ink);
-  text-decoration: none;
-  transition: color 0.16s cubic-bezier(0.42, 0, 0.58, 1);
-}
-
-.ft-mail:hover {
-  color: #ed5637;
-}
-
+.ft-mail { color: var(--ink); text-decoration: none; }
+.ft-mail:hover { color: var(--orange); }
+.ft-address { padding-top: 5px; }
 .ft-nav {
-  flex: 1 0 0;
-  width: 1px;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-template-rows: repeat(3, auto);
+  column-gap: clamp(16px, 3vw, 48px);
 }
-
-.ft-col {
-  flex: 1 0 0;
-  width: 1px;
-  display: flex;
-  flex-direction: column;
-}
-
-.ft-col-pages {
-  position: relative;
-}
-
-.ft-col-pages::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-right: 1px solid var(--line);
-  pointer-events: none;
-  z-index: 4;
-}
-
 .ft-link {
-  height: 60px;
-  flex: none;
-  padding: 0 32px;
-  background: var(--bg);
+  height: 52px;
+  padding-inline: 8px;
+  font: 500 14px var(--mono);
   color: var(--ink);
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.2;
-  text-decoration: none;
+  border-bottom: 1px solid var(--line);
 }
-
-.ft-link-contact {
-  color: #ed5637;
-}
-
-.ft-arrow {
-  margin-left: auto;
-}
-
+.ft-arrow { margin-left: auto; }
 .ft-bottom {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
-  padding: 16px 32px 32px;
+  align-items: center;
+  gap: 12px;
+  padding: 22px clamp(20px, 3vw, 48px);
 }
-
-@media (max-width: 960px) {
-  .ft-wordmark {
-    padding: 24px 20px;
-  }
-
-  .ft-word {
-    font-size: 27cqw;
-  }
-
-  .ft-main {
-    flex-direction: column;
-    height: auto;
-  }
-
-  .ft-brand {
-    width: 100%;
-    flex: none;
-    padding-top: 28px;
-  }
-
-  .ft-tagline {
-    padding: 0 20px 24px;
-  }
-
-  .ft-tagline p {
-    font-size: clamp(22px, 6vw, 32px);
-  }
-
-  .ft-contact {
-    flex-direction: row;
-    height: auto;
-  }
-
-  .ft-contact-cell {
-    flex: 1 0 0;
-    width: 1px;
-    min-width: 0;
-    padding: 18px 14px;
-  }
-
-  .ft-main > .ft-vline {
-    width: 100%;
-    height: 1px;
-  }
-
-  .ft-contact > .ft-vline {
-    width: 1px;
-    height: auto;
-    align-self: stretch;
-  }
-
-  .ft-body {
-    font-size: 13px;
-    overflow-wrap: anywhere;
-  }
-
-  .ft-nav {
-    width: 100%;
-    flex: none;
-    flex-direction: row;
-  }
-
-  .ft-col {
-    flex: 1 0 0;
-    width: 1px;
-    min-width: 0;
-  }
-
-  .ft-col-pages::after {
-    display: block;
-  }
-
-  .ft-link {
-    padding: 0 20px;
-  }
-
-  .ft-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 16px 20px 24px;
-  }
-
-  .ft-bottom p,
-  .ft-body {
-    white-space: normal;
-  }
+.ft-bottom, .ft-bottom .ft-mail { font-size: 11px; }
+@media (max-width: 760px) {
+  .ft-main { grid-template-columns: 1fr; gap: 20px; }
+  .ft-link { padding-inline: 2px; font-size: 13px; height: 46px; }
+  .ft-wordmark { padding-block: 12px; }
+  .ft-bottom { flex-direction: column-reverse; align-items: start; }
 }

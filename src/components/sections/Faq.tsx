@@ -1,66 +1,36 @@
 "use client";
 
-import { useRef, useState } from "react";
-import PixelHover from "@/components/effects/PixelHover";
+import { useState } from "react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { FAQS, FAQ_TITLE } from "@/content/site";
 
-const QA = FAQS;
-
-function FaqItem({ q, a }: { q: string; a: string }) {
-  const [open, setOpen] = useState(false);
-  const [h, setH] = useState(1);
-  const inner = useRef<HTMLParagraphElement>(null);
-  const toggle = () => {
-    setH(open ? 1 : (inner.current?.offsetHeight ?? 0) + 16);
-    setOpen(!open);
-  };
-  return (
-    <div
-      className={`faq-item ${open ? "is-open" : ""}`}
-      role="button"
-      tabIndex={0}
-      aria-expanded={open}
-      onClick={toggle}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          toggle();
-        }
-      }}
-    >
-      <PixelHover
-        as="div"
-        className="faq-head"
-        fill="#e0492a"
-        hoverText="#fff"
-        after={
-          <span className="faq-icon" style={{ transform: open ? "rotate(45deg)" : "none" }}>
-            <span className="faq-bar-h" />
-            <span className="faq-bar-v" />
-          </span>
-        }
-      >
-        <h3 className="faq-q">{q}</h3>
-      </PixelHover>
-      <div className="faq-answer" aria-hidden={!open} style={{ height: h, paddingTop: open ? 16 : 0 }}>
-        <p ref={inner} className="faq-answer-text">
-          {a}
-        </p>
-      </div>
-    </div>
-  );
-}
-
 export default function Faq() {
+  const [active, setActive] = useState<number | null>(null);
   return (
-    <section className="faq" id="faqs">
+    <section className="faq" id="faqs" aria-labelledby="faq-title">
       <header className="faq-intro">
-        <h2 className="faq-title">{FAQ_TITLE}</h2>
+        <h2 id="faq-title">{FAQ_TITLE}</h2>
+        <a href="/contact">Ask the team <ArrowUpRight size={16} aria-hidden="true" /></a>
       </header>
       <div className="faq-questions">
-        {QA.map(([q, a]) => (
-          <FaqItem key={q} q={q} a={a} />
-        ))}
+        {FAQS.map(([question, answer], index) => {
+          const open = index === active;
+          return (
+            <div key={question} className="faq-item">
+              <h3>
+                <button type="button" aria-expanded={open} aria-controls={`answer-${index}`}
+                  onClick={() => setActive(open ? null : index)}>
+                  <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  {question}
+                  <Plus size={20} aria-hidden="true" />
+                </button>
+              </h3>
+              <div className="faq-answer" id={`answer-${index}`} aria-hidden={!open}>
+                <div><p>{answer}</p></div>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );
