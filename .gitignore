@@ -16,3 +16,7 @@ dist
 !.env.example
 
 .agents
+
+
+.impeccable
+/design-handoff
