@@ -1,0 +1,193 @@
+.directory {
+  --gutter: clamp(16px, 3vw, 50px);
+  border-inline: 1px solid var(--line);
+  padding-top: 60px;
+  font-family: "Instrument Sans", sans-serif;
+}
+.directory-hero {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(40px, 4.2vw, 74px) var(--gutter);
+  background: radial-gradient(#33332a 1px, transparent 1px) 0 0 / 16px 16px;
+}
+.directory-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 32%;
+  z-index: -1;
+  background: url("/images/bit-mesra-hero.png") center 26% / cover;
+  mask-image: linear-gradient(90deg, transparent, #0002 22%, black 68%);
+}
+.directory-hero p, .directory-hero a, .directory-filters button, .directory-art span,
+.directory-copy dt, .directory-copy dd, .directory-archive span {
+  font: 500 clamp(11px, .94vw, 14px)/1.4 var(--mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.directory-hero p { margin: 0; color: var(--ink); }
+.directory-hero p::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  background: var(--orange);
+}
+.directory-hero h1 {
+  font: 700 6.1vw/1 "Pixelify Sans", monospace;
+  letter-spacing: -.05em;
+  margin: 18px 0 24px;
+}
+.directory-hero h1 span { color: #ff6844; }
+.directory-hero a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--orange);
+  color: var(--ink);
+  text-decoration: none;
+}
+.directory-hero a:hover { color: #ff6844; }
+.directory-filters {
+  display: flex;
+  gap: clamp(18px, 3.5vw, 60px);
+  padding-inline: var(--gutter);
+  border-block: 1px solid var(--line);
+}
+.directory-filters button {
+  padding: 19px 0;
+  color: var(--muted);
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+}
+.directory-filters button span { margin-left: 5px; color: var(--muted); }
+.directory-filters button:hover, .directory-filters button[aria-pressed=true] { color: var(--ink); }
+.directory-filters button[aria-pressed=true] { border-color: var(--orange); }
+.directory-filters button[aria-pressed=true] span { color: #ff6844; }
+.directory-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 32px);
+  padding: var(--gutter);
+}
+.directory-card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  background: #121211;
+  border: 1px solid var(--line);
+  text-decoration: none;
+  min-width: 0;
+}
+.directory-card:nth-child(4), .directory-card:nth-child(5) { grid-column: span 3; }
+.directory-card:is(:hover,:focus-visible) {
+  border-color: var(--accent);
+  box-shadow: 4px 4px var(--accent);
+}
+.directory-art { position: relative; overflow: hidden; }
+.event-art { display: block; width: 100%; height: auto; }
+.directory-art span {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  color: #fff;
+  background: #0c0c0ce6;
+  font-size: 10px;
+  padding: 5px 8px;
+}
+.directory-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 1.7vw, 30px);
+}
+.directory-copy h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: clamp(23px, 2.25vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+.directory-copy svg { flex: none; color: var(--accent); }
+.directory-copy p {
+  color: #c0c0b9;
+  font-size: clamp(15px, 1.15vw, 19px);
+  line-height: 1.42;
+  margin: 14px 0 24px;
+}
+.directory-copy dl {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: auto 0 0;
+  padding-top: 15px;
+  border-top: 1px dashed #42423b;
+}
+.directory-copy dt { font-size: 10px; color: var(--muted); }
+.directory-copy dd { margin: 4px 0 0; letter-spacing: 0; }
+.directory-copy dl div:last-child { text-align: right; }
+.directory-archive {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 28px 3vw;
+  border: 1px solid var(--line);
+  border-top: 0;
+  color: var(--ink);
+  font: 500 22px/1.2 "Instrument Sans", sans-serif;
+  text-decoration: none;
+}
+.directory-archive span { color: var(--muted); }
+.directory-archive svg { margin-left: auto; flex: none; }
+.directory-archive:hover, .etm-title a:hover { color: #ff6844; }
+#schedule { scroll-margin-top: 80px; }
+.etm-title a { text-decoration: none; color: inherit; }
+.etm-track { color: var(--muted); }
+.etm-tabs button { cursor: pointer; }
+.etm-tabs button[aria-pressed=true] { color: var(--bg); background: var(--ink); }
+.evd-hero .evd-lead { font: 500 clamp(16px,1.35vw,22px)/1.45 "Instrument Sans", sans-serif; }
+.evd-hero .evd-title { overflow-wrap: anywhere; }
+.evd-hero .evd-status-chip { color: var(--ink); }
+.evd-hero .evp-spec-label { color: #c9c9c5; }
+.evd-left { gap: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .directory-card, .event-emblem, .directory-copy svg { transition: transform .28s ease, box-shadow .28s ease; }
+  .directory-card:is(:hover,:focus-visible) .event-emblem { transform: translateY(-3px); }
+  .directory-card:is(:hover,:focus-visible) .directory-copy svg { transform: translate(2px,-2px); }
+  .directory-grid, .etm-rows { animation: directory-enter .24s ease-out; }
+}
+@keyframes directory-enter { from { opacity: .4; transform: translateY(6px); } }
+@media (max-width: 960px) {
+  .directory-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .directory-grid .directory-card { grid-column: span 1; }
+  .directory-hero h1 { font-size: 6.6vw; }
+  .directory-hero::before { inset-inline-start: 40%; }
+  .evd-left { max-width: 580px; width: 100%; margin: auto; }
+}
+@media (max-width: 660px) {
+  .directory-hero { padding-block: 36px; }
+  .directory-hero::before {
+    inset: 0;
+    mask-image: linear-gradient(90deg, #0001, #0004 60%, #0009);
+  }
+  .directory-hero h1 { font-size: 10vw; }
+  .directory-hero p { font-size: 10px; }
+  .directory-grid { grid-template-columns: 1fr; gap: 24px; }
+  .directory-filters { justify-content: space-between; padding-inline: 10px; gap: 4px; }
+  .directory-filters button { font-size: clamp(10px, 2.65vw, 13px); letter-spacing: 0; }
+  .directory-filters button span { display: none; }
+  .directory-archive { font-size: 17px; padding-inline: 16px; }
+  .evd-hero-badges { flex-wrap: wrap; gap: 6px; }
+  .evd-hero .evd-title { font-size: clamp(28px,8.4vw,46px); }
+  .etm-head { padding-inline: 16px; }
+  .etm-row { grid-template-columns: 52px 1fr; gap: 8px; padding-inline: 16px; }
+  .etm-title { line-height: 1.4; }
+  .etm-tabs { gap: 4px; }
+  .etm-tabs button { padding-inline: 10px; }
+}

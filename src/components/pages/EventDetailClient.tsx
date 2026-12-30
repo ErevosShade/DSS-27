@@ -7,7 +7,7 @@ import SmoothScroll from "@/components/layout/SmoothScroll";
 import PixelHover from "@/components/effects/PixelHover";
 import { WordsAppear } from "@/components/effects/Reveal";
 import LinesAppear from "@/components/effects/LinesAppear";
-import SpotlightCard from "@/components/ui/SpotlightCard";
+import EventArt from "@/components/ui/EventArt";
 import type { EventDossier } from "@/lib/data/types";
 
 export default function EventDetailClient({ event }: { event: EventDossier }) {
@@ -39,7 +39,7 @@ export default function EventDetailClient({ event }: { event: EventDossier }) {
                   {event.num} {"//"} {event.tag}
                 </span>
               </span>
-              <span className="evd-status-chip" style={{ color: event.accent }}>
+              <span className="evd-status-chip">
                 {event.status}
               </span>
             </div>
@@ -60,108 +60,86 @@ export default function EventDetailClient({ event }: { event: EventDossier }) {
           </dl>
         </section>
 
-        <section className="evd-shell">
-          <div className="evd-left">
-            <SpotlightCard
-              theme="dark"
-              spotlightColor={event.accent}
-              intensity={0.18}
-              spotlightSize={300}
-              softness={0.74}
-              shape="circle"
-              borderGlow={0.85}
-              proximity={80}
-              smoothing={0.28}
-              grain={0.14}
-              flare
-              className="evd-poster-card"
-            >
-              <img
-                src="/images/event-poster-placeholder.jpg"
-                alt={`${event.title} poster`}
-                className="evd-poster-img"
-              />
-              <div className="evd-poster-vignette" aria-hidden="true" />
-              <div className="evd-poster-caption">
-                <span>{event.panelLabel}</span>
-                <span style={{ color: event.accent }}>{event.category}</span>
-              </div>
-            </SpotlightCard>
-          </div>
-
-          <div className="cp-form-wrap evd-form-col">
-            <form className="cp-console" onSubmit={handleRegister}>
-              <div className="evp-panel-bar">
-                <span>REGISTER // {event.id.toUpperCase()}</span>
-                <span className="evp-panel-status">
-                  <span
-                    className="sub-filter-sq"
-                    style={{ background: submitted ? "#3b5bd9" : "#d8ff00" }}
-                    aria-hidden="true"
-                  />
-                  <span>{submitted ? "RECORDED (PREVIEW)" : "OPEN"}</span>
-                </span>
-              </div>
-
-              <label className="cp-field">
-                <span className="cp-field-label">01 // PARTICIPANT / LEAD NAME</span>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Enter your full name"
-                  className="cp-input"
-                />
-              </label>
-
-              <label className="cp-field">
-                <span className="cp-field-label">02 // EMAIL ADDRESS</span>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@domain.com"
-                  className="cp-input"
-                />
-              </label>
-
-              <label className="cp-field">
-                <span className="cp-field-label">03 // TEAM NAME (IF APPLICABLE)</span>
-                <input
-                  type="text"
-                  value={team}
-                  onChange={(e) => setTeam(e.target.value)}
-                  placeholder="Solo or team name"
-                  className="cp-input"
-                />
-              </label>
-
-              <label className="cp-field">
-                <span className="cp-field-label">04 // INSTITUTE / ORGANIZATION</span>
-                <input
-                  type="text"
-                  required
-                  value={college}
-                  onChange={(e) => setCollege(e.target.value)}
-                  placeholder="BIT Mesra"
-                  className="cp-input"
-                />
-              </label>
-
-              <button type="submit" className="cp-submit">
-                {submitted ? "REGISTRATION RECORDED ✓" : `REGISTER FOR ${event.title.toUpperCase()} →`}
-              </button>
-
-              {submitted && (
-                <div className="cp-status-msg">
-                  Preview registration captured for {name} ({email}). Backend submission will be wired here.
+        {event.category !== "LEGACY" && (
+          <section className="evd-shell">
+            <div className="evd-left">
+              <EventArt id={event.id} />
+              <span className="evd-poster-caption">{event.panelLabel}</span>
+            </div>
+            <div className="cp-form-wrap evd-form-col">
+              <form className="cp-console" onSubmit={handleRegister}>
+                <div className="evp-panel-bar">
+                  <span>REGISTER // {event.id.toUpperCase()}</span>
+                  <span className="evp-panel-status">
+                    <span
+                      className="sub-filter-sq"
+                      style={{ background: submitted ? "#3b5bd9" : "#d8ff00" }}
+                      aria-hidden="true"
+                    />
+                    <span>{submitted ? "RECORDED (PREVIEW)" : "OPEN"}</span>
+                  </span>
                 </div>
-              )}
-            </form>
-          </div>
-        </section>
+
+                <label className="cp-field">
+                  <span className="cp-field-label">01 // PARTICIPANT / LEAD NAME</span>
+                  <input
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Enter your full name"
+                    className="cp-input"
+                  />
+                </label>
+
+                <label className="cp-field">
+                  <span className="cp-field-label">02 // EMAIL ADDRESS</span>
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@domain.com"
+                    className="cp-input"
+                  />
+                </label>
+
+                <label className="cp-field">
+                  <span className="cp-field-label">03 // TEAM NAME (IF APPLICABLE)</span>
+                  <input
+                    type="text"
+                    value={team}
+                    onChange={(e) => setTeam(e.target.value)}
+                    placeholder="Solo or team name"
+                    className="cp-input"
+                  />
+                </label>
+
+                <label className="cp-field">
+                  <span className="cp-field-label">04 // INSTITUTE / ORGANIZATION</span>
+                  <input
+                    type="text"
+                    required
+                    value={college}
+                    onChange={(e) => setCollege(e.target.value)}
+                    placeholder="BIT Mesra"
+                    className="cp-input"
+                  />
+                </label>
+
+                <button type="submit" className="cp-submit">
+                  {submitted ? "REGISTRATION RECORDED ✓" : `REGISTER FOR ${event.title.toUpperCase()} →`}
+                </button>
+
+                {submitted && (
+                  <div className="cp-status-msg">
+                    Preview registration captured for {name} ({email}). Backend submission will be wired here.
+                  </div>
+                )}
+              </form>
+            </div>
+          </section>
+        )}
 
         <Footer />
       </main>
