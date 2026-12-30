@@ -5,8 +5,7 @@ import { DrawLine, WordsAppear } from "@/components/effects/Reveal";
 import ScrollProgressBar from "@/components/effects/ScrollProgressBar";
 import { PixelHub, PixelRocket, PixelTarget } from "@/components/icons/StepIcons";
 import { useScrollTarget, type ScrollTarget } from "@/lib/scrollTarget";
-import ToolsNetwork from "@/components/panels/ToolsNetwork";
-import { STEPS as STEP_COPY, STEPS_TITLE, TOOLS } from "@/content/site";
+import { STEPS as STEP_COPY, STEPS_TITLE } from "@/content/site";
 
 function ScrollFx({ targets, className, children }: { targets: ScrollTarget[]; className?: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -57,9 +56,6 @@ export default function HowItWorks() {
   const t1 = useRef<HTMLDivElement>(null);
   const t2 = useRef<HTMLDivElement>(null);
   const t3 = useRef<HTMLDivElement>(null);
-  const appear = useRef<HTMLDivElement>(null);
-  const shift = useRef<HTMLDivElement>(null);
-  const agent = useRef<HTMLDivElement>(null);
   const triggers = [t1, t2, t3];
   const cardFx: ScrollTarget[][] = [
     [{ opacity: 1 }, { ref: t2, opacity: 1 }],
@@ -89,39 +85,8 @@ export default function HowItWorks() {
           <div ref={t1} className="hiw-trigger" id="hiw-step-1" />
           <div ref={t2} className="hiw-trigger" id="hiw-step-2" />
           <div ref={t3} className="hiw-trigger" id="hiw-step-3" />
-          <div ref={appear} className="hiw-spacer" id="statement-headline-appear" />
         </div>
       </div>
-
-      <section className="st2" id="statement-2">
-        <div className="st2-intro">
-          <ScrollFx
-            className="st2-line"
-            targets={[{ opacity: 0, x: 100 }, { ref: appear, opacity: 0, x: 100 }, { ref: shift, opacity: 1, x: 0 }]}
-          >
-            <h2 className="st2-headline" data-rich-text>
-              {TOOLS.line1[0]}<span style={{ color: "#ed5637" }}>{TOOLS.line1[1]}</span>{TOOLS.line1[2]}
-            </h2>
-          </ScrollFx>
-          <ScrollFx
-            className="st2-line"
-            targets={[{ opacity: 0, x: 0 }, { ref: appear, opacity: 0, x: 0 }, { ref: shift, opacity: 1, x: 100 }]}
-          >
-            <p className="st2-headline" data-rich-text>
-              {TOOLS.line2[0]}<span style={{ color: "#5b81ff" }}>{TOOLS.line2[1]}</span>{TOOLS.line2[2]}
-            </p>
-          </ScrollFx>
-        </div>
-        <ScrollFx className="st2-network" targets={[{ opacity: 0 }, { ref: agent, opacity: 1 }]}>
-          <ToolsNetwork />
-        </ScrollFx>
-        <p className="st2-sub" data-rich-text>{TOOLS.sub}</p>
-        <div className="st2-triggers">
-          <div ref={shift} className="st2-shift" id="statement-2-shift" />
-          <div ref={agent} className="st2-agent" id="statement-2-agent" />
-        </div>
-      </section>
-      <div id="pricing" className="pricing-anchor" />
     </section>
   );
 }

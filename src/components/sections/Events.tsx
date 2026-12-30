@@ -128,10 +128,9 @@ const CASES: Case[] = [
             <span key={i} className="uc-dot" style={c ? { background: c } : undefined} />
           ))}
         </div>
-        <PixelHover href="#events" className="cta cta-orange" fill="#0c0c0c" hoverText="#f2f2f0">
+        <PixelHover href="/events" className="cta cta-orange" fill="#0c0c0c" hoverText="#f2f2f0">
           {EVENTS.more.button}
         </PixelHover>
-        <p className="uc-build">{EVENTS.more.note}</p>
       </div>
     ),
   },

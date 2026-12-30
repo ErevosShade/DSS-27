@@ -23,16 +23,16 @@ export const LOADER_LABEL = "LOADING DATASETS";
 
 export const HERO = {
   kicker: "SDS · BIT Mesra presents",
-  headline: "DATA SCIENCE SUMMIT 2027.",
-  intro: "Three days of talks, workshops and competitions on data, machine learning and AI — hosted by SDS, BIT Mesra.",
-  primary: { label: "Register Now", href: "#pricing" },
-  secondary: { label: "View Events", href: "#events" },
+  headline: "DATA SCIENCE SUMMIT",
+  intro: "A 24-hour hackathon, coding duels and talks with the people building machine learning systems.",
+  primary: { label: "How to take part", href: "#how-it-works" },
+  secondary: { label: "View Events", href: "/events" },
 };
 
 /* First screen: the word is a window onto the live notebook below. */
 export const REVEAL = {
   word: SITE.short,
-  date: "Feb 12–14, 2027 · BIT Mesra, Ranchi", // PLACEHOLDER dates
+  date: "Jan 22–24, 2027 · BIT Mesra, Ranchi",
   cue: "Scroll to enter",
 };
 
@@ -107,14 +107,14 @@ export const WHATS_ON = [
 /* ---------- Events (the pinned, scrolling cases) ---------- */
 export const EVENTS_SECTION = {
   title: "EVENTS",
-  introTitle: "Compete, code and build.",
-  introBody: "From the 24-hour Hack & Forge hackathon to Coder's Cup duels, Render Replicas, Feature Selection Relay, and Speaker's Sessions.",
+  introTitle: "Choose your event.",
+  introBody: "Build a prototype with your team, race another coder or bring your questions to a speaker session.",
 };
 
 export const EVENTS = {
   datathon: {
     title: "Hack & Forge",
-    body: "The soul of the Data Science Summit. Take on an open-ended problem statement, build with open-source stacks, and ship under 24-hour pressure.",
+    body: "Pick an open-ended problem and turn it into a working prototype in 24 hours using open-source tools.",
     panel: "HACK & FORGE · 24H",
     status: "OPEN SOURCE",
     metrics: [["DURATION", "24 HRS"], ["INIT ROUND", "50 Qs"], ["PRIZE POOL", "₹50K"]] as [string, string][],
@@ -142,7 +142,6 @@ export const EVENTS = {
     title: "Render Replicas & Relay",
     body: "One-hour AI prompt replication in Render Replicas, plus Feature Selection Relay — alongside Tech Quiz, Power Plot, and Treasure Trail.",
     button: "View All Events",
-    note: "+ 1,000+ expected regs",
   },
 };
 
@@ -163,7 +162,7 @@ export const TOOLS = {
 
 /* ---------- Past Competitions (uses the Passes card layout & design language) ---------- */
 export const PASSES = {
-  title: "Past competitions that set the bar.",
+  title: "Past competitions",
   sub: "From 24-hour Hackathons and 12-hour Power Plot sprints to Data Hunt, Data Charades, Tech Quiz, and Coder's Cup.",
   toggleOff: "DSS '24",
   toggleOn: "DSS '23",
@@ -181,7 +180,7 @@ export const PASSES = {
         "200+ players across campus",
       ],
       button: "Explore Events",
-      href: "#events",
+      href: "/events",
       kicker: "PAST · DSS '23",
     },
     {
@@ -205,7 +204,7 @@ export const PASSES = {
         "Judged on clarity & slides",
       ],
       button: "Explore Events",
-      href: "#events",
+      href: "/events",
     },
     {
       name: "Quiz, Trail & Coder's Cup",
@@ -219,7 +218,7 @@ export const PASSES = {
         "Final 1-on-1 coding duels",
       ],
       button: "Explore Events",
-      href: "#events",
+      href: "/events",
       kicker: "PAST · DSS '24",
     },
   ],
@@ -228,7 +227,7 @@ export const PASSES = {
 /* ---------- Past Speakers ("VOICES" section) ---------- */
 export const TESTIMONIALS_TITLE = "VOICES";
 export const TESTIMONIALS_META = {
-  kicker: "PAST SPEAKERS · INDUSTRY & AI PIONEERS",
+  kicker: "PAST SPEAKERS AT BIT MESRA",
   archiveTag: "DSS ARCHIVE",
 };
 export const TESTIMONIALS = [
@@ -336,12 +335,12 @@ export const TESTIMONIALS = [
 export const CTA = {
   headline: "Your data story starts here",
   body: "Join Data Science Summit '27 from Jan 22–24 at BIT Mesra — three days of Hack & Forge, Coder's Cup, Render Replicas, and keynote talks.",
-  primary: { label: "Explore Events", href: "#events" },
+  primary: { label: "Explore Events", href: "/events" },
   secondary: { label: "Contact Us", href: "#contact" },
 };
 
 /* ---------- FAQ ---------- */
-export const FAQ_TITLE = "Got questions? We’ve got answers.";
+export const FAQ_TITLE = "FAQs";
 export const FAQS: [string, string][] = [
   ["When and where is DSS'27 hosted?", "Data Science Summit '27 takes place January 22–24, 2027 at Birla Institute of Technology, Mesra, Ranchi."],
   ["What is Hack & Forge?", "Our 24-hour flagship hackathon featuring an initial 50-question round across Linear Algebra, Probability, ML, and Deep Learning, followed by an open-source prototype build."],
@@ -363,7 +362,7 @@ export const FOOTER = {
     { label: "FAQs", href: "#faqs" },
   ],
   resources: [
-    { label: "Events", href: "#events" },
+    { label: "Events", href: "/events" },
     { label: "Voices", href: "#testimonials" },
   ],
   socials: [

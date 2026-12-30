@@ -4,12 +4,10 @@ import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import HeroReveal from "@/components/hero/HeroReveal";
 import About from "@/components/sections/About";
-import WhatsOn from "@/components/sections/WhatsOn";
 import Events from "@/components/sections/Events";
 import HowItWorks from "@/components/sections/HowItWorks";
 import Passes from "@/components/sections/Passes";
 import Testimonials from "@/components/sections/Testimonials";
-import CallToAction from "@/components/sections/CallToAction";
 import Faq from "@/components/sections/Faq";
 
 export default function HomePage() {
@@ -21,12 +19,10 @@ export default function HomePage() {
       <main className="page">
         <HeroReveal />
         <About />
-        <WhatsOn />
         <Events />
         <HowItWorks />
         <Passes />
         <Testimonials />
-        <CallToAction />
         <Faq />
         <Footer />
       </main>
