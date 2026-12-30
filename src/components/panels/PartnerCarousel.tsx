@@ -1,303 +1,106 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { usePixelFill } from "@/hooks/usePixelFill";
+import { useState } from "react";
+import { Pause, Play } from "lucide-react";
 import { PARTNERS } from "@/content/site";
+import { useMarquee } from "@/hooks/useMarquee";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-/* "Partners" strip with pixel-hover arrow buttons, drag/swipe, and sponsor logos. */
-
-const C = {
-  label: PARTNERS.label,
-  caption: PARTNERS.caption,
-  previousLabel: PARTNERS.previousLabel,
-  perView: 4,
-  minCellWidth: 120,
-  rowHeight: 112,
-  bg: "#0c0c0c",
-  border: "#33332a",
-  divider: "#77776f",
-  text: "#aeaea8",
-  logo: "#aeaea8",
-  hoverFill: "#e0492a",
-  hoverIcon: "#fff",
+const logos: Record<string, string> = {
+  "ADROSONIC": "adrosonic.png",
+  "AIMERZ.ai": "aimerz.webp",
+  "VMWARE": "vmware.svg",
+  "JETBRAINS": "jetbrains.svg",
+  "GEEKSFORGEEKS": "gfg.svg",
+  "UNSTOP": "unstop-brand.svg",
+  "CODING NINJAS": "coding.svg",
+  "BALSAMIQ": "balsamiq-mark.svg",
+  "TASKADE": "taskade.svg",
+  "PHOENIX GLOBAL": "phoenix.png",
+  "FLOXUS": "floxus.png",
+  "GIVE MY CERTIFICATE": "givemycertificate.png"
 };
-const MONO = `"Chivo Mono", ui-monospace, SFMono-Regular, Menlo, monospace`;
-const LINE = `1px solid ${C.border}`;
 
-function Arrow({ dir, color }: { dir: "left" | "right"; color: string }) {
+// Remaining marks from the supplied brochure, page 15.
+const marks: Record<string, [number, number, number, number]> = {
+  FOXMULA: [109, 336, 303, 70],
+  TMLC: [141, 943, 86, 103],
+  MINDYOURLOGIC: [274, 730, 162, 166],
+  FOREIGNADMITS: [274, 909, 224, 115],
+  DPHI: [537, 984, 42, 40],
+  "CODE WARRIORS": [450, 554, 121, 118],
+  "DEVS DUNGEON": [105, 549, 145, 163],
+  INMOVIDU: [603, 811, 136, 49],
+  "NERD FOR TECH": [552, 1080, 89, 48],
+};
+
+const lightBackdrops = new Set(["FOXMULA", "TMLC", "FOREIGNADMITS", "CODE WARRIORS", "INMOVIDU"]);
+
+function PartnerMark({ name }: { name: string }) {
+  if (logos[name]) {
+    return <span aria-hidden="true" className="partner-mark" data-brand={name}>
+      <span className="partner-logo" style={{ backgroundImage: `url("/images/partners/${logos[name]}")` }} />
+    </span>;
+  }
+  const box = marks[name];
+  if (!box) return null;
+  const [x, y, w, h] = box;
+  const scale = Math.min(124 / w, 48 / h);
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d={dir === "left" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} stroke={color} style={{ transition: "stroke 0.3s ease" }} strokeWidth="1.6" strokeLinecap="square" />
-    </svg>
+    <span aria-hidden="true" className="partner-mark" data-light={lightBackdrops.has(name)} data-brand={name}>
+      <span style={{
+        width: w * scale, height: h * scale,
+        backgroundSize: `${827 * scale}px ${3509 / 3 * scale}px`,
+        backgroundPosition: `-${x * scale}px -${y * scale}px`,
+      }} />
+    </span>
   );
 }
 
-function NavButton({ dir, onClick, enabled, style }: { dir: "left" | "right"; onClick: () => void; enabled: boolean; style: CSSProperties }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [hover, setHover] = useState(false);
-  const [touch, setTouch] = useState(false);
-  usePixelFill(canvasRef, hover && enabled, C.hoverFill, { cell: 8, speed: 0.5, fast: touch });
-  return (
-    <button
-      type="button"
-      aria-label={dir === "left" ? "Previous" : "Next"}
-      onClick={onClick}
-      style={{ ...style, position: "relative", overflow: "hidden" }}
-      onPointerEnter={(e) => {
-        if (e.pointerType === "mouse") {
-          setTouch(false);
-          setHover(true);
-        }
-      }}
-      onPointerLeave={() => setHover(false)}
-      onPointerDown={(e) => {
-        if (e.pointerType !== "mouse") {
-          setTouch(true);
-          setHover(true);
-        }
-      }}
-      onPointerUp={(e) => {
-        if (e.pointerType !== "mouse") setHover(false);
-      }}
-      onPointerCancel={() => setHover(false)}
-    >
-      {enabled && <canvas ref={canvasRef} aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none", imageRendering: "pixelated" }} />}
-      <span style={{ position: "relative", display: "flex" }}>
-        <Arrow dir={dir} color={enabled && hover ? C.hoverIcon : C.text} />
-      </span>
-    </button>
-  );
-}
-
-export default function PartnerCarousel({ frameRight = true, scrollProgress }: { frameRight?: boolean; scrollProgress?: number }) {
-  const viewport = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(0);
-  const activeList = PARTNERS.previous.filter((slot) => "domain" in slot && Boolean(slot.domain));
-  const count = activeList.length;
-  const per = width > 0 ? Math.max(1, Math.min(C.perView, count, Math.floor(width / Math.max(60, C.minCellWidth)))) : Math.min(C.perView, count);
-  const loops = count > per;
-  const cell = width > 0 ? (width + 1) / per : 0;
-  const items = loops ? [...activeList, ...activeList, ...activeList, ...activeList] : activeList;
-  const home = loops ? count : 0;
-  const [index, setIndex] = useState(home);
-  const [animate, setAnimate] = useState(false);
-
-  // Jump back to the home slot without animating when layout changes.
-  const resetKey = `${count}|${per}|${loops}|${home}`;
-  const [lastReset, setLastReset] = useState(resetKey);
-  if (lastReset !== resetKey) {
-    setLastReset(resetKey);
-    setAnimate(false);
-    setIndex(home);
-  }
-  const scrollStep = scrollProgress !== undefined && loops ? Math.round(Math.min(1, Math.max(0, scrollProgress)) * 4) * per : null;
-  const [lastScrollStep, setLastScrollStep] = useState<number | null>(null);
-  if (scrollStep !== null && scrollStep !== lastScrollStep) {
-    setLastScrollStep(scrollStep);
-    setAnimate(true);
-    setIndex(home + scrollStep);
-  }
-
-  const indexRef = useRef(index);
-  const drag = useRef({ active: false, startX: 0, startY: 0, dx: 0 });
-  const [dragX, setDragX] = useState(0);
-  const cellRef = useRef(cell);
-  const loopsRef = useRef(loops);
-  useLayoutEffect(() => {
-    indexRef.current = index;
-    cellRef.current = cell;
-    loopsRef.current = loops;
-  });
-
-  useEffect(() => {
-    const el = viewport.current;
-    if (!el) return;
-    const measure = () => setWidth(el.clientWidth);
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  const move = (n: number) => {
-    if (!loops || n === 0) return;
-    setAnimate(true);
-    setIndex((i) => i + n);
-  };
-  const wrap = () => {
-    if (!loops) return;
-    const i = indexRef.current;
-    if (i >= 2 * count) {
-      setAnimate(false);
-      setIndex(i - count);
-    } else if (i < count) {
-      setAnimate(false);
-      setIndex(i + count);
-    }
-  };
-
-  useEffect(() => {
-    if (!animate) {
-      const r = requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
-      return () => cancelAnimationFrame(r);
-    }
-  }, [animate, index]);
-
-  useEffect(() => {
-    const el = viewport.current;
-    if (!el) return;
-    const begin = (x: number, y: number) => {
-      if (!loopsRef.current || cellRef.current <= 0) return;
-      drag.current = { active: true, startX: x, startY: y, dx: 0 };
-      setAnimate(false);
-    };
-    const update = (x: number) => {
-      if (!drag.current.active) return;
-      drag.current.dx = x - drag.current.startX;
-      setDragX(drag.current.dx);
-    };
-    const end = () => {
-      if (!drag.current.active) return;
-      const c = cellRef.current;
-      const steps = c > 0 ? Math.round(drag.current.dx / c) : 0;
-      drag.current.active = false;
-      drag.current.dx = 0;
-      setDragX(0);
-      if (steps !== 0) {
-        setAnimate(true);
-        setIndex((i) => i - steps);
-      }
-    };
-    const pd = (e: PointerEvent) => {
-      if (!e.pointerType || e.pointerType === "mouse") begin(e.clientX, e.clientY);
-    };
-    const pm = (e: PointerEvent) => {
-      if (drag.current.active && (!e.pointerType || e.pointerType === "mouse")) update(e.clientX);
-    };
-    const pu = () => end();
-    const ts = (e: TouchEvent) => {
-      const t = e.touches[0];
-      if (t) begin(t.clientX, t.clientY);
-    };
-    const tm = (e: TouchEvent) => {
-      if (!drag.current.active) return;
-      const t = e.touches[0];
-      if (!t) return;
-      const dx = t.clientX - drag.current.startX;
-      const dy = t.clientY - drag.current.startY;
-      if (Math.abs(dx) > Math.abs(dy)) {
-        if (e.cancelable) e.preventDefault();
-        update(t.clientX);
-      }
-    };
-    el.addEventListener("pointerdown", pd);
-    window.addEventListener("pointermove", pm);
-    window.addEventListener("pointerup", pu);
-    el.addEventListener("touchstart", ts, { passive: true });
-    el.addEventListener("touchmove", tm, { passive: false });
-    el.addEventListener("touchend", pu);
-    el.addEventListener("touchcancel", pu);
-    return () => {
-      el.removeEventListener("pointerdown", pd);
-      window.removeEventListener("pointermove", pm);
-      window.removeEventListener("pointerup", pu);
-      el.removeEventListener("touchstart", ts);
-      el.removeEventListener("touchmove", tm);
-      el.removeEventListener("touchend", pu);
-      el.removeEventListener("touchcancel", pu);
-    };
-  }, []);
-
-  const offset = cell > 0 ? index * cell - dragX : 0;
-  const basis = cell > 0 ? `${cell}px` : `${100 / per}%`;
-  const btn: CSSProperties = {
-    width: 48,
-    alignSelf: "stretch",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    background: "transparent",
-    border: "none",
-    borderLeft: LINE,
-    cursor: loops ? "pointer" : "default",
-    opacity: loops ? 1 : 0.35,
-    padding: 0,
-    color: C.text,
-  };
+function PartnerRow({ reverse, paused }: { reverse: boolean; paused: boolean }) {
+  const reduced = useReducedMotion();
+  const row = useMarquee(reverse ? -36 : 36, paused || reduced);
+  const partners = PARTNERS.previous.filter((_, i) => i % 2 === Number(reverse));
 
   return (
-    <div style={{ position: "relative", width: "100%", background: C.bg, borderTop: LINE, borderRight: frameRight ? LINE : "none", boxSizing: "border-box", overflow: "hidden" }}>
-      <div style={{ display: "flex", alignItems: "stretch", justifyContent: "space-between", borderBottom: LINE, minHeight: 44 }}>
-        <div style={{ display: "flex", alignItems: "center", padding: "0 20px", fontFamily: MONO, fontSize: 12, letterSpacing: "0.18em", lineHeight: "1em", textTransform: "uppercase", color: C.text }}>
-          {C.label}
+    <div className="partner-row" ref={row} role="list">
+      {(reduced ? partners : [...partners, ...partners]).map((partner, i) => (
+        <div key={i} className="partner-name" role="listitem" aria-hidden={i >= partners.length || undefined}>
+          <PartnerMark name={partner.status} />
+          <span className="sr-only">{partner.status}</span>
         </div>
-        <div style={{ display: "flex", alignItems: "stretch" }}>
-          <div className="partner-tabs" role="tablist" aria-label="Partner views">
-            <span className="partner-tab is-active" role="tab" aria-selected="true">
-              <span style={{ width: 5, height: 5, background: "#e0492a", flex: "none" }} />
-              <span>PARTNERS ({activeList.length})</span>
-            </span>
-          </div>
-        </div>
-      </div>
-      <style>{`@keyframes partner-marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }`}</style>
-      <div ref={viewport} style={{ position: "relative", width: "100%", overflow: "hidden", touchAction: "pan-y" }}>
-        <div
-          style={{
-            transform: `translate3d(-${Math.min(1, Math.max(0, scrollProgress ?? 0)) * 180}px, 0, 0)`,
-            willChange: "transform",
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              width: "max-content",
-              animation: loops ? "partner-marquee 24s linear infinite" : "none",
-              willChange: "transform",
-            }}
-          >
-          {(loops ? [...activeList, ...activeList] : activeList).map((slot, i) => (
-            <div key={i} style={{ flex: `0 0 ${cell > 0 ? `${cell}px` : "165px"}`, display: "flex" }}>
-              <div
-                style={{
-                  flex: "1 1 auto",
-                  minWidth: 0,
-                  height: C.rowHeight,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 8,
-                  padding: "0 14px",
-                  boxSizing: "border-box",
-                  userSelect: "none",
-                  pointerEvents: "none",
-                  textAlign: "center",
-                }}
-              >
-                <img
-                  src={`https://www.google.com/s2/favicons?domain=${slot.domain}&sz=128`}
-                  alt=""
-                  width={44}
-                  height={44}
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
-                  style={{ width: 44, height: 44, objectFit: "contain", borderRadius: 4, flex: "none" }}
-                />
-                <span style={{ fontFamily: MONO, fontSize: 12, fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", color: "#f2f2f0", whiteSpace: "nowrap" }}>
-                  {slot.status}
-                </span>
-              </div>
-              <div style={{ flex: "0 0 1px", alignSelf: "stretch", boxSizing: "border-box", borderLeft: `1px dashed ${C.divider}`, pointerEvents: "none" }} />
-            </div>
-          ))}
-          </div>
-        </div>
-      </div>
-      <div style={{ borderTop: LINE, padding: "11px 20px", fontFamily: MONO, fontSize: 10.5, fontWeight: 400, letterSpacing: "0.1em", lineHeight: "1.4em", textTransform: "uppercase", color: C.logo }}>
-        {C.caption}
-      </div>
+      ))}
     </div>
+  );
+}
+
+export default function PartnerCarousel() {
+  const [paused, setPaused] = useState(false);
+  const reduced = useReducedMotion();
+  return (
+    <section className="partners" aria-labelledby="partners-title">
+      {/* Use the brochure's paper brightness as a transparency mask. */}
+      <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+        <filter id="partner-paper" colorInterpolationFilters="sRGB">
+          <feColorMatrix values="
+            .75 0 0 0 .46
+            0 .75 0 0 .46
+            0 0 .75 0 .46
+            -.62 -2.1 -.22 2.84 0" />
+        </filter>
+      </svg>
+      <header>
+        <h3 id="partners-title">Past sponsors &amp; partners</h3>
+        {!reduced && (
+          <button type="button" onClick={() => setPaused(!paused)}
+            aria-label={paused ? "Play sponsor marquee" : "Pause sponsor marquee"}>
+            {paused ? <Play size={14} /> : <Pause size={14} />}
+            {paused ? "Play" : "Pause"}
+          </button>
+        )}
+      </header>
+      <PartnerRow reverse={false} paused={paused} />
+      <PartnerRow reverse paused={paused} />
+    </section>
   );
 }

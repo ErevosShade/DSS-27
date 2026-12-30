@@ -81,19 +81,31 @@ export default function PixelAutomata() {
       full = true;
     };
 
+    const seed = (px: number, py: number) => {
+      const cx = Math.round((px - ox) / pitch);
+      const cy = Math.round((py - oy) / pitch);
+      for (let y = cy - 2; y <= cy + 2; y++)
+        for (let x = cx - 2; x <= cx + 2; x++) {
+          if (x < 0 || y < 0 || x >= gx || y >= gy) continue;
+          if (hash(x * 12.9 + y * 78.2 + frame) > 0.35) {
+            alive[y * gx + x] = 1;
+            living = true;
+          }
+        }
+    };
+
+    let previous: { x: number; y: number } | null = null;
     const step = (px: number, py: number, on: boolean) => {
       frame++;
-      if (on) {
-        const cx = Math.round((px - ox) / pitch);
-        const cy = Math.round((py - oy) / pitch);
-        for (let y = cy - 2; y <= cy + 2; y++)
-          for (let x = cx - 2; x <= cx + 2; x++) {
-            if (x < 0 || y < 0 || x >= gx || y >= gy) continue;
-            if (hash(x * 12.9 + y * 78.2 + frame) > 0.35) {
-              alive[y * gx + x] = 1;
-              living = true;
-            }
-          }
+      if (on && px >= 0 && py >= 0 && px < W && py < H) {
+        // Fill the gaps between frames even when the pointer moves quickly.
+        const dx = px - (previous?.x ?? px);
+        const dy = py - (previous?.y ?? py);
+        const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / (pitch * 2)));
+        for (let i = 0; i < steps; i++) seed(px - dx * i / steps, py - dy * i / steps);
+        previous = { x: px, y: py };
+      } else {
+        previous = null;
       }
       if (living && frame % 10 === 0) {
         let any = false;
@@ -176,7 +188,10 @@ export default function PixelAutomata() {
       pointer.y = e.clientY;
       pointer.on = true;
     };
+    const clearPointer = () => { pointer.on = false; previous = null; };
     window.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerleave", clearPointer);
+    window.addEventListener("blur", clearPointer);
     const ro = new ResizeObserver(() => (size = measure()));
     ro.observe(canvas);
     let visible = true;
@@ -200,6 +215,7 @@ export default function PixelAutomata() {
     };
     const io = new IntersectionObserver((e) => {
       visible = e[0]?.isIntersecting ?? true;
+      if (!visible) previous = null;
       if (visible && !raf) raf = requestAnimationFrame(tick);
     });
     io.observe(canvas);
@@ -209,6 +225,8 @@ export default function PixelAutomata() {
       ro.disconnect();
       io.disconnect();
       window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerleave", clearPointer);
+      window.removeEventListener("blur", clearPointer);
     };
   }, []);
 

@@ -132,6 +132,18 @@ function glyphPixels(text: string, look: Look, w: number, h: number, px: number)
   return pts;
 }
 
+export function textPixels(element: Element, origin: DOMRect, size: number) {
+  return collectWords(element).flatMap(word => {
+    const rect = rectOf(word);
+    const look = lookOf(word);
+    return glyphPixels(word.text, look, rect.width, rect.height, size).map(point => ({
+      x: rect.left - origin.left + point.dx,
+      y: rect.top - origin.top + point.dy,
+      color: look.color,
+    }));
+  });
+}
+
 export type MorphOptions = {
   px: number;
   ms: number;
