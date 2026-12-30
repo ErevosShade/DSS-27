@@ -37,7 +37,7 @@ async function buildMask(width: number, height: number, word: string): Promise<M
   const m = probe.measureText(word);
   const textW = Math.max(1, m.width);
   const textH = Math.max(1, m.actualBoundingBoxAscent + m.actualBoundingBoxDescent);
-  const size = 200 * Math.min((width * (1 - TEXT_PAD * 2)) / textW, (height * (1 - TEXT_PAD * 2)) / textH);
+  const size = 200 * Math.min((width * (1 - TEXT_PAD * 2)) / textW, (height * 0.32) / textH);
 
   // Trace at ~260px of text height: fine enough for the glyph pixels, cheap to read back.
   const k = Math.min(2, Math.max(0.5, 260 / ((textH * size) / 200)));
@@ -54,7 +54,7 @@ async function buildMask(width: number, height: number, word: string): Promise<M
   ctx.fillStyle = "#fff";
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
-  ctx.fillText(word, width / 2, height * 0.42 + (fm.actualBoundingBoxAscent - fm.actualBoundingBoxDescent) / 2);
+  ctx.fillText(word, width / 2, height * (width < 680 ? 0.4 : 0.44) + (fm.actualBoundingBoxAscent - fm.actualBoundingBoxDescent) / 2);
 
   const data = ctx.getImageData(0, 0, cw, ch).data;
   const solid = (x: number, y: number) => x >= 0 && y >= 0 && x < cw && y < ch && data[(y * cw + x) * 4 + 3] > 128;
@@ -167,7 +167,7 @@ export default function HeroReveal() {
       // Entrance: fade and grow the word in once the preloader has gone.
       if (preloaderDone && mask) {
         if (introT0 < 0) introT0 = now;
-        intro = reduced ? 1 : easeOutCubic(clamp((now - introT0) / 1400));
+        intro = reduced ? 1 : easeOutCubic(clamp((now - introT0) / 850));
       }
 
       // Scroll progress through the zoom, 0..1.
@@ -265,7 +265,7 @@ export default function HeroReveal() {
             </div>
           </div>
           <div ref={uiRef} className="reveal-ui">
-            <h1 id="reveal-title" className="sr-only">
+            <h1 id="reveal-title" className="summit-title">
               {HERO.headline}
             </h1>
             <p className="label-text reveal-kicker">
